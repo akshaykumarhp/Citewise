@@ -1,0 +1,10 @@
+.venv
+.git
+.env
+data/raw
+data/manifest.json
+eval/reports
+ui
+tests
+scripts
+**/__pycache__
