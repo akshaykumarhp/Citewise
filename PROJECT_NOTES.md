@@ -4,9 +4,9 @@
 > **It is updated every time code is written or modified.**
 > For objectives and the roadmap, see [`plan.md`](./plan.md).
 
-**Last updated:** 2026-10-23
+**Last updated:** 2026-11-30
 **Current phase:** Phases 4–5 complete, Phase 6 partial — eval harness, hardening, deploy
-**Measured (demo corpus, hybrid + LLM rerank, flash-lite):** hit-rate@5 1.00 · MRR 0.98 · nDCG 0.96 · abstention 0.90 · false refusals 0.10 — gates pass
+**Measured (demo corpus, hybrid + LLM rerank, flash-lite, 2026-11-30):** hit-rate@5 1.00 · MRR 0.98 · nDCG 0.96 · faithfulness (vs cited excerpts) 1.00 · abstention 1.00 · false refusals 0.10 — gates pass
 **Verified:** 41/41 unit tests · 107/107 offline smoke checks (on Chroma *and* pgvector) · ruff clean · Docker image boots
 
 ---

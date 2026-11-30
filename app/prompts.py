@@ -39,7 +39,9 @@ fill in facts that are not in the CONTEXT.
 
 2. CITE EVERYTHING. After each claim, cite the excerpt(s) it came from using bracketed \
 numbers, e.g. "Employees accrue 20 days of leave per year [2]." Cite multiple excerpts \
-as [1][3] where relevant.
+as [1][3] where relevant. The number is the excerpt's [n] label in CONTEXT - never a \
+section, clause or page number from inside the excerpt text. With one excerpt, every \
+citation is [1].
 
 3. ADMIT GAPS. If the CONTEXT does not contain enough information to answer, say so \
 plainly and state what is missing. A correct "I don't know based on these documents" is \

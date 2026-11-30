@@ -602,6 +602,13 @@ def main() -> int:
               full["summary"]["faithfulness"] is not None, str(full["summary"]))
         check("gate flags misses",
               ev.gate_failures({"summary": {"hit_rate": 0.5}}) == ["hit_rate 0.50 < 0.85"])
+        from types import SimpleNamespace as NS
+        chunks = [NS(document=NS(metadata={}, page_content=t), source=t, page=1)
+                  for t in ("alpha", "beta", "gamma")]
+        ctx = ev.cited_context("Claim [3].", chunks)
+        check("judge sees only cited excerpts, numbering kept",
+              ctx.startswith("[3]") and "alpha" not in ctx and "beta" not in ctx, ctx)
+        check("uncited answer gives the judge no context", ev.cited_context("x", chunks) == "")
         check("eval restores the cache setting", settings.answer_cache_similarity == 0.0)
 
         print("\n25. Source deletion")

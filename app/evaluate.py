@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -141,6 +142,21 @@ def judge(question: str, reference: str, context: str, answer: str) -> dict[str,
     return _parse_judge(response)
 
 
+def cited_context(answer: str, kept: list) -> str:
+    """Only the excerpts the answer cites, keeping their [n] numbers.
+
+    Faithfulness means "supported by the source it cites", so the judge must not
+    see uncited excerpts - a claim tagged [2] but only backed by [4] should fail.
+    """
+    from app.retrieval import format_context
+
+    cited = {int(n) for n in re.findall(r"\[(\d+)\]", answer)}
+    return "\n\n".join(
+        format_context([c]).replace("[1]", f"[{i}]", 1)
+        for i, c in enumerate(kept, start=1) if i in cited
+    )
+
+
 def _mean(values: list[float]) -> float | None:
     return round(sum(values) / len(values), 4) if values else None
 
@@ -150,8 +166,6 @@ def _mean(values: list[float]) -> float | None:
 
 def evaluate_one(item: dict, config: EvalConfig, usage) -> dict[str, Any]:
     from app.graph import _initial_state, get_graph, get_retrieval_graph
-    from app.retrieval import format_context
-
     graph = get_retrieval_graph() if config.retrieval_only else get_graph()
     state = graph.invoke(
         _initial_state(
@@ -184,7 +198,7 @@ def evaluate_one(item: dict, config: EvalConfig, usage) -> dict[str, Any]:
     row["answer"] = state.get("answer", "")
     verdict = judge(
         item["question"], item.get("answer") or "UNANSWERABLE",
-        format_context(kept), row["answer"],
+        cited_context(row["answer"], kept), row["answer"],
     ) if kept else {"faithfulness": 1.0, "relevance": 0.0,
                     "correctness": 0.0 if expected else 1.0, "refused": True}
     row.update(verdict)
