@@ -31,13 +31,15 @@ import logging
 import re
 from dataclasses import dataclass, field
 
+import numpy as np
 from langchain_core.documents import Document
 
 from app.config import get_settings
 from app.fusion import reciprocal_rank_fusion
 from app.lexical import get_lexical_index
 from app.rerank import get_reranker
-from app.vectorstore import get_vectorstore
+from app.vectorstore import chroma_where, get_vectorstore
+from app.vectorstore import matches as _matches
 
 logger = logging.getLogger(__name__)
 
@@ -76,7 +78,8 @@ def dense_candidates(
     store = get_vectorstore()
     kwargs = {"k": k}
     if where:
-        kwargs["filter"] = where
+        chroma = get_settings().vector_backend == "chroma"
+        kwargs["filter"] = chroma_where(where) if chroma else where
     return store.similarity_search_with_relevance_scores(query, **kwargs)
 
 
@@ -87,31 +90,8 @@ def lexical_candidates(
     if index is None:
         logger.info("no lexical index found; run `ingest` to build one")
         return []
-    # Over-fetch when filtering, since filtering happens after scoring here.
-    results = index.search(query, k=k * 3 if where else k)
-    if where:
-        results = [(d, s) for d, s in results if _matches(d.metadata, where)]
-    return results[:k]
-
-
-def _matches(metadata: dict, where: dict) -> bool:
-    """Minimal metadata filter: equality, or membership when given a list.
-
-    Chroma applies `where` natively for the dense side; this mirrors that
-    semantics for the lexical side so both retrievers see the same corpus slice.
-    """
-    for key, expected in where.items():
-        actual = metadata.get(key)
-        if isinstance(expected, dict):  # e.g. {"$in": [...]}
-            values = expected.get("$in")
-            if values is not None and actual not in values:
-                return False
-        elif isinstance(expected, (list, tuple, set)):
-            if actual not in expected:
-                return False
-        elif actual != expected:
-            return False
-    return True
+    allowed = np.array([_matches(m, where) for m in index.metadatas]) if where else None
+    return index.search(query, k=k, allowed=allowed)
 
 
 # --- the pipeline ----------------------------------------------------------
@@ -192,16 +172,17 @@ def _retrieve(question, k, mode, candidate_k, rerank_backend, where, dense_query
 
     # 3. rerank
     reranker = get_reranker(rerank_backend)
-    if getattr(reranker, "name", "none") == "none":
+    reranked = None
+    if getattr(reranker, "name", "none") != "none":
+        by_key = {id(c.document): c for c in chunks}
+        reranked = reranker.rerank(question, [c.document for c in chunks], k)
+    if reranked is None:  # no reranker, or it failed
         # No reranking: score stays the fused score, which is tiny (~1/61) and
         # not comparable to a relevance threshold. Fall back to the dense score
         # where we have one so grading still means something.
         for c in chunks:
             c.score = c.stage_scores.get("dense_score", c.score)
         return chunks[:k]
-
-    by_key = {id(c.document): c for c in chunks}
-    reranked = reranker.rerank(question, [c.document for c in chunks], k)
 
     out: list[ScoredChunk] = []
     for doc, score in reranked:

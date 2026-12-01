@@ -100,17 +100,24 @@ HYDE_PROMPT = ChatPromptTemplate.from_messages(
     ]
 )
 
-# Agentic retrieval: when grading kept nothing, ask for a differently-worded search
-# before giving up. The answer still has to clear the same grader afterwards.
-REQUERY_PROMPT = ChatPromptTemplate.from_messages(
+# Agentic retrieval: after grading, check the found context covers the WHOLE
+# question (both companies, every year asked about) and search for what's missing.
+# Whatever it finds still has to clear the same grader.
+CRITIQUE_PROMPT = ChatPromptTemplate.from_messages(
     [
         (
             "system",
-            "A document search returned nothing relevant. Propose ONE alternative "
-            "search query for the same information need, using different vocabulary "
-            "(synonyms, the formal term a policy document would use, or the likely "
-            "section title). Output only the query.",
+            "You check whether retrieved document passages are enough to answer a "
+            "question about company filings. Questions often need several facts: "
+            "two companies, two years, or two line items. Look at which documents and "
+            "pages were found and decide whether anything the question needs is "
+            "clearly missing.\n\n"
+            "Output ONLY JSON: {{\"complete\": true}} if the passages plausibly cover "
+            "every part, otherwise {{\"complete\": false, \"queries\": [...]}} with 1-3 "
+            "short, standalone search queries for the missing parts - name the company, "
+            "the fiscal year and the line item explicitly. Do not repeat a search "
+            "already tried.",
         ),
-        ("human", "QUESTION: {question}\nFAILED SEARCHES: {tried}\n\nAlternative query:"),
+        ("human", "QUESTION: {question}\n\nFOUND:\n{found}\n\nALREADY TRIED: {tried}\n\nJSON:"),
     ]
 )

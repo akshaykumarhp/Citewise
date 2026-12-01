@@ -7,7 +7,16 @@ data/raw/*
 data/chroma/
 data/manifest.json
 data/lexical_index.json
-eval/reports/
+data/lexical.npz
+data/index/
+data/parsed/
+data/variants/
+# FinanceBench PDFs + raw questions: `make fetch` downloads them (documents.json is kept)
+corpus/financebench/*.pdf
+corpus/financebench/questions.jsonl
+models/
+# Per-question rows are reproducible scratch; the summaries are the record
+eval/reports/*.rows.jsonl
 
 # Python
 __pycache__/
@@ -23,3 +32,4 @@ venv/
 .idea/
 .vscode/
 .vercel
+.env*

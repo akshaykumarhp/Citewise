@@ -36,11 +36,12 @@ from typing import Iterator
 
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import HTMLResponse, StreamingResponse
 
 from app.config import PROJECT_ROOT, get_settings
 from app.graph import ask as run_ask
 from app.graph import ask_stream as run_ask_stream
+from app.graph import friendly_error
 from app.schemas import (
     AskRequest,
     AskResponse,
@@ -49,6 +50,7 @@ from app.schemas import (
     IngestResponse,
     StatsResponse,
 )
+from app.tracing import span
 from app.vectorstore import collection_stats
 
 logger = logging.getLogger(__name__)
@@ -100,7 +102,8 @@ async def request_context(request: Request, call_next):
     token = request_id.set(rid)
     started = time.perf_counter()
     try:
-        response = await call_next(request)
+        with span(f"{request.method} {request.url.path}", request_id=rid):
+            response = await call_next(request)
     finally:
         request_id.reset(token)
     response.headers["X-Request-ID"] = rid
@@ -146,13 +149,43 @@ def rate_limit(request: Request) -> None:
     window.append(now)
 
 
+def _bearer(request: Request) -> str:
+    return request.headers.get("authorization", "").removeprefix("Bearer ").strip()
+
+
+def user_groups(request: Request) -> list[str]:
+    """Which `acl` groups this caller may retrieve from.
+
+    No token = anonymous = `public` only. A token must be one the server knows
+    (USER_TOKENS); an unknown one is rejected rather than silently downgraded, so a
+    typo'd token can't look like "the documents don't say".
+    """
+    token = _bearer(request)
+    if not token:
+        return ["public"]
+    groups = json.loads(get_settings().user_tokens or "{}").get(token)
+    if groups is None:
+        raise HTTPException(status_code=401, detail="unknown token")
+    return list(groups)
+
+
+def scoped(where: dict | None, groups: list[str]) -> dict:
+    """The caller's filter plus the access-control clause. The server's `acl` clause
+    always wins, so a client can narrow what it searches but never widen it."""
+    return {**(where or {}), "acl": {"$in": groups}}
+
+
 def require_admin(request: Request) -> None:
     token = get_settings().admin_token
     if not token:
         return
-    supplied = request.headers.get("authorization", "").removeprefix("Bearer ").strip()
-    if not secrets.compare_digest(supplied, token):
+    if not secrets.compare_digest(_bearer(request), token):
         raise HTTPException(status_code=401, detail="admin token required")
+
+
+def embedding_label() -> str:
+    s = get_settings()
+    return "bge-small-en-v1.5 (local)" if s.embedding_backend == "local" else s.embedding_model
 
 
 @app.get("/healthz", response_model=HealthResponse, tags=["ops"])
@@ -171,7 +204,7 @@ def healthz() -> HealthResponse:
             status="degraded",
             api_key_configured=bool(settings.google_api_key),
             chat_model=settings.chat_model,
-            embedding_model=settings.embedding_model,
+            embedding_model=embedding_label(),
             indexed_chunks=0,
             detail=f"vector store unreadable: {exc}",
         )
@@ -194,7 +227,7 @@ def healthz() -> HealthResponse:
         status="ok" if not problems else "degraded",
         api_key_configured=bool(settings.google_api_key),
         chat_model=settings.chat_model,
-        embedding_model=settings.embedding_model,
+        embedding_model=embedding_label(),
         indexed_chunks=chunks,
         lexical_documents=lexical_count,
         retrieval_mode=settings.retrieval_mode,
@@ -203,9 +236,21 @@ def healthz() -> HealthResponse:
     )
 
 
+@app.get("/", include_in_schema=False)
+def home() -> HTMLResponse:
+    """The single-page demo UI (web/index.html). The Streamlit UI is for local use."""
+    return HTMLResponse((PROJECT_ROOT / "web" / "index.html").read_text())
+
+
+@app.get("/me", tags=["ops"])
+def me(groups: list[str] = Depends(user_groups)) -> dict:
+    return {"groups": groups}
+
+
 @app.get("/stats", response_model=StatsResponse, tags=["ops"])
-def stats() -> StatsResponse:
-    info = collection_stats()
+def stats(groups: list[str] = Depends(user_groups)) -> StatsResponse:
+    """Only documents the caller may see - a list of titles is itself a leak."""
+    info = collection_stats(where={"acl": {"$in": groups}})
     return StatsResponse(
         chunks=info["chunks"],
         sources=[{"source": s, "chunks": c} for s, c in info["sources"].items()],
@@ -241,21 +286,53 @@ def ingest(request: IngestRequest) -> IngestResponse:
         failed=[{"file": name, "reason": reason} for name, reason in report.failed],
         chunks_written=report.chunks_written,
         lexical_documents=report.lexical_documents,
+        removed=report.removed,
     )
 
 
-def _log_answer(result: dict) -> None:
+# ponytail: per-instance window; aggregate in the tracing backend across replicas.
+_answers: deque[tuple[float, float, bool]] = deque(maxlen=1000)  # (ms, usd, cached)
+
+
+def _log_answer(result: dict, started: float) -> None:
+    ms = (time.perf_counter() - started) * 1000
+    usage = result.get("usage") or {}
+    _answers.append((ms, usage.get("cost_usd", 0.0), bool(result.get("cached"))))
     logger.info("answered", extra={"fields": {
         "grounded": result.get("grounded"), "cached": result.get("cached", False),
-        "sources": len(result.get("sources") or []), **(result.get("usage") or {}),
+        "sources": len(result.get("sources") or []), "ms": round(ms, 1), **usage,
     }})
+
+
+def percentile(values: list[float], q: float) -> float | None:
+    """Nearest-rank percentile; None for no data."""
+    if not values:
+        return None
+    ordered = sorted(values)
+    return ordered[min(len(ordered) - 1, max(0, round(q / 100 * len(ordered) + 0.5) - 1))]
+
+
+@app.get("/metrics", tags=["ops"])
+def metrics() -> dict:
+    """Latency and cost of recent answers on this instance (end to end, incl. streaming)."""
+    ms = [a[0] for a in _answers]
+    costs = [a[1] for a in _answers]
+    return {
+        "answers": len(_answers),
+        "latency_ms_p50": percentile(ms, 50),
+        "latency_ms_p95": percentile(ms, 95),
+        "usd_per_query": round(sum(costs) / len(costs), 6) if costs else None,
+        "cache_hit_rate": round(sum(a[2] for a in _answers) / len(_answers), 3)
+        if _answers else None,
+    }
 
 
 @app.post(
     "/ask", response_model=AskResponse, tags=["query"], dependencies=[Depends(rate_limit)]
 )
-def ask(request: AskRequest) -> AskResponse:
+def ask(request: AskRequest, groups: list[str] = Depends(user_groups)) -> AskResponse:
     """Ask a question. Pass `history` to make follow-ups resolve correctly."""
+    started = time.perf_counter()
     try:
         result = run_ask(
             request.question,
@@ -265,28 +342,36 @@ def ask(request: AskRequest) -> AskResponse:
             mode=request.mode,
             candidate_k=request.candidate_k,
             rerank_backend=request.rerank_backend,
-            where=request.where,
+            where=scoped(request.where, groups),
         )
     except RuntimeError as exc:  # missing API key
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except Exception as exc:  # noqa: BLE001
         logger.exception("query failed")
-        raise HTTPException(status_code=500, detail=str(exc)) from exc
-    _log_answer(result)
+        quota = "RESOURCE_EXHAUSTED" in str(exc)
+        raise HTTPException(status_code=503 if quota else 500,
+                            detail=friendly_error(exc)) from exc
+    _log_answer(result, started)
     return AskResponse(**result)
 
 
 def _sse(events: Iterator[dict]) -> Iterator[str]:
     """Server-Sent Events framing: `data: <json>\\n\\n` per event."""
+    started = time.perf_counter()
+    cached = False
     for event in events:
+        if event.get("event") == "meta":
+            cached = event.get("cached", False)
         if event.get("event") == "done":
-            _log_answer(event)
+            _log_answer({**event, "cached": cached}, started)
         yield f"data: {json.dumps(event)}\n\n"
     yield "data: [DONE]\n\n"
 
 
 @app.post("/ask/stream", tags=["query"], dependencies=[Depends(rate_limit)])
-def ask_stream(request: AskRequest) -> StreamingResponse:
+def ask_stream(
+    request: AskRequest, groups: list[str] = Depends(user_groups)
+) -> StreamingResponse:
     """Stream an answer as SSE.
 
     Event order is always: one `meta` (with sources), then zero or more `token`,
@@ -300,7 +385,7 @@ def ask_stream(request: AskRequest) -> StreamingResponse:
         mode=request.mode,
         candidate_k=request.candidate_k,
         rerank_backend=request.rerank_backend,
-        where=request.where,
+        where=scoped(request.where, groups),
     )
     return StreamingResponse(
         _sse(events),

@@ -159,5 +159,9 @@ class GeminiRetrievalEmbeddings(Embeddings):
         return _QUERY_CACHE[key]
 
 
-def get_embeddings(**kwargs: Any) -> GeminiRetrievalEmbeddings:
+def get_embeddings(**kwargs: Any) -> Embeddings:
+    if get_settings().embedding_backend == "local":
+        from app.local_embeddings import LocalEmbeddings
+
+        return LocalEmbeddings()
     return GeminiRetrievalEmbeddings(**kwargs)

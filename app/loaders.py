@@ -11,8 +11,11 @@ for two reasons:
 
 from __future__ import annotations
 
+import gzip
 import hashlib
+import json
 import logging
+import re
 from pathlib import Path
 
 from langchain_core.documents import Document
@@ -31,20 +34,53 @@ def file_hash(path: Path) -> str:
     return h.hexdigest()
 
 
-def _load_pdf(path: Path) -> list[Document]:
+# "Item 7. Management's Discussion..." - the 10-K section structure. A table of
+# contents page lists every item, so a page naming more than two is not a heading.
+_ITEM_RE = re.compile(r"^\s*item\s+(\d{1,2}[a-c]?)\s*[.:\-\u2014]?\s+([A-Za-z][^\n]{3,70})",
+                      re.IGNORECASE | re.MULTILINE)
+
+
+def normalise_whitespace(text: str) -> str:
+    """pypdf renders table cells as "value \\n \\n value"; a 10-K page can be a third
+    whitespace. Collapse it: fewer tokens to embed, index and pay for, same content."""
+    text = re.sub(r"[ \t\u00a0]+", " ", text)
+    text = re.sub(r" ?\n ?", "\n", text)
+    return re.sub(r"\n{2,}", "\n", text).strip()
+
+
+def _pdf_pages(path: Path) -> list[str]:
+    """Page texts, cached by content hash: parsing 12k pages takes minutes, and every
+    chunking experiment would otherwise pay it again."""
+    from app.config import get_settings
+
+    cache = get_settings().parsed_cache_dir / f"{file_hash(path)}.json.gz"
+    if cache.exists():
+        return json.loads(gzip.decompress(cache.read_bytes()))
     from pypdf import PdfReader
 
-    reader = PdfReader(str(path))
+    pages = [(page.extract_text() or "") for page in PdfReader(str(path)).pages]
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    cache.write_bytes(gzip.compress(json.dumps(pages).encode()))
+    return pages
+
+
+def _load_pdf(path: Path) -> list[Document]:
     docs: list[Document] = []
-    for i, page in enumerate(reader.pages, start=1):
-        text = (page.extract_text() or "").strip()
+    section = ""
+    for i, raw in enumerate(_pdf_pages(path), start=1):
+        text = normalise_whitespace(raw)
+        items = _ITEM_RE.findall(text)
+        if 0 < len(items) <= 2:
+            number, title = items[0]
+            section = f"Item {number.upper()}. {title.strip()}"
         if not text:
             # Scanned/image-only page. Phase 6 would OCR this.
             continue
         docs.append(
             Document(
                 page_content=text,
-                metadata={"source": path.name, "path": str(path), "page": i},
+                metadata={"source": path.name, "path": str(path), "page": i,
+                          "section": section},
             )
         )
     if not docs:
@@ -104,9 +140,19 @@ def load_file(path: Path) -> list[Document]:
         raise ValueError(f"Unsupported file type: {suffix}")
     docs = loader(path)
     digest = file_hash(path)
+    extra = _sidecar(path.parent).get(path.name, {})
     for d in docs:
         d.metadata["file_hash"] = digest
+        d.metadata.update(extra)
+        d.metadata.setdefault("acl", "public")
     return docs
+
+
+def _sidecar(directory: Path) -> dict[str, dict]:
+    """Optional `documents.json` beside the files: per-file metadata (title,
+    company, period, `acl` group) attached to every chunk of that file."""
+    path = directory / "documents.json"
+    return json.loads(path.read_text()) if path.exists() else {}
 
 
 def discover_files(data_dir: Path) -> list[Path]:
@@ -119,4 +165,5 @@ def discover_files(data_dir: Path) -> list[Path]:
         if p.is_file()
         and p.suffix.lower() in SUPPORTED_SUFFIXES
         and not p.name.startswith(".")
+        and p.name != "documents.json"
     )

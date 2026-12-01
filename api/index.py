@@ -1,17 +1,8 @@
-"""Vercel entrypoint: the FastAPI app as a serverless function.
+"""Vercel entrypoint: the FastAPI app as one Python function.
 
-The deploy bundle is read-only and Chroma opens its SQLite file for writing, so
-the prebuilt index is copied to /tmp once per cold start.
+Everything it reads is shipped in the bundle, read-only: the numpy vector index
+(data/index), the BM25 arrays (data/lexical.npz) and the bge-small ONNX model
+(models/). Nothing is written at runtime, so there is no /tmp copying.
 """
 
-import os
-import shutil
-from pathlib import Path
-
-_src = Path(__file__).resolve().parent.parent / "data" / "chroma"
-_dst = Path("/tmp/chroma")
-if not _dst.exists():
-    shutil.copytree(_src, _dst)
-os.environ.setdefault("CHROMA_DIR", str(_dst))
-
-from app.api import app  # noqa: E402,F401
+from app.api import app  # noqa: F401

@@ -1,42 +1,50 @@
-.PHONY: setup check ingest demo rebuild stats ask debug chat serve ui smoke test lint eval eval-cheap eval-matrix up deploy clean
+.PHONY: setup check fetch questions index ingest stats ask debug chat serve ui smoke test lint eval eval-test eval-gate baseline results deploy clean
 
-PY := .venv/bin/python
-PIP := .venv/bin/pip
+# The venv locally, whatever python is on PATH in CI.
+PY ?= $(shell test -x .venv/bin/python && echo .venv/bin/python || echo python)
+# Chunking settings of the production index - chosen by the experiments in README.
+INDEX_ENV = $(shell cat index.env)
 
 setup:
 	python3 -m venv .venv
-	$(PIP) install --upgrade pip
-	$(PIP) install -r requirements.txt
+	.venv/bin/pip install --upgrade pip
+	.venv/bin/pip install -r requirements-dev.txt
 	@test -f .env || (cp .env.example .env && echo ">> Created .env - add your GOOGLE_API_KEY")
 
 check:
 	$(PY) -m app.cli check
 
+# Download the FinanceBench corpus (84 SEC filings, ~200 MB of PDFs).
+fetch:
+	$(PY) scripts/fetch_financebench.py
+
+# Rebuild eval/questions.jsonl from FinanceBench + the hand-written hard cases.
+questions:
+	$(PY) scripts/build_questions.py
+
+# Build the production index (data/index, data/lexical.npz) with the chosen settings.
+index:
+	env $(INDEX_ENV) $(PY) -m app.cli ingest
+
+# Index whatever DATA_DIR points at, with the current .env settings.
 ingest:
 	$(PY) -m app.cli ingest --verbose
-
-# Index the bundled Halcyon Robotics demo corpus (the one the golden set targets).
-demo:
-	DATA_DIR=corpus $(PY) -m app.cli ingest --verbose
-
-rebuild:
-	$(PY) -m app.cli ingest --rebuild --verbose
 
 stats:
 	$(PY) -m app.cli stats
 
-# usage: make ask Q="what is the leave policy?"
+# usage: make ask Q="What was 3M's FY2018 capital expenditure?"
 ask:
 	$(PY) -m app.cli ask "$(Q)" --verbose
 
-# usage: make debug Q="what is the leave policy?"  - shows every retrieval stage
+# usage: make debug Q="..."  - shows every retrieval stage
 debug:
 	$(PY) -m app.cli debug "$(Q)"
 
 chat:
 	$(PY) -m app.cli chat
 
-# API on :8000 - docs at http://localhost:8000/docs
+# API + web demo on :8000 (docs at /docs)
 serve:
 	$(PY) -m app.cli serve --reload
 
@@ -49,31 +57,36 @@ smoke:
 	$(PY) scripts/smoke_test.py
 
 test:
-	$(PY) -m pytest tests/ -v
+	$(PY) -m pytest tests/ -q
 
 lint:
-	.venv/bin/ruff check app ui scripts tests
+	$(PY) -m ruff check app ui scripts tests api
 
-# Golden-set evaluation against the demo corpus. Fails below the success criteria.
-eval: demo
-	$(PY) -m app.cli eval --gate
+# Full evaluation (retrieval + answers + judge) on the dev split. Uses the LLM.
+eval:
+	$(PY) -m app.cli eval --split dev --set llm_requests_per_minute=14
 
-# Retrieval metrics + abstention only: no generation, no judge.
-eval-cheap: demo
-	$(PY) -m app.cli eval --retrieval-only --gate
+# The reported numbers: the held-out test split, once.
+eval-test:
+	$(PY) -m app.cli eval --split test --name test --set llm_requests_per_minute=14
 
-# Retrieval-only A/B: every mode x reranker on the same questions.
-eval-matrix: demo
-	$(PY) -m app.cli eval --matrix
+# CI gate: retrieval on dev with reranking off - no LLM calls, no key needed.
+# Fails if any metric drops more than 0.02 below eval/baseline.json.
+eval-gate:
+	$(PY) -m app.cli eval --split dev --retrieval-only --rerank none --set query_rewrite=false --name gate --gate
 
-# api + ui + postgres/pgvector
-up:
-	docker compose up --build
+# Re-record the gate's baseline after an intended change.
+baseline:
+	$(PY) -m app.cli eval --split dev --retrieval-only --rerank none --set query_rewrite=false --name gate --save-baseline
 
-# Push to a Hugging Face Space. usage: make deploy SPACE=user/citewise (needs HF_TOKEN)
-deploy:
-	$(PY) scripts/deploy_hf.py $(SPACE)
+# Regenerate the results table and refusal chart in docs/ from eval/reports.
+results:
+	$(PY) scripts/results_table.py
+
+# Production deploy to Vercel (the function ships data/index, data/lexical.npz and the model).
+deploy: index
+	vercel deploy --prod
 
 clean:
-	rm -rf data/chroma data/manifest.json data/lexical_index.json eval/reports
+	rm -rf data/chroma data/index data/lexical.npz data/manifest.json eval/reports
 	find . -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || true

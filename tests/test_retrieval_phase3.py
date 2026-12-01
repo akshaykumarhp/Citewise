@@ -92,8 +92,8 @@ def test_lexical_index_roundtrips_through_disk(tmp_path):
 
 
 def test_corrupt_index_returns_none_rather_than_raising(tmp_path):
-    path = tmp_path / "lexical.json"
-    path.write_text("{not json")
+    path = tmp_path / "lexical.npz"
+    path.write_text("{not an index")
     assert LexicalIndex.load(path) is None
 
 
@@ -201,3 +201,17 @@ def test_filter_requires_all_keys_to_match():
 
 def test_missing_metadata_key_does_not_match():
     assert not _matches({"page": 1}, {"source": "a.pdf"})
+
+
+def test_failed_llm_rerank_signals_fallback_instead_of_zero_scores():
+    """Zero scores would fail the relevance gate and turn a provider outage (or a
+    spent quota) into confident refusals. None tells retrieval to keep fusion order."""
+    from langchain_core.runnables import RunnableLambda
+
+    from app.rerank import LLMReranker
+
+    def explode(_):
+        raise RuntimeError("429 RESOURCE_EXHAUSTED")
+
+    reranker = LLMReranker(llm=RunnableLambda(explode))
+    assert reranker.rerank("q", [_doc("a"), _doc("b")], top_n=2) is None

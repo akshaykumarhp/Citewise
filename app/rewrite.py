@@ -101,6 +101,10 @@ def rewrite_question(question: str, history: list[dict] | None, llm) -> str:
         )
         rewritten = text_of(response).strip().strip('"')
     except Exception as exc:  # noqa: BLE001 - a failed rewrite must never fail the query
+        from app.config import get_settings
+
+        if get_settings().strict_llm:
+            raise
         logger.warning("query rewrite failed (%s); using original question", exc)
         return question
 

@@ -1,0 +1,5 @@
+{
+ "threshold": 0.4,
+ "source": "eval/reports/rerank-llm.json (dev split, hybrid + LLM rerank, gemini-3.1-flash-lite)",
+ "why": "The reranker scores unanswerable questions 0, so every threshold above 0 refuses all of them. Answerable questions refused: 20% at 0.05, 21% from 0.15 to 0.40, 27% from 0.45. 0.40 is the strictest setting before false refusals jump. The remaining ~20% are retrieval misses (the evidence page never reached the candidates); a threshold cannot fix those."
+}

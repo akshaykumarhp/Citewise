@@ -1,0 +1,7661 @@
+{
+ "label": "chunk-recursive",
+ "retrieval_only": true,
+ "config": {
+  "mode": "hybrid",
+  "rerank": "none",
+  "k": 5,
+  "query_rewrite": false
+ },
+ "index": {
+  "chunk_strategy": "recursive",
+  "chunk_size": 1200,
+  "chunk_overlap": 200,
+  "parent_chunk_size": 0,
+  "contextual_headers": false,
+  "embedding_backend": "local",
+  "chat_model": "gemini-3.1-flash-lite",
+  "judge_model": ""
+ },
+ "summary": {
+  "n": 115,
+  "page_hit": 0.3333,
+  "doc_recall": 0.6333,
+  "mrr": 0.2102,
+  "ndcg": 0.2401,
+  "context_precision": 0.3652,
+  "correct": null,
+  "faithful": null,
+  "abstention": 0.0,
+  "false_refusals": 0.0,
+  "latency_ms_p50": 34.0,
+  "latency_ms_p95": 72.1,
+  "tokens_per_query": 0,
+  "usd_per_query": 0.0
+ },
+ "by_type": {
+  "numbers_tables": {
+   "n": 25,
+   "page_hit": 0.36,
+   "doc_recall": 0.56,
+   "mrr": 0.1907,
+   "ndcg": 0.2317,
+   "context_precision": 0.268,
+   "correct": null,
+   "faithful": null,
+   "abstention": null,
+   "false_refusals": 0.0
+  },
+  "single_fact": {
+   "n": 25,
+   "page_hit": 0.32,
+   "doc_recall": 0.8,
+   "mrr": 0.32,
+   "ndcg": 0.3169,
+   "context_precision": 0.4973,
+   "correct": null,
+   "faithful": null,
+   "abstention": null,
+   "false_refusals": 0.0
+  },
+  "multi_step": {
+   "n": 25,
+   "page_hit": 0.28,
+   "doc_recall": 0.8,
+   "mrr": 0.1247,
+   "ndcg": 0.1632,
+   "context_precision": 0.468,
+   "correct": null,
+   "faithful": null,
+   "abstention": null,
+   "false_refusals": 0.0
+  },
+  "multi_doc": {
+   "n": 6,
+   "page_hit": 1.0,
+   "doc_recall": 0.5,
+   "mrr": 0.5056,
+   "ndcg": 0.6365,
+   "context_precision": 0.3389,
+   "correct": null,
+   "faithful": null,
+   "abstention": null,
+   "false_refusals": 0.0
+  },
+  "multi_turn": {
+   "n": 9,
+   "page_hit": 0.0,
+   "doc_recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "correct": null,
+   "faithful": null,
+   "abstention": null,
+   "false_refusals": 0.0
+  },
+  "unanswerable": {
+   "n": 15,
+   "page_hit": null,
+   "doc_recall": null,
+   "mrr": null,
+   "ndcg": null,
+   "context_precision": null,
+   "correct": null,
+   "faithful": null,
+   "abstention": 0.0,
+   "false_refusals": null
+  },
+  "ambiguous": {
+   "n": 10,
+   "page_hit": null,
+   "doc_recall": null,
+   "mrr": null,
+   "ndcg": null,
+   "context_precision": null,
+   "correct": null,
+   "faithful": null,
+   "abstention": null,
+   "false_refusals": null
+  }
+ },
+ "rows": [
+  {
+   "id": "financebench_id_03029",
+   "type": "numbers_tables",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What is the FY2018 capital expenditure amount (in USD millions) for 3M? Give a response to the question by relying on the details shown in the cash flow statement.",
+   "retrieved": [
+    [
+     "3M_2023Q2_10Q.pdf",
+     70
+    ],
+    [
+     "3M_2022_10K.pdf",
+     37
+    ],
+    [
+     "3M_2018_10K.pdf",
+     51
+    ],
+    [
+     "3M_2022_10K.pdf",
+     41
+    ],
+    [
+     "3M_2023Q2_10Q.pdf",
+     74
+    ]
+   ],
+   "scores": [
+    0.7386,
+    0.738,
+    0.7453,
+    0.7382,
+    0.7678
+   ],
+   "kept": [
+    [
+     "3M_2023Q2_10Q.pdf",
+     70
+    ],
+    [
+     "3M_2022_10K.pdf",
+     37
+    ],
+    [
+     "3M_2018_10K.pdf",
+     51
+    ],
+    [
+     "3M_2022_10K.pdf",
+     41
+    ],
+    [
+     "3M_2023Q2_10Q.pdf",
+     74
+    ]
+   ],
+   "ms": 1006.1,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.2,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_04672",
+   "type": "numbers_tables",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Assume that you are a public equities analyst. Answer the following question by primarily using information that is shown in the balance sheet: what is the year end FY2018 net PPNE for 3M? Answer in USD billions.",
+   "retrieved": [
+    [
+     "3M_2018_10K.pdf",
+     44
+    ],
+    [
+     "3M_2022_10K.pdf",
+     91
+    ],
+    [
+     "3M_2018_10K.pdf",
+     51
+    ],
+    [
+     "3M_2023Q2_10Q.pdf",
+     24
+    ],
+    [
+     "3M_2018_10K.pdf",
+     100
+    ]
+   ],
+   "scores": [
+    0.7689,
+    0.0164,
+    0.7637,
+    0.0161,
+    0.7554
+   ],
+   "kept": [
+    [
+     "3M_2018_10K.pdf",
+     44
+    ],
+    [
+     "3M_2018_10K.pdf",
+     51
+    ],
+    [
+     "3M_2018_10K.pdf",
+     100
+    ]
+   ],
+   "ms": 31.0,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 1.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01226",
+   "type": "multi_step",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What drove operating margin change as of FY2022 for 3M? If operating margin is not a useful metric for a company like this, then please state that and explain why.",
+   "retrieved": [
+    [
+     "VERIZON_2021_10K.pdf",
+     27
+    ],
+    [
+     "COCACOLA_2022_10K.pdf",
+     50
+    ],
+    [
+     "3M_2018_10K.pdf",
+     28
+    ],
+    [
+     "AES_2022_10K.pdf",
+     96
+    ],
+    [
+     "COCACOLA_2021_10K.pdf",
+     47
+    ]
+   ],
+   "scores": [
+    0.7394,
+    0.76,
+    0.7744,
+    0.734,
+    0.7248
+   ],
+   "kept": [
+    [
+     "VERIZON_2021_10K.pdf",
+     27
+    ],
+    [
+     "COCACOLA_2022_10K.pdf",
+     50
+    ],
+    [
+     "3M_2018_10K.pdf",
+     28
+    ],
+    [
+     "AES_2022_10K.pdf",
+     96
+    ],
+    [
+     "COCACOLA_2021_10K.pdf",
+     47
+    ]
+   ],
+   "ms": 32.1,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_02987",
+   "type": "numbers_tables",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What is the FY2019 fixed asset turnover ratio for Activision Blizzard? Fixed asset turnover ratio is defined as: FY2019 revenue / (average PP&E between FY2018 and FY2019). Round your answer to two decimal places. Base your judgments on the information provided primarily in the statement of income and the statement of financial position.",
+   "retrieved": [
+    [
+     "ACTIVISIONBLIZZARD_2019_10K.pdf",
+     174
+    ],
+    [
+     "ACTIVISIONBLIZZARD_2019_10K.pdf",
+     69
+    ],
+    [
+     "WALMART_2018_10K.pdf",
+     150
+    ],
+    [
+     "ACTIVISIONBLIZZARD_2019_10K.pdf",
+     92
+    ],
+    [
+     "WALMART_2018_10K.pdf",
+     174
+    ]
+   ],
+   "scores": [
+    0.7553,
+    0.7876,
+    0.0164,
+    0.7799,
+    0.0161
+   ],
+   "kept": [
+    [
+     "ACTIVISIONBLIZZARD_2019_10K.pdf",
+     174
+    ],
+    [
+     "ACTIVISIONBLIZZARD_2019_10K.pdf",
+     69
+    ],
+    [
+     "ACTIVISIONBLIZZARD_2019_10K.pdf",
+     92
+    ]
+   ],
+   "ms": 42.6,
+   "hit": 1.0,
+   "doc_recall": 1.0,
+   "rr": 0.5,
+   "ndcg": 0.6309297535714575,
+   "context_precision": 1.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_04735",
+   "type": "numbers_tables",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "You are an investment banker and your only resource(s) to answer the following question is (are): the statement of financial position and the cash flow statement. Here's the question: what is the FY2015 operating cash flow ratio for Adobe? Operating cash flow ratio is defined as: cash from operations / total current liabilities. Round your answer to two decimal places.",
+   "retrieved": [
+    [
+     "COSTCO_2021_10K.pdf",
+     29
+    ],
+    [
+     "AMCOR_2020_10K.pdf",
+     35
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     42
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     40
+    ],
+    [
+     "3M_2022_10K.pdf",
+     41
+    ]
+   ],
+   "scores": [
+    0.7819,
+    0.773,
+    0.7584,
+    0.7562,
+    0.7489
+   ],
+   "kept": [
+    [
+     "COSTCO_2021_10K.pdf",
+     29
+    ],
+    [
+     "AMCOR_2020_10K.pdf",
+     35
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     42
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     40
+    ],
+    [
+     "3M_2022_10K.pdf",
+     41
+    ]
+   ],
+   "ms": 50.8,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_03856",
+   "type": "numbers_tables",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What is the FY2017 operating cash flow ratio for Adobe? Operating cash flow ratio is defined as: cash from operations / total current liabilities. Round your answer to two decimal places. Please utilize information provided primarily within the balance sheet and the cash flow statement.",
+   "retrieved": [
+    [
+     "3M_2022_10K.pdf",
+     41
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     40
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     42
+    ],
+    [
+     "GENERALMILLS_2022_10K.pdf",
+     90
+    ],
+    [
+     "COSTCO_2021_10K.pdf",
+     29
+    ]
+   ],
+   "scores": [
+    0.7457,
+    0.7438,
+    0.745,
+    0.7504,
+    0.7842
+   ],
+   "kept": [
+    [
+     "3M_2022_10K.pdf",
+     41
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     40
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     42
+    ],
+    [
+     "GENERALMILLS_2022_10K.pdf",
+     90
+    ],
+    [
+     "COSTCO_2021_10K.pdf",
+     29
+    ]
+   ],
+   "ms": 41.3,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01319",
+   "type": "multi_step",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What is the quantity of restructuring costs directly outlined in AES Corporation's income statements for FY2022? If restructuring costs are not explicitly outlined then state 0.",
+   "retrieved": [
+    [
+     "AMCOR_2020_10K.pdf",
+     67
+    ],
+    [
+     "AES_2022_10K.pdf",
+     84
+    ],
+    [
+     "JOHNSON_JOHNSON_2022_10K.pdf",
+     37
+    ],
+    [
+     "AES_2022_10K.pdf",
+     202
+    ],
+    [
+     "CORNING_2022_10K.pdf",
+     29
+    ]
+   ],
+   "scores": [
+    0.7419,
+    0.7781,
+    0.0164,
+    0.7698,
+    0.0161
+   ],
+   "kept": [
+    [
+     "AMCOR_2020_10K.pdf",
+     67
+    ],
+    [
+     "AES_2022_10K.pdf",
+     84
+    ],
+    [
+     "AES_2022_10K.pdf",
+     202
+    ]
+   ],
+   "ms": 31.3,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.6666666666666666,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00540",
+   "type": "multi_step",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Roughly how many times has AES Corporation sold its inventory in FY2022? Calculate inventory turnover ratio for the FY2022; if conventional inventory management is not meaningful for the company then state that and explain why.",
+   "retrieved": [
+    [
+     "CVSHEALTH_2018_10K.pdf",
+     291
+    ],
+    [
+     "AES_2022_10K.pdf",
+     84
+    ],
+    [
+     "WALMART_2018_10K.pdf",
+     174
+    ],
+    [
+     "AES_2022_10K.pdf",
+     99
+    ],
+    [
+     "WALMART_2018_10K.pdf",
+     49
+    ]
+   ],
+   "scores": [
+    0.6927,
+    0.7272,
+    0.0164,
+    0.7208,
+    0.0161
+   ],
+   "kept": [
+    [
+     "CVSHEALTH_2018_10K.pdf",
+     291
+    ],
+    [
+     "AES_2022_10K.pdf",
+     84
+    ],
+    [
+     "AES_2022_10K.pdf",
+     99
+    ]
+   ],
+   "ms": 32.3,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.6666666666666666,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_10420",
+   "type": "numbers_tables",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Based on the information provided primarily in the statement of financial position and the statement of income, what is AES's FY2022 return on assets (ROA)? ROA is defined as: FY2022 net income / (average total assets between FY2021 and FY2022). Round your answer to two decimal places.",
+   "retrieved": [
+    [
+     "WALMART_2020_10K.pdf",
+     34
+    ],
+    [
+     "WALMART_2018_10K.pdf",
+     40
+    ],
+    [
+     "WALMART_2019_10K.pdf",
+     33
+    ],
+    [
+     "WALMART_2018_10K.pdf",
+     39
+    ],
+    [
+     "WALMART_2019_10K.pdf",
+     32
+    ]
+   ],
+   "scores": [
+    0.7974,
+    0.8238,
+    0.7725,
+    0.7766,
+    0.7622
+   ],
+   "kept": [
+    [
+     "WALMART_2020_10K.pdf",
+     34
+    ],
+    [
+     "WALMART_2018_10K.pdf",
+     40
+    ],
+    [
+     "WALMART_2019_10K.pdf",
+     33
+    ],
+    [
+     "WALMART_2018_10K.pdf",
+     39
+    ],
+    [
+     "WALMART_2019_10K.pdf",
+     32
+    ]
+   ],
+   "ms": 44.4,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_08135",
+   "type": "numbers_tables",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What is Amazon's year-over-year change in revenue from FY2016 to FY2017 (in units of percents and round to one decimal place)? Calculate what was asked by utilizing the line items clearly shown in the statement of income.",
+   "retrieved": [
+    [
+     "COCACOLA_2017_10K.pdf",
+     49
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     45
+    ],
+    [
+     "COSTCO_2021_10K.pdf",
+     23
+    ],
+    [
+     "PEPSICO_2021_10K.pdf",
+     40
+    ],
+    [
+     "AMAZON_2017_10K.pdf",
+     38
+    ]
+   ],
+   "scores": [
+    0.7444,
+    0.0164,
+    0.7364,
+    0.0161,
+    0.7352
+   ],
+   "kept": [
+    [
+     "COCACOLA_2017_10K.pdf",
+     49
+    ],
+    [
+     "COSTCO_2021_10K.pdf",
+     23
+    ],
+    [
+     "AMAZON_2017_10K.pdf",
+     38
+    ]
+   ],
+   "ms": 36.9,
+   "hit": 1.0,
+   "doc_recall": 1.0,
+   "rr": 0.2,
+   "ndcg": 0.38685280723454163,
+   "context_precision": 0.3333333333333333,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00799",
+   "type": "multi_step",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Has AMCOR's quick ratio improved or declined between FY2023 and FY2022? If the quick ratio is not something that a financial analyst would ask about a company like this, then state that and explain why.",
+   "retrieved": [
+    [
+     "AMCOR_2023Q4_EARNINGS.pdf",
+     3
+    ],
+    [
+     "CVSHEALTH_2022_10K.pdf",
+     94
+    ],
+    [
+     "AMCOR_2023Q4_EARNINGS.pdf",
+     7
+    ],
+    [
+     "CVSHEALTH_2018_10K.pdf",
+     285
+    ],
+    [
+     "AMCOR_2020_10K.pdf",
+     17
+    ]
+   ],
+   "scores": [
+    0.7085,
+    0.0164,
+    0.6994,
+    0.0161,
+    0.6943
+   ],
+   "kept": [
+    [
+     "AMCOR_2023Q4_EARNINGS.pdf",
+     3
+    ],
+    [
+     "AMCOR_2023Q4_EARNINGS.pdf",
+     7
+    ],
+    [
+     "AMCOR_2020_10K.pdf",
+     17
+    ]
+   ],
+   "ms": 35.7,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01148",
+   "type": "multi_step",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What industry does AMCOR primarily operate in?",
+   "retrieved": [
+    [
+     "AMCOR_2023_10K.pdf",
+     151
+    ],
+    [
+     "AMCOR_2023_10K.pdf",
+     5
+    ],
+    [
+     "AMCOR_2023Q2_10Q.pdf",
+     54
+    ],
+    [
+     "AMCOR_2023_10K.pdf",
+     152
+    ],
+    [
+     "AMCOR_2023Q4_EARNINGS.pdf",
+     6
+    ]
+   ],
+   "scores": [
+    0.6719,
+    0.7475,
+    0.6674,
+    0.6655,
+    0.7786
+   ],
+   "kept": [
+    [
+     "AMCOR_2023_10K.pdf",
+     151
+    ],
+    [
+     "AMCOR_2023_10K.pdf",
+     5
+    ],
+    [
+     "AMCOR_2023Q2_10Q.pdf",
+     54
+    ],
+    [
+     "AMCOR_2023_10K.pdf",
+     152
+    ],
+    [
+     "AMCOR_2023Q4_EARNINGS.pdf",
+     6
+    ]
+   ],
+   "ms": 19.5,
+   "hit": 1.0,
+   "doc_recall": 1.0,
+   "rr": 0.5,
+   "ndcg": 0.6309297535714575,
+   "context_precision": 0.6,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01928",
+   "type": "single_fact",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What Was AMCOR's Adjusted Non GAAP EBITDA for FY 2023",
+   "retrieved": [
+    [
+     "AMCOR_2023Q4_EARNINGS.pdf",
+     1
+    ],
+    [
+     "AMCOR_2023Q2_10Q.pdf",
+     42
+    ],
+    [
+     "AMCOR_2023Q4_EARNINGS.pdf",
+     11
+    ],
+    [
+     "AMCOR_2023Q4_EARNINGS.pdf",
+     7
+    ],
+    [
+     "AMCOR_2023Q4_EARNINGS.pdf",
+     3
+    ]
+   ],
+   "scores": [
+    0.8098,
+    0.777,
+    0.7518,
+    0.0164,
+    0.7969
+   ],
+   "kept": [
+    [
+     "AMCOR_2023Q4_EARNINGS.pdf",
+     1
+    ],
+    [
+     "AMCOR_2023Q2_10Q.pdf",
+     42
+    ],
+    [
+     "AMCOR_2023Q4_EARNINGS.pdf",
+     11
+    ],
+    [
+     "AMCOR_2023Q4_EARNINGS.pdf",
+     3
+    ]
+   ],
+   "ms": 28.6,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.75,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01930",
+   "type": "single_fact",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "How much was the Real change in Sales for AMCOR in FY 2023 vs FY 2022, if we exclude the impact of FX movement, passthrough costs and one-off items?",
+   "retrieved": [
+    [
+     "AMCOR_2023Q4_EARNINGS.pdf",
+     3
+    ],
+    [
+     "AMCOR_2023_10K.pdf",
+     93
+    ],
+    [
+     "LOCKHEEDMARTIN_2022_10K.pdf",
+     32
+    ],
+    [
+     "AMCOR_2023Q2_10Q.pdf",
+     42
+    ],
+    [
+     "LOCKHEEDMARTIN_2021_10K.pdf",
+     34
+    ]
+   ],
+   "scores": [
+    0.7833,
+    0.7055,
+    0.0164,
+    0.7244,
+    0.0161
+   ],
+   "kept": [
+    [
+     "AMCOR_2023Q4_EARNINGS.pdf",
+     3
+    ],
+    [
+     "AMCOR_2023_10K.pdf",
+     93
+    ],
+    [
+     "AMCOR_2023Q2_10Q.pdf",
+     42
+    ]
+   ],
+   "ms": 35.9,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.3333333333333333,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01198",
+   "type": "multi_step",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What drove revenue change as of the FY22 for AMD?",
+   "retrieved": [
+    [
+     "AMD_2015_10K.pdf",
+     3
+    ],
+    [
+     "AMD_2015_10K.pdf",
+     3
+    ],
+    [
+     "AMD_2015_10K.pdf",
+     3
+    ],
+    [
+     "AMD_2022_10K.pdf",
+     43
+    ],
+    [
+     "BESTBUY_2017_10K.pdf",
+     32
+    ]
+   ],
+   "scores": [
+    0.7011,
+    0.6937,
+    0.6875,
+    0.7101,
+    0.0164
+   ],
+   "kept": [
+    [
+     "AMD_2015_10K.pdf",
+     3
+    ],
+    [
+     "AMD_2015_10K.pdf",
+     3
+    ],
+    [
+     "AMD_2015_10K.pdf",
+     3
+    ],
+    [
+     "AMD_2022_10K.pdf",
+     43
+    ]
+   ],
+   "ms": 20.7,
+   "hit": 1.0,
+   "doc_recall": 1.0,
+   "rr": 0.25,
+   "ndcg": 0.43067655807339306,
+   "context_precision": 0.25,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00757",
+   "type": "single_fact",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Did AMD report customer concentration in FY22?",
+   "retrieved": [
+    [
+     "AMD_2015_10K.pdf",
+     100
+    ],
+    [
+     "AMD_2022_10K.pdf",
+     14
+    ],
+    [
+     "AMD_2022_10K.pdf",
+     102
+    ],
+    [
+     "AMD_2022_10K.pdf",
+     43
+    ],
+    [
+     "AMD_2015_10K.pdf",
+     8
+    ]
+   ],
+   "scores": [
+    0.6794,
+    0.7025,
+    0.0164,
+    0.6924,
+    0.6896
+   ],
+   "kept": [
+    [
+     "AMD_2015_10K.pdf",
+     100
+    ],
+    [
+     "AMD_2022_10K.pdf",
+     14
+    ],
+    [
+     "AMD_2022_10K.pdf",
+     43
+    ],
+    [
+     "AMD_2015_10K.pdf",
+     8
+    ]
+   ],
+   "ms": 30.3,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.5,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00476",
+   "type": "multi_step",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Which debt securities are registered to trade on a national securities exchange under American Express' name as of 2022?",
+   "retrieved": [
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     1
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     252
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     68
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     162
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     150
+    ]
+   ],
+   "scores": [
+    0.7705,
+    0.7067,
+    0.6889,
+    0.7517,
+    0.6995
+   ],
+   "kept": [
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     1
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     252
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     68
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     162
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     150
+    ]
+   ],
+   "ms": 35.0,
+   "hit": 1.0,
+   "doc_recall": 1.0,
+   "rr": 1.0,
+   "ndcg": 1.0,
+   "context_precision": 1.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01028",
+   "type": "multi_step",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What are the geographies that American Express primarily operates in as of 2022?",
+   "retrieved": [
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     5
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     252
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     6
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     32
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     254
+    ]
+   ],
+   "scores": [
+    0.71,
+    0.6709,
+    0.7132,
+    0.6747,
+    0.6552
+   ],
+   "kept": [
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     5
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     252
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     6
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     32
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     254
+    ]
+   ],
+   "ms": 32.7,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 1.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00720",
+   "type": "multi_step",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What drove gross margin change as of the FY2022 for American Express? If gross margin is not a useful metric for a company like this, then please state that and explain why.",
+   "retrieved": [
+    [
+     "COCACOLA_2021_10K.pdf",
+     47
+    ],
+    [
+     "COCACOLA_2022_10K.pdf",
+     48
+    ],
+    [
+     "COCACOLA_2021_10K.pdf",
+     47
+    ],
+    [
+     "BLOCK_2016_10K.pdf",
+     41
+    ],
+    [
+     "BLOCK_2020_10K.pdf",
+     53
+    ]
+   ],
+   "scores": [
+    0.7177,
+    0.6883,
+    0.6817,
+    0.7302,
+    0.7247
+   ],
+   "kept": [
+    [
+     "COCACOLA_2021_10K.pdf",
+     47
+    ],
+    [
+     "COCACOLA_2022_10K.pdf",
+     48
+    ],
+    [
+     "COCACOLA_2021_10K.pdf",
+     47
+    ],
+    [
+     "BLOCK_2016_10K.pdf",
+     41
+    ],
+    [
+     "BLOCK_2020_10K.pdf",
+     53
+    ]
+   ],
+   "ms": 33.5,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01964",
+   "type": "single_fact",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What was the largest liability in American Express's Balance Sheet in 2022?",
+   "retrieved": [
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     152
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     92
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     150
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     5
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     126
+    ]
+   ],
+   "scores": [
+    0.7146,
+    0.7243,
+    0.7027,
+    0.686,
+    0.7321
+   ],
+   "kept": [
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     152
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     92
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     150
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     5
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     126
+    ]
+   ],
+   "ms": 25.2,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 1.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01981",
+   "type": "single_fact",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Was American Express able to retain card members during 2022?",
+   "retrieved": [
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     5
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     6
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     254
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     7
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     126
+    ]
+   ],
+   "scores": [
+    0.7483,
+    0.7022,
+    0.686,
+    0.0164,
+    0.7317
+   ],
+   "kept": [
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     5
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     6
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     254
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     126
+    ]
+   ],
+   "ms": 20.9,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 1.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_04254",
+   "type": "numbers_tables",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Basing your judgments off of the cash flow statement and the income statement, what is American Water Works's FY2021 unadjusted operating income + depreciation and amortization from the cash flow statement (unadjusted EBITDA) in USD millions?",
+   "retrieved": [
+    [
+     "AMERICANWATERWORKS_2021_10K.pdf",
+     88
+    ],
+    [
+     "AMERICANWATERWORKS_2022_10K.pdf",
+     85
+    ],
+    [
+     "AMERICANWATERWORKS_2020_10K.pdf",
+     86
+    ],
+    [
+     "AMERICANWATERWORKS_2022_10K.pdf",
+     84
+    ],
+    [
+     "GENERALMILLS_2022_10K.pdf",
+     89
+    ]
+   ],
+   "scores": [
+    0.84,
+    0.838,
+    0.8372,
+    0.7713,
+    0.0164
+   ],
+   "kept": [
+    [
+     "AMERICANWATERWORKS_2021_10K.pdf",
+     88
+    ],
+    [
+     "AMERICANWATERWORKS_2022_10K.pdf",
+     85
+    ],
+    [
+     "AMERICANWATERWORKS_2020_10K.pdf",
+     86
+    ],
+    [
+     "AMERICANWATERWORKS_2022_10K.pdf",
+     84
+    ]
+   ],
+   "ms": 80.5,
+   "hit": 1.0,
+   "doc_recall": 1.0,
+   "rr": 1.0,
+   "ndcg": 1.0,
+   "context_precision": 0.25,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_02608",
+   "type": "numbers_tables",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "In agreement with the information outlined in the income statement, what is the FY2015 - FY2017 3 year average net profit margin (as a %) for Best Buy? Answer in units of percents and round to one decimal place.",
+   "retrieved": [
+    [
+     "GENERALMILLS_2020_10K.pdf",
+     40
+    ],
+    [
+     "BESTBUY_2023_10K.pdf",
+     66
+    ],
+    [
+     "GENERALMILLS_2022_10K.pdf",
+     37
+    ],
+    [
+     "BESTBUY_2024Q2_10Q.pdf",
+     18
+    ],
+    [
+     "BESTBUY_2019_10K.pdf",
+     25
+    ]
+   ],
+   "scores": [
+    0.7937,
+    0.0164,
+    0.7851,
+    0.0161,
+    0.7827
+   ],
+   "kept": [
+    [
+     "GENERALMILLS_2020_10K.pdf",
+     40
+    ],
+    [
+     "GENERALMILLS_2022_10K.pdf",
+     37
+    ],
+    [
+     "BESTBUY_2019_10K.pdf",
+     25
+    ]
+   ],
+   "ms": 54.1,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_04417",
+   "type": "numbers_tables",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What is the year end FY2019 total amount of inventories for Best Buy? Answer in USD millions. Base your judgments on the information provided primarily in the balance sheet.",
+   "retrieved": [
+    [
+     "BESTBUY_2019_10K.pdf",
+     82
+    ],
+    [
+     "BESTBUY_2019_10K.pdf",
+     32
+    ],
+    [
+     "BESTBUY_2023_10K.pdf",
+     26
+    ],
+    [
+     "BESTBUY_2024Q2_10Q.pdf",
+     14
+    ],
+    [
+     "BESTBUY_2023_10K.pdf",
+     27
+    ]
+   ],
+   "scores": [
+    0.747,
+    0.7385,
+    0.7351,
+    0.7723,
+    0.0164
+   ],
+   "kept": [
+    [
+     "BESTBUY_2019_10K.pdf",
+     82
+    ],
+    [
+     "BESTBUY_2019_10K.pdf",
+     32
+    ],
+    [
+     "BESTBUY_2023_10K.pdf",
+     26
+    ],
+    [
+     "BESTBUY_2024Q2_10Q.pdf",
+     14
+    ]
+   ],
+   "ms": 54.7,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.5,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01077",
+   "type": "multi_step",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What are major acquisitions that Best Buy has done in FY2023, FY2022 and FY2021?",
+   "retrieved": [
+    [
+     "BESTBUY_2019_10K.pdf",
+     101
+    ],
+    [
+     "BESTBUY_2017_10K.pdf",
+     103
+    ],
+    [
+     "BESTBUY_2017_10K.pdf",
+     104
+    ],
+    [
+     "BESTBUY_2023_10K.pdf",
+     69
+    ],
+    [
+     "BESTBUY_2017_10K.pdf",
+     4
+    ]
+   ],
+   "scores": [
+    0.6827,
+    0.6735,
+    0.6655,
+    0.6673,
+    0.651
+   ],
+   "kept": [
+    [
+     "BESTBUY_2019_10K.pdf",
+     101
+    ],
+    [
+     "BESTBUY_2017_10K.pdf",
+     103
+    ],
+    [
+     "BESTBUY_2017_10K.pdf",
+     104
+    ],
+    [
+     "BESTBUY_2023_10K.pdf",
+     69
+    ],
+    [
+     "BESTBUY_2017_10K.pdf",
+     4
+    ]
+   ],
+   "ms": 45.1,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.2,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00288",
+   "type": "single_fact",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Was there any drop in Cash & Cash equivalents between FY 2023 and Q2 of FY2024?",
+   "retrieved": [
+    [
+     "BESTBUY_2024Q2_10Q.pdf",
+     20
+    ],
+    [
+     "BESTBUY_2023_10K.pdf",
+     29
+    ],
+    [
+     "BESTBUY_2023_10K.pdf",
+     29
+    ],
+    [
+     "AMCOR_2023Q4_EARNINGS.pdf",
+     9
+    ],
+    [
+     "BESTBUY_2024Q2_10Q.pdf",
+     21
+    ]
+   ],
+   "scores": [
+    0.7907,
+    0.7768,
+    0.7465,
+    0.7247,
+    0.7329
+   ],
+   "kept": [
+    [
+     "BESTBUY_2024Q2_10Q.pdf",
+     20
+    ],
+    [
+     "BESTBUY_2023_10K.pdf",
+     29
+    ],
+    [
+     "BESTBUY_2023_10K.pdf",
+     29
+    ],
+    [
+     "AMCOR_2023Q4_EARNINGS.pdf",
+     9
+    ],
+    [
+     "BESTBUY_2024Q2_10Q.pdf",
+     21
+    ]
+   ],
+   "ms": 39.5,
+   "hit": 1.0,
+   "doc_recall": 1.0,
+   "rr": 1.0,
+   "ndcg": 1.0,
+   "context_precision": 0.4,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01902",
+   "type": "single_fact",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Which Best Buy product category performed the best (by top line) in the domestic (USA) Market during Q2 of FY2024?",
+   "retrieved": [
+    [
+     "BESTBUY_2019_10K.pdf",
+     4
+    ],
+    [
+     "BESTBUY_2023_10K.pdf",
+     23
+    ],
+    [
+     "BESTBUY_2023_10K.pdf",
+     26
+    ],
+    [
+     "BESTBUY_2023_10K.pdf",
+     4
+    ],
+    [
+     "BESTBUY_2023_10K.pdf",
+     4
+    ]
+   ],
+   "scores": [
+    0.6966,
+    0.6706,
+    0.7007,
+    0.6504,
+    0.655
+   ],
+   "kept": [
+    [
+     "BESTBUY_2019_10K.pdf",
+     4
+    ],
+    [
+     "BESTBUY_2023_10K.pdf",
+     23
+    ],
+    [
+     "BESTBUY_2023_10K.pdf",
+     26
+    ],
+    [
+     "BESTBUY_2023_10K.pdf",
+     4
+    ],
+    [
+     "BESTBUY_2023_10K.pdf",
+     4
+    ]
+   ],
+   "ms": 35.0,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_04660",
+   "type": "numbers_tables",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Considering the data in the balance sheet, what is Block's (formerly known as Square) FY2016 working capital ratio? Define working capital ratio as total current assets divided by total current liabilities. Round your answer to two decimal places.",
+   "retrieved": [
+    [
+     "3M_2022_10K.pdf",
+     38
+    ],
+    [
+     "3M_2018_10K.pdf",
+     44
+    ],
+    [
+     "CORNING_2022_10K.pdf",
+     34
+    ],
+    [
+     "CORNING_2020_10K.pdf",
+     43
+    ],
+    [
+     "3M_2023Q2_10Q.pdf",
+     71
+    ]
+   ],
+   "scores": [
+    0.7658,
+    0.7614,
+    0.7524,
+    0.7318,
+    0.7556
+   ],
+   "kept": [
+    [
+     "3M_2022_10K.pdf",
+     38
+    ],
+    [
+     "3M_2018_10K.pdf",
+     44
+    ],
+    [
+     "CORNING_2022_10K.pdf",
+     34
+    ],
+    [
+     "CORNING_2020_10K.pdf",
+     43
+    ],
+    [
+     "3M_2023Q2_10Q.pdf",
+     71
+    ]
+   ],
+   "ms": 39.2,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_07661",
+   "type": "numbers_tables",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Using the cash flow statement, answer the following question to the best of your abilities: how much did Block (formerly known as Square) generate in cash flow from operating activities in FY2020? Answer in USD millions.",
+   "retrieved": [
+    [
+     "BLOCK_2020_10K.pdf",
+     17
+    ],
+    [
+     "3M_2023Q2_10Q.pdf",
+     74
+    ],
+    [
+     "BLOCK_2020_10K.pdf",
+     90
+    ],
+    [
+     "3M_2022_10K.pdf",
+     41
+    ],
+    [
+     "BLOCK_2016_10K.pdf",
+     73
+    ]
+   ],
+   "scores": [
+    0.7835,
+    0.0164,
+    0.7698,
+    0.0161,
+    0.7546
+   ],
+   "kept": [
+    [
+     "BLOCK_2020_10K.pdf",
+     17
+    ],
+    [
+     "BLOCK_2020_10K.pdf",
+     90
+    ],
+    [
+     "BLOCK_2016_10K.pdf",
+     73
+    ]
+   ],
+   "ms": 57.2,
+   "hit": 1.0,
+   "doc_recall": 1.0,
+   "rr": 0.3333333333333333,
+   "ndcg": 0.5,
+   "context_precision": 0.6666666666666666,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00517",
+   "type": "multi_step",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Are there any product categories / service categories that represent more than 20% of Boeing's revenue for FY2022?",
+   "retrieved": [
+    [
+     "BOEING_2022_10K.pdf",
+     55
+    ],
+    [
+     "KRAFTHEINZ_2019_10K.pdf",
+     12
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     62
+    ],
+    [
+     "GENERALMILLS_2020_10K.pdf",
+     9
+    ],
+    [
+     "BOEING_2018_10K.pdf",
+     50
+    ]
+   ],
+   "scores": [
+    0.7419,
+    0.0164,
+    0.7347,
+    0.0161,
+    0.7139
+   ],
+   "kept": [
+    [
+     "BOEING_2022_10K.pdf",
+     55
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     62
+    ],
+    [
+     "BOEING_2018_10K.pdf",
+     50
+    ]
+   ],
+   "ms": 34.4,
+   "hit": 1.0,
+   "doc_recall": 1.0,
+   "rr": 0.3333333333333333,
+   "ndcg": 0.5,
+   "context_precision": 0.6666666666666666,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01091",
+   "type": "multi_step",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Has Boeing reported any materially important ongoing legal battles from FY2022?",
+   "retrieved": [
+    [
+     "BOEING_2022_10K.pdf",
+     63
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     16
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     113
+    ],
+    [
+     "AMERICANWATERWORKS_2021_10K.pdf",
+     3
+    ],
+    [
+     "LOCKHEEDMARTIN_2021_10K.pdf",
+     21
+    ]
+   ],
+   "scores": [
+    0.6947,
+    0.6913,
+    0.7157,
+    0.0164,
+    0.7153
+   ],
+   "kept": [
+    [
+     "BOEING_2022_10K.pdf",
+     63
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     16
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     113
+    ],
+    [
+     "LOCKHEEDMARTIN_2021_10K.pdf",
+     21
+    ]
+   ],
+   "ms": 24.5,
+   "hit": 1.0,
+   "doc_recall": 1.0,
+   "rr": 0.3333333333333333,
+   "ndcg": 0.5,
+   "context_precision": 0.75,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00678",
+   "type": "multi_step",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Does Boeing have an improving gross margin profile as of FY2022? If gross margin is not a useful metric for a company like this, then state that and explain why.",
+   "retrieved": [
+    [
+     "COCACOLA_2021_10K.pdf",
+     47
+    ],
+    [
+     "COSTCO_2021_10K.pdf",
+     26
+    ],
+    [
+     "COCACOLA_2021_10K.pdf",
+     47
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     62
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     24
+    ]
+   ],
+   "scores": [
+    0.6916,
+    0.6881,
+    0.6719,
+    0.7048,
+    0.6967
+   ],
+   "kept": [
+    [
+     "COCACOLA_2021_10K.pdf",
+     47
+    ],
+    [
+     "COSTCO_2021_10K.pdf",
+     26
+    ],
+    [
+     "COCACOLA_2021_10K.pdf",
+     47
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     62
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     24
+    ]
+   ],
+   "ms": 32.9,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.4,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01290",
+   "type": "multi_step",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Who are the primary customers of Boeing as of FY2022?",
+   "retrieved": [
+    [
+     "BOEING_2022_10K.pdf",
+     128
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     129
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     5
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     55
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     3
+    ]
+   ],
+   "scores": [
+    0.6996,
+    0.6829,
+    0.6616,
+    0.7132,
+    0.0164
+   ],
+   "kept": [
+    [
+     "BOEING_2022_10K.pdf",
+     128
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     129
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     5
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     55
+    ]
+   ],
+   "ms": 19.9,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 1.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00494",
+   "type": "single_fact",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What production rate changes is Boeing forecasting for FY2023?",
+   "retrieved": [
+    [
+     "BOEING_2022_10K.pdf",
+     9
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     9
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     55
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     3
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     62
+    ]
+   ],
+   "scores": [
+    0.7352,
+    0.7122,
+    0.7432,
+    0.0164,
+    0.7382
+   ],
+   "kept": [
+    [
+     "BOEING_2022_10K.pdf",
+     9
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     9
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     55
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     62
+    ]
+   ],
+   "ms": 20.4,
+   "hit": 1.0,
+   "doc_recall": 1.0,
+   "rr": 1.0,
+   "ndcg": 1.0,
+   "context_precision": 1.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_06272",
+   "type": "numbers_tables",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What is Coca Cola's FY2022 dividend payout ratio (using total cash dividends paid and net income attributable to shareholders)? Round answer to two decimal places. Answer the question asked by assuming you only have access to information clearly displayed in the cash flow statement and the income statement.",
+   "retrieved": [
+    [
+     "COCACOLA_2017_10K.pdf",
+     130
+    ],
+    [
+     "COCACOLA_2022_10K.pdf",
+     69
+    ],
+    [
+     "COCACOLA_2017_10K.pdf",
+     82
+    ],
+    [
+     "COCACOLA_2021_10K.pdf",
+     66
+    ],
+    [
+     "3M_2022_10K.pdf",
+     41
+    ]
+   ],
+   "scores": [
+    0.7775,
+    0.7901,
+    0.0164,
+    0.788,
+    0.0161
+   ],
+   "kept": [
+    [
+     "COCACOLA_2017_10K.pdf",
+     130
+    ],
+    [
+     "COCACOLA_2022_10K.pdf",
+     69
+    ],
+    [
+     "COCACOLA_2021_10K.pdf",
+     66
+    ]
+   ],
+   "ms": 53.4,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.3333333333333333,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_10130",
+   "type": "numbers_tables",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Based on the information provided primarily in the balance sheet and the statement of income, what is FY2020 days payable outstanding (DPO) for Corning? DPO is defined as: 365 * (average accounts payable between FY2019 and FY2020) / (FY2020 COGS + change in inventory between FY2019 and FY2020). Round your answer to two decimal places.",
+   "retrieved": [
+    [
+     "CORNING_2021_10K.pdf",
+     41
+    ],
+    [
+     "CORNING_2022_10K.pdf",
+     128
+    ],
+    [
+     "CORNING_2022_10K.pdf",
+     76
+    ],
+    [
+     "CORNING_2020_10K.pdf",
+     43
+    ],
+    [
+     "CORNING_2022_10K.pdf",
+     89
+    ]
+   ],
+   "scores": [
+    0.7702,
+    0.7859,
+    0.771,
+    0.0161,
+    0.7704
+   ],
+   "kept": [
+    [
+     "CORNING_2021_10K.pdf",
+     41
+    ],
+    [
+     "CORNING_2022_10K.pdf",
+     128
+    ],
+    [
+     "CORNING_2022_10K.pdf",
+     76
+    ],
+    [
+     "CORNING_2022_10K.pdf",
+     89
+    ]
+   ],
+   "ms": 61.1,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_05915",
+   "type": "numbers_tables",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What is the FY2018 fixed asset turnover ratio for CVS Health? Fixed asset turnover ratio is defined as: FY2018 revenue / (average PP&E between FY2017 and FY2018). Round your answer to two decimal places. Calculate what was asked by utilizing the line items clearly shown in the P&L statement and the balance sheet.",
+   "retrieved": [
+    [
+     "BOEING_2022_10K.pdf",
+     97
+    ],
+    [
+     "WALMART_2018_10K.pdf",
+     174
+    ],
+    [
+     "BOEING_2018_10K.pdf",
+     96
+    ],
+    [
+     "WALMART_2018_10K.pdf",
+     150
+    ],
+    [
+     "CVSHEALTH_2022_10K.pdf",
+     113
+    ]
+   ],
+   "scores": [
+    0.757,
+    0.0164,
+    0.7541,
+    0.0161,
+    0.7487
+   ],
+   "kept": [
+    [
+     "BOEING_2022_10K.pdf",
+     97
+    ],
+    [
+     "BOEING_2018_10K.pdf",
+     96
+    ],
+    [
+     "CVSHEALTH_2022_10K.pdf",
+     113
+    ]
+   ],
+   "ms": 43.5,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00790",
+   "type": "multi_step",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Is CVS Health a capital-intensive business based on FY2022 data?",
+   "retrieved": [
+    [
+     "CVSHEALTH_2018_10K.pdf",
+     308
+    ],
+    [
+     "CVSHEALTH_2018_10K.pdf",
+     3
+    ],
+    [
+     "CVSHEALTH_2022_10K.pdf",
+     4
+    ],
+    [
+     "CVSHEALTH_2022_10K.pdf",
+     114
+    ],
+    [
+     "AES_2022_10K.pdf",
+     64
+    ]
+   ],
+   "scores": [
+    0.7172,
+    0.7183,
+    0.7147,
+    0.7468,
+    0.0164
+   ],
+   "kept": [
+    [
+     "CVSHEALTH_2018_10K.pdf",
+     308
+    ],
+    [
+     "CVSHEALTH_2018_10K.pdf",
+     3
+    ],
+    [
+     "CVSHEALTH_2022_10K.pdf",
+     4
+    ],
+    [
+     "CVSHEALTH_2022_10K.pdf",
+     114
+    ]
+   ],
+   "ms": 28.6,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.5,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01107",
+   "type": "multi_step",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Has CVS Health reported any materially important ongoing legal battles from 2022, 2021 and 2020?",
+   "retrieved": [
+    [
+     "CVSHEALTH_2022_10K.pdf",
+     66
+    ],
+    [
+     "CVSHEALTH_2022_10K.pdf",
+     174
+    ],
+    [
+     "CVSHEALTH_2022_10K.pdf",
+     182
+    ],
+    [
+     "CVSHEALTH_2022_10K.pdf",
+     177
+    ],
+    [
+     "CVSHEALTH_2022_10K.pdf",
+     133
+    ]
+   ],
+   "scores": [
+    0.6898,
+    0.7306,
+    0.7055,
+    0.6845,
+    0.6782
+   ],
+   "kept": [
+    [
+     "CVSHEALTH_2022_10K.pdf",
+     66
+    ],
+    [
+     "CVSHEALTH_2022_10K.pdf",
+     174
+    ],
+    [
+     "CVSHEALTH_2022_10K.pdf",
+     182
+    ],
+    [
+     "CVSHEALTH_2022_10K.pdf",
+     177
+    ],
+    [
+     "CVSHEALTH_2022_10K.pdf",
+     133
+    ]
+   ],
+   "ms": 24.6,
+   "hit": 1.0,
+   "doc_recall": 1.0,
+   "rr": 0.5,
+   "ndcg": 0.6309297535714575,
+   "context_precision": 1.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00839",
+   "type": "single_fact",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Does Foot Locker's new CEO have previous CEO experience in a similar company to Footlocker?",
+   "retrieved": [
+    [
+     "FOOTLOCKER_2022_8K_dated_2022-08-19.pdf",
+     29
+    ],
+    [
+     "FOOTLOCKER_2022_8K_dated_2022-08-19.pdf",
+     29
+    ],
+    [
+     "FOOTLOCKER_2022_8K_dated_2022-08-19.pdf",
+     30
+    ],
+    [
+     "FOOTLOCKER_2022_8K_dated_2022-08-19.pdf",
+     30
+    ],
+    [
+     "FOOTLOCKER_2022_8K_dated_2022-08-19.pdf",
+     30
+    ]
+   ],
+   "scores": [
+    0.7077,
+    0.7368,
+    0.6611,
+    0.6216,
+    0.6844
+   ],
+   "kept": [
+    [
+     "FOOTLOCKER_2022_8K_dated_2022-08-19.pdf",
+     29
+    ],
+    [
+     "FOOTLOCKER_2022_8K_dated_2022-08-19.pdf",
+     29
+    ],
+    [
+     "FOOTLOCKER_2022_8K_dated_2022-08-19.pdf",
+     30
+    ],
+    [
+     "FOOTLOCKER_2022_8K_dated_2022-08-19.pdf",
+     30
+    ],
+    [
+     "FOOTLOCKER_2022_8K_dated_2022-08-19.pdf",
+     30
+    ]
+   ],
+   "ms": 28.7,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 1.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_03471",
+   "type": "numbers_tables",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "By drawing conclusions from the information stated only in the statement of financial position, what is General Mills's FY2020 working capital ratio? Define working capital ratio as total current assets divided by total current liabilities. Round your answer to two decimal places.",
+   "retrieved": [
+    [
+     "3M_2022_10K.pdf",
+     38
+    ],
+    [
+     "3M_2018_10K.pdf",
+     44
+    ],
+    [
+     "3M_2023Q2_10Q.pdf",
+     71
+    ],
+    [
+     "3M_2023Q2_10Q.pdf",
+     71
+    ],
+    [
+     "CORNING_2022_10K.pdf",
+     34
+    ]
+   ],
+   "scores": [
+    0.7854,
+    0.7905,
+    0.7714,
+    0.7526,
+    0.7457
+   ],
+   "kept": [
+    [
+     "3M_2022_10K.pdf",
+     38
+    ],
+    [
+     "3M_2018_10K.pdf",
+     44
+    ],
+    [
+     "3M_2023Q2_10Q.pdf",
+     71
+    ],
+    [
+     "3M_2023Q2_10Q.pdf",
+     71
+    ],
+    [
+     "CORNING_2022_10K.pdf",
+     34
+    ]
+   ],
+   "ms": 39.8,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00956",
+   "type": "multi_step",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Are JnJ's FY2022 financials that of a high growth company?",
+   "retrieved": [
+    [
+     "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+     4
+    ],
+    [
+     "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+     1
+    ],
+    [
+     "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+     8
+    ],
+    [
+     "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+     4
+    ],
+    [
+     "JOHNSON_JOHNSON_2022_10K.pdf",
+     13
+    ]
+   ],
+   "scores": [
+    0.7013,
+    0.7145,
+    0.6742,
+    0.6665,
+    0.6666
+   ],
+   "kept": [
+    [
+     "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+     4
+    ],
+    [
+     "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+     1
+    ],
+    [
+     "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+     8
+    ],
+    [
+     "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+     4
+    ],
+    [
+     "JOHNSON_JOHNSON_2022_10K.pdf",
+     13
+    ]
+   ],
+   "ms": 29.2,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.2,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01484",
+   "type": "single_fact",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "How did JnJ's US sales growth compare to international sales growth in FY2022?",
+   "retrieved": [
+    [
+     "AMAZON_2019_10K.pdf",
+     24
+    ],
+    [
+     "BESTBUY_2019_10K.pdf",
+     36
+    ],
+    [
+     "JOHNSON_JOHNSON_2022_10K.pdf",
+     28
+    ],
+    [
+     "JOHNSON_JOHNSON_2023Q2_EARNINGS.pdf",
+     1
+    ],
+    [
+     "JOHNSON_JOHNSON_2022Q4_EARNINGS.pdf",
+     1
+    ]
+   ],
+   "scores": [
+    0.6676,
+    0.693,
+    0.6685,
+    0.6956,
+    0.6566
+   ],
+   "kept": [
+    [
+     "AMAZON_2019_10K.pdf",
+     24
+    ],
+    [
+     "BESTBUY_2019_10K.pdf",
+     36
+    ],
+    [
+     "JOHNSON_JOHNSON_2022_10K.pdf",
+     28
+    ],
+    [
+     "JOHNSON_JOHNSON_2023Q2_EARNINGS.pdf",
+     1
+    ],
+    [
+     "JOHNSON_JOHNSON_2022Q4_EARNINGS.pdf",
+     1
+    ]
+   ],
+   "ms": 30.2,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.2,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01488",
+   "type": "single_fact",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Which business segment of JnJ will be treated as a discontinued operation from August 30, 2023 onward?",
+   "retrieved": [
+    [
+     "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+     4
+    ],
+    [
+     "AMCOR_2020_10K.pdf",
+     65
+    ],
+    [
+     "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+     2
+    ],
+    [
+     "JOHNSON_JOHNSON_2023Q2_EARNINGS.pdf",
+     22
+    ],
+    [
+     "AMCOR_2023_10K.pdf",
+     66
+    ]
+   ],
+   "scores": [
+    0.6793,
+    0.6351,
+    0.6397,
+    0.665,
+    0.0161
+   ],
+   "kept": [
+    [
+     "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+     4
+    ],
+    [
+     "AMCOR_2020_10K.pdf",
+     65
+    ],
+    [
+     "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+     2
+    ],
+    [
+     "JOHNSON_JOHNSON_2023Q2_EARNINGS.pdf",
+     22
+    ]
+   ],
+   "ms": 31.6,
+   "hit": 1.0,
+   "doc_recall": 1.0,
+   "rr": 1.0,
+   "ndcg": 1.0,
+   "context_precision": 0.5,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01491",
+   "type": "single_fact",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What is the amount of the cash proceeds that JnJ realised from the separation of Kenvue (formerly Consumer Health business segment), as of August 30, 2023?",
+   "retrieved": [
+    [
+     "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+     4
+    ],
+    [
+     "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+     4
+    ],
+    [
+     "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+     2
+    ],
+    [
+     "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+     4
+    ],
+    [
+     "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+     6
+    ]
+   ],
+   "scores": [
+    0.765,
+    0.7472,
+    0.7299,
+    0.7415,
+    0.7141
+   ],
+   "kept": [
+    [
+     "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+     4
+    ],
+    [
+     "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+     4
+    ],
+    [
+     "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+     2
+    ],
+    [
+     "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+     4
+    ],
+    [
+     "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+     6
+    ]
+   ],
+   "ms": 33.3,
+   "hit": 1.0,
+   "doc_recall": 1.0,
+   "rr": 1.0,
+   "ndcg": 0.9674679834891693,
+   "context_precision": 1.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01487",
+   "type": "single_fact",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Did JnJ's net earnings as a percent of sales increase in Q2 of FY2023 compared to Q2 of FY2022?",
+   "retrieved": [
+    [
+     "JOHNSON_JOHNSON_2023Q2_EARNINGS.pdf",
+     1
+    ],
+    [
+     "GENERALMILLS_2022_10K.pdf",
+     20
+    ],
+    [
+     "JOHNSON_JOHNSON_2022Q4_EARNINGS.pdf",
+     1
+    ],
+    [
+     "AES_2022_10K.pdf",
+     165
+    ],
+    [
+     "JOHNSON_JOHNSON_2023Q2_EARNINGS.pdf",
+     1
+    ]
+   ],
+   "scores": [
+    0.7219,
+    0.666,
+    0.728,
+    0.0164,
+    0.0161
+   ],
+   "kept": [
+    [
+     "JOHNSON_JOHNSON_2023Q2_EARNINGS.pdf",
+     1
+    ],
+    [
+     "GENERALMILLS_2022_10K.pdf",
+     20
+    ],
+    [
+     "JOHNSON_JOHNSON_2022Q4_EARNINGS.pdf",
+     1
+    ]
+   ],
+   "ms": 31.1,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.3333333333333333,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00299",
+   "type": "single_fact",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Which of JPM's business segments had the lowest net revenue in 2021 Q1?",
+   "retrieved": [
+    [
+     "JPMORGAN_2022Q2_10Q.pdf",
+     38
+    ],
+    [
+     "AMD_2022_10K.pdf",
+     67
+    ],
+    [
+     "PEPSICO_2021_10K.pdf",
+     69
+    ],
+    [
+     "JPMORGAN_2021Q1_10Q.pdf",
+     6
+    ],
+    [
+     "JPMORGAN_2022Q2_10Q.pdf",
+     177
+    ]
+   ],
+   "scores": [
+    0.6467,
+    0.6349,
+    0.6686,
+    0.662,
+    0.0161
+   ],
+   "kept": [
+    [
+     "JPMORGAN_2022Q2_10Q.pdf",
+     38
+    ],
+    [
+     "AMD_2022_10K.pdf",
+     67
+    ],
+    [
+     "PEPSICO_2021_10K.pdf",
+     69
+    ],
+    [
+     "JPMORGAN_2021Q1_10Q.pdf",
+     6
+    ]
+   ],
+   "ms": 31.4,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.25,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00206",
+   "type": "multi_step",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Are JPM's gross margins historically consistent (not fluctuating more than roughly 2% each year)? If gross margins are not a relevant metric for a company like this, then please state that and explain why.",
+   "retrieved": [
+    [
+     "COCACOLA_2022_10K.pdf",
+     48
+    ],
+    [
+     "COSTCO_2021_10K.pdf",
+     26
+    ],
+    [
+     "COCACOLA_2021_10K.pdf",
+     47
+    ],
+    [
+     "WALMART_2019_10K.pdf",
+     36
+    ],
+    [
+     "JPMORGAN_2022Q2_10Q.pdf",
+     38
+    ]
+   ],
+   "scores": [
+    0.7141,
+    0.0164,
+    0.7057,
+    0.0161,
+    0.7038
+   ],
+   "kept": [
+    [
+     "COCACOLA_2022_10K.pdf",
+     48
+    ],
+    [
+     "COCACOLA_2021_10K.pdf",
+     47
+    ],
+    [
+     "JPMORGAN_2022Q2_10Q.pdf",
+     38
+    ]
+   ],
+   "ms": 60.8,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_02049",
+   "type": "single_fact",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Looking at VaR, did the risk that JPM faced in the second fiscal quarter of 2023 decrease compared to the same period in the prior year?",
+   "retrieved": [
+    [
+     "JPMORGAN_2023Q2_10Q.pdf",
+     85
+    ],
+    [
+     "JPMORGAN_2022_10K.pdf",
+     136
+    ],
+    [
+     "JPMORGAN_2021Q1_10Q.pdf",
+     68
+    ],
+    [
+     "3M_2023Q2_10Q.pdf",
+     63
+    ],
+    [
+     "JPMORGAN_2023Q2_10Q.pdf",
+     5
+    ]
+   ],
+   "scores": [
+    0.7568,
+    0.7224,
+    0.715,
+    0.7113,
+    0.7394
+   ],
+   "kept": [
+    [
+     "JPMORGAN_2023Q2_10Q.pdf",
+     85
+    ],
+    [
+     "JPMORGAN_2022_10K.pdf",
+     136
+    ],
+    [
+     "JPMORGAN_2021Q1_10Q.pdf",
+     68
+    ],
+    [
+     "3M_2023Q2_10Q.pdf",
+     63
+    ],
+    [
+     "JPMORGAN_2023Q2_10Q.pdf",
+     5
+    ]
+   ],
+   "ms": 33.3,
+   "hit": 1.0,
+   "doc_recall": 1.0,
+   "rr": 1.0,
+   "ndcg": 1.0,
+   "context_precision": 0.4,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_10499",
+   "type": "numbers_tables",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What is Kraft Heinz's FY2019 inventory turnover ratio? Inventory turnover ratio is defined as: (FY2019 COGS) / (average inventory between FY2018 and FY2019). Round your answer to two decimal places. Please base your judgments on the information provided primarily in the balance sheet and the P&L statement.",
+   "retrieved": [
+    [
+     "WALMART_2018_10K.pdf",
+     49
+    ],
+    [
+     "KRAFTHEINZ_2019_10K.pdf",
+     55
+    ],
+    [
+     "KRAFTHEINZ_2019_10K.pdf",
+     52
+    ],
+    [
+     "WALMART_2018_10K.pdf",
+     174
+    ],
+    [
+     "KRAFTHEINZ_2019_10K.pdf",
+     112
+    ]
+   ],
+   "scores": [
+    0.7258,
+    0.7281,
+    0.7617,
+    0.0164,
+    0.7582
+   ],
+   "kept": [
+    [
+     "WALMART_2018_10K.pdf",
+     49
+    ],
+    [
+     "KRAFTHEINZ_2019_10K.pdf",
+     55
+    ],
+    [
+     "KRAFTHEINZ_2019_10K.pdf",
+     52
+    ],
+    [
+     "KRAFTHEINZ_2019_10K.pdf",
+     112
+    ]
+   ],
+   "ms": 61.6,
+   "hit": 1.0,
+   "doc_recall": 1.0,
+   "rr": 0.3333333333333333,
+   "ndcg": 0.5,
+   "context_precision": 0.75,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_03718",
+   "type": "numbers_tables",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What is Lockheed Martin's 2 year total revenue CAGR from FY2020 to FY2022 (in units of percents and round to one decimal place)? Provide a response to the question by primarily using the statement of income.",
+   "retrieved": [
+    [
+     "LOCKHEEDMARTIN_2022_10K.pdf",
+     63
+    ],
+    [
+     "LOCKHEEDMARTIN_2021_10K.pdf",
+     120
+    ],
+    [
+     "LOCKHEEDMARTIN_2021_10K.pdf",
+     66
+    ],
+    [
+     "LOCKHEEDMARTIN_2022_10K.pdf",
+     114
+    ],
+    [
+     "LOCKHEEDMARTIN_2020_10K.pdf",
+     67
+    ]
+   ],
+   "scores": [
+    0.7983,
+    0.0164,
+    0.7932,
+    0.0161,
+    0.7858
+   ],
+   "kept": [
+    [
+     "LOCKHEEDMARTIN_2022_10K.pdf",
+     63
+    ],
+    [
+     "LOCKHEEDMARTIN_2021_10K.pdf",
+     66
+    ],
+    [
+     "LOCKHEEDMARTIN_2020_10K.pdf",
+     67
+    ]
+   ],
+   "ms": 36.1,
+   "hit": 1.0,
+   "doc_recall": 1.0,
+   "rr": 1.0,
+   "ndcg": 1.0,
+   "context_precision": 0.3333333333333333,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01911",
+   "type": "single_fact",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What was MGM's interest coverage ratio using FY2022 Adjusted EBIT as the numerator and annual Interest Expense as the denominator?",
+   "retrieved": [
+    [
+     "MGMRESORTS_2023Q2_10Q.pdf",
+     35
+    ],
+    [
+     "NIKE_2023_10K.pdf",
+     33
+    ],
+    [
+     "MGMRESORTS_2020_10K.pdf",
+     100
+    ],
+    [
+     "MGMRESORTS_2020_10K.pdf",
+     54
+    ],
+    [
+     "MGMRESORTS_2022_10K.pdf",
+     43
+    ]
+   ],
+   "scores": [
+    0.7039,
+    0.0164,
+    0.7,
+    0.0161,
+    0.6989
+   ],
+   "kept": [
+    [
+     "MGMRESORTS_2023Q2_10Q.pdf",
+     35
+    ],
+    [
+     "MGMRESORTS_2020_10K.pdf",
+     100
+    ],
+    [
+     "MGMRESORTS_2022_10K.pdf",
+     43
+    ]
+   ],
+   "ms": 36.5,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01912",
+   "type": "single_fact",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Which region had the worst topline performance for MGM during FY2022?",
+   "retrieved": [
+    [
+     "MGMRESORTS_2018_10K.pdf",
+     5
+    ],
+    [
+     "MGMRESORTS_2022_10K.pdf",
+     108
+    ],
+    [
+     "MGMRESORTS_2020_10K.pdf",
+     45
+    ],
+    [
+     "JPMORGAN_2022_10K.pdf",
+     79
+    ],
+    [
+     "MGMRESORTS_2020_10K.pdf",
+     46
+    ]
+   ],
+   "scores": [
+    0.6286,
+    0.0164,
+    0.6282,
+    0.0161,
+    0.6223
+   ],
+   "kept": [
+    [
+     "MGMRESORTS_2018_10K.pdf",
+     5
+    ],
+    [
+     "MGMRESORTS_2020_10K.pdf",
+     45
+    ],
+    [
+     "MGMRESORTS_2020_10K.pdf",
+     46
+    ]
+   ],
+   "ms": 24.9,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00552",
+   "type": "multi_step",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Has Microsoft increased its debt on balance sheet between FY2023 and the FY2022 period?",
+   "retrieved": [
+    [
+     "BESTBUY_2023_10K.pdf",
+     31
+    ],
+    [
+     "MICROSOFT_2023_10K.pdf",
+     40
+    ],
+    [
+     "COCACOLA_2021_10K.pdf",
+     56
+    ],
+    [
+     "KRAFTHEINZ_2019_10K.pdf",
+     39
+    ],
+    [
+     "3M_2018_10K.pdf",
+     48
+    ]
+   ],
+   "scores": [
+    0.6956,
+    0.7231,
+    0.7097,
+    0.0161,
+    0.706
+   ],
+   "kept": [
+    [
+     "BESTBUY_2023_10K.pdf",
+     31
+    ],
+    [
+     "MICROSOFT_2023_10K.pdf",
+     40
+    ],
+    [
+     "COCACOLA_2021_10K.pdf",
+     56
+    ],
+    [
+     "3M_2018_10K.pdf",
+     48
+    ]
+   ],
+   "ms": 30.1,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.25,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_04458",
+   "type": "numbers_tables",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "We want to calculate a financial metric. Please help us compute it by basing your answers off of the statement of income and the statement of cash flows. Here's the question: what is the FY2015 unadjusted EBITDA % margin for Netflix? Calculate unadjusted EBITDA using unadjusted operating income and D&A (from cash flow statement).",
+   "retrieved": [
+    [
+     "VERIZON_2021_10K.pdf",
+     27
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     28
+    ],
+    [
+     "MGMRESORTS_2018_10K.pdf",
+     42
+    ],
+    [
+     "MGMRESORTS_2018_10K.pdf",
+     42
+    ],
+    [
+     "MGMRESORTS_2023Q2_10Q.pdf",
+     34
+    ]
+   ],
+   "scores": [
+    0.7631,
+    0.7536,
+    0.7302,
+    0.7255,
+    0.7491
+   ],
+   "kept": [
+    [
+     "VERIZON_2021_10K.pdf",
+     27
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     28
+    ],
+    [
+     "MGMRESORTS_2018_10K.pdf",
+     42
+    ],
+    [
+     "MGMRESORTS_2018_10K.pdf",
+     42
+    ],
+    [
+     "MGMRESORTS_2023Q2_10Q.pdf",
+     34
+    ]
+   ],
+   "ms": 50.0,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_03282",
+   "type": "numbers_tables",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What is Netflix's year end FY2017 total current liabilities (in USD millions)? Base your judgments on the information provided primarily in the balance sheet.",
+   "retrieved": [
+    [
+     "NETFLIX_2017_10K.pdf",
+     45
+    ],
+    [
+     "COSTCO_2021_10K.pdf",
+     30
+    ],
+    [
+     "NETFLIX_2015_10K.pdf",
+     43
+    ],
+    [
+     "JOHNSON_JOHNSON_2022_10K.pdf",
+     73
+    ],
+    [
+     "NETFLIX_2015_10K.pdf",
+     39
+    ]
+   ],
+   "scores": [
+    0.8,
+    0.0164,
+    0.7844,
+    0.0161,
+    0.7714
+   ],
+   "kept": [
+    [
+     "NETFLIX_2017_10K.pdf",
+     45
+    ],
+    [
+     "NETFLIX_2015_10K.pdf",
+     43
+    ],
+    [
+     "NETFLIX_2015_10K.pdf",
+     39
+    ]
+   ],
+   "ms": 34.6,
+   "hit": 1.0,
+   "doc_recall": 1.0,
+   "rr": 1.0,
+   "ndcg": 1.0,
+   "context_precision": 0.3333333333333333,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_04302",
+   "type": "numbers_tables",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "We need to calculate a reasonable approximation (or exact number if possible) of a financial metric. Basing your judgment by information plainly provided in the statement of income, what is Nike's three year average of cost of goods sold as a % of revenue from FY2016 to FY2018? Answer in units of percents and round to one decimal place.",
+   "retrieved": [
+    [
+     "NIKE_2023_10K.pdf",
+     34
+    ],
+    [
+     "NIKE_2021_10K.pdf",
+     35
+    ],
+    [
+     "BESTBUY_2017_10K.pdf",
+     37
+    ],
+    [
+     "NIKE_2021_10K.pdf",
+     90
+    ],
+    [
+     "BOEING_2018_10K.pdf",
+     105
+    ]
+   ],
+   "scores": [
+    0.7861,
+    0.775,
+    0.0161,
+    0.7659,
+    0.0159
+   ],
+   "kept": [
+    [
+     "NIKE_2023_10K.pdf",
+     34
+    ],
+    [
+     "NIKE_2021_10K.pdf",
+     35
+    ],
+    [
+     "NIKE_2021_10K.pdf",
+     90
+    ]
+   ],
+   "ms": 47.5,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_03531",
+   "type": "numbers_tables",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "According to the details clearly outlined within the balance sheet, how much total current assets did Nike have at the end of FY2019? Answer in USD millions.",
+   "retrieved": [
+    [
+     "NIKE_2021_10K.pdf",
+     61
+    ],
+    [
+     "NIKE_2021_10K.pdf",
+     83
+    ],
+    [
+     "NIKE_2023_10K.pdf",
+     61
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     65
+    ],
+    [
+     "NIKE_2019_10K.pdf",
+     54
+    ]
+   ],
+   "scores": [
+    0.8562,
+    0.0164,
+    0.8479,
+    0.0161,
+    0.8475
+   ],
+   "kept": [
+    [
+     "NIKE_2021_10K.pdf",
+     61
+    ],
+    [
+     "NIKE_2023_10K.pdf",
+     61
+    ],
+    [
+     "NIKE_2019_10K.pdf",
+     54
+    ]
+   ],
+   "ms": 32.4,
+   "hit": 1.0,
+   "doc_recall": 1.0,
+   "rr": 0.2,
+   "ndcg": 0.38685280723454163,
+   "context_precision": 0.3333333333333333,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_04080",
+   "type": "numbers_tables",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "When primarily referencing the income statement and the statement of financial position, what is the FY2021 inventory turnover ratio for Nike? Inventory turnover ratio is defined as: (FY2021 COGS) / (average inventory between FY2020 and FY2021). Round your answer to two decimal places.",
+   "retrieved": [
+    [
+     "NIKE_2021_10K.pdf",
+     62
+    ],
+    [
+     "WALMART_2018_10K.pdf",
+     174
+    ],
+    [
+     "NIKE_2023_10K.pdf",
+     61
+    ],
+    [
+     "WALMART_2018_10K.pdf",
+     150
+    ],
+    [
+     "NIKE_2021_10K.pdf",
+     61
+    ]
+   ],
+   "scores": [
+    0.7677,
+    0.0164,
+    0.766,
+    0.0161,
+    0.7638
+   ],
+   "kept": [
+    [
+     "NIKE_2021_10K.pdf",
+     62
+    ],
+    [
+     "NIKE_2023_10K.pdf",
+     61
+    ],
+    [
+     "NIKE_2021_10K.pdf",
+     61
+    ]
+   ],
+   "ms": 38.0,
+   "hit": 1.0,
+   "doc_recall": 1.0,
+   "rr": 0.2,
+   "ndcg": 0.38685280723454163,
+   "context_precision": 0.6666666666666666,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01163",
+   "type": "multi_step",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Among operations, investing, and financing activities, which brought in the most (or lost the least) cash flow for Nike in FY2023?",
+   "retrieved": [
+    [
+     "NIKE_2018_10K.pdf",
+     49
+    ],
+    [
+     "WALMART_2019_10K.pdf",
+     34
+    ],
+    [
+     "NIKE_2019_10K.pdf",
+     55
+    ],
+    [
+     "MICROSOFT_2016_10K.pdf",
+     45
+    ],
+    [
+     "NIKE_2023_10K.pdf",
+     62
+    ]
+   ],
+   "scores": [
+    0.7312,
+    0.0164,
+    0.7294,
+    0.0161,
+    0.7262
+   ],
+   "kept": [
+    [
+     "NIKE_2018_10K.pdf",
+     49
+    ],
+    [
+     "NIKE_2019_10K.pdf",
+     55
+    ],
+    [
+     "NIKE_2023_10K.pdf",
+     62
+    ]
+   ],
+   "ms": 39.0,
+   "hit": 1.0,
+   "doc_recall": 1.0,
+   "rr": 0.2,
+   "ndcg": 0.38685280723454163,
+   "context_precision": 0.3333333333333333,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01009",
+   "type": "multi_step",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What are the geographies that Pepsico primarily operates in as of FY2022?",
+   "retrieved": [
+    [
+     "PEPSICO_2023Q1_EARNINGS.pdf",
+     16
+    ],
+    [
+     "PEPSICO_2022_10K.pdf",
+     32
+    ],
+    [
+     "CVSHEALTH_2018_10K.pdf",
+     36
+    ],
+    [
+     "PEPSICO_2021_10K.pdf",
+     32
+    ],
+    [
+     "PEPSICO_2021_10K.pdf",
+     28
+    ]
+   ],
+   "scores": [
+    0.6659,
+    0.7163,
+    0.0164,
+    0.7084,
+    0.6896
+   ],
+   "kept": [
+    [
+     "PEPSICO_2023Q1_EARNINGS.pdf",
+     16
+    ],
+    [
+     "PEPSICO_2022_10K.pdf",
+     32
+    ],
+    [
+     "PEPSICO_2021_10K.pdf",
+     32
+    ],
+    [
+     "PEPSICO_2021_10K.pdf",
+     28
+    ]
+   ],
+   "ms": 30.6,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.25,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00882",
+   "type": "single_fact",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "As of May 26, 2023, what is the total amount Pepsico may borrow under its unsecured revolving credit agreements?",
+   "retrieved": [
+    [
+     "PEPSICO_2023_8K_dated-2023-05-30.pdf",
+     2
+    ],
+    [
+     "PEPSICO_2023_8K_dated-2023-05-30.pdf",
+     2
+    ],
+    [
+     "PEPSICO_2023_8K_dated-2023-05-30.pdf",
+     160
+    ],
+    [
+     "PEPSICO_2023_8K_dated-2023-05-30.pdf",
+     2
+    ],
+    [
+     "PEPSICO_2023_8K_dated-2023-05-30.pdf",
+     2
+    ]
+   ],
+   "scores": [
+    0.8451,
+    0.7906,
+    0.7702,
+    0.797,
+    0.752
+   ],
+   "kept": [
+    [
+     "PEPSICO_2023_8K_dated-2023-05-30.pdf",
+     2
+    ],
+    [
+     "PEPSICO_2023_8K_dated-2023-05-30.pdf",
+     2
+    ],
+    [
+     "PEPSICO_2023_8K_dated-2023-05-30.pdf",
+     160
+    ],
+    [
+     "PEPSICO_2023_8K_dated-2023-05-30.pdf",
+     2
+    ],
+    [
+     "PEPSICO_2023_8K_dated-2023-05-30.pdf",
+     2
+    ]
+   ],
+   "ms": 28.8,
+   "hit": 1.0,
+   "doc_recall": 1.0,
+   "rr": 1.0,
+   "ndcg": 0.9558295932317544,
+   "context_precision": 1.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01474",
+   "type": "single_fact",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "As of FY2023Q1, why did Pepsico raise full year guidance for FY2023?",
+   "retrieved": [
+    [
+     "PEPSICO_2023Q1_EARNINGS.pdf",
+     1
+    ],
+    [
+     "PEPSICO_2023Q1_EARNINGS.pdf",
+     1
+    ],
+    [
+     "PEPSICO_2023_8K_dated-2023-05-30.pdf",
+     2
+    ],
+    [
+     "PEPSICO_2021_10K.pdf",
+     345
+    ],
+    [
+     "PEPSICO_2022_10K.pdf",
+     246
+    ]
+   ],
+   "scores": [
+    0.7207,
+    0.7213,
+    0.7236,
+    0.7231,
+    0.7231
+   ],
+   "kept": [
+    [
+     "PEPSICO_2023Q1_EARNINGS.pdf",
+     1
+    ],
+    [
+     "PEPSICO_2023Q1_EARNINGS.pdf",
+     1
+    ],
+    [
+     "PEPSICO_2023_8K_dated-2023-05-30.pdf",
+     2
+    ],
+    [
+     "PEPSICO_2021_10K.pdf",
+     345
+    ],
+    [
+     "PEPSICO_2022_10K.pdf",
+     246
+    ]
+   ],
+   "ms": 31.9,
+   "hit": 1.0,
+   "doc_recall": 1.0,
+   "rr": 1.0,
+   "ndcg": 1.0,
+   "context_precision": 0.4,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_02416",
+   "type": "single_fact",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What are three main companies acquired by Pfizer mentioned in this 10K report?",
+   "retrieved": [
+    [
+     "Pfizer_2023Q2_10Q.pdf",
+     4
+    ],
+    [
+     "PFIZER_2021_10K.pdf",
+     117
+    ],
+    [
+     "PFIZER_2021_10K.pdf",
+     105
+    ],
+    [
+     "PFIZER_2021_10K.pdf",
+     112
+    ],
+    [
+     "Pfizer_2023Q2_10Q.pdf",
+     31
+    ]
+   ],
+   "scores": [
+    0.7119,
+    0.7349,
+    0.0164,
+    0.7337,
+    0.0161
+   ],
+   "kept": [
+    [
+     "Pfizer_2023Q2_10Q.pdf",
+     4
+    ],
+    [
+     "PFIZER_2021_10K.pdf",
+     117
+    ],
+    [
+     "PFIZER_2021_10K.pdf",
+     112
+    ]
+   ],
+   "ms": 27.5,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.6666666666666666,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00283",
+   "type": "single_fact",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "How much does Pfizer expect to pay to spin off Upjohn in the future in USD million?",
+   "retrieved": [
+    [
+     "PFIZER_2021_10K.pdf",
+     76
+    ],
+    [
+     "PFIZER_2021_10K.pdf",
+     63
+    ],
+    [
+     "PFIZER_2021_10K.pdf",
+     63
+    ],
+    [
+     "PFIZER_2021_10K.pdf",
+     71
+    ],
+    [
+     "PFIZER_2021_10K.pdf",
+     71
+    ]
+   ],
+   "scores": [
+    0.7592,
+    0.7465,
+    0.7084,
+    0.6997,
+    0.7014
+   ],
+   "kept": [
+    [
+     "PFIZER_2021_10K.pdf",
+     76
+    ],
+    [
+     "PFIZER_2021_10K.pdf",
+     63
+    ],
+    [
+     "PFIZER_2021_10K.pdf",
+     63
+    ],
+    [
+     "PFIZER_2021_10K.pdf",
+     71
+    ],
+    [
+     "PFIZER_2021_10K.pdf",
+     71
+    ]
+   ],
+   "ms": 36.0,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00724",
+   "type": "single_fact",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "For Pfizer, which geographic region had the biggest drop in Q22023 year over year revenues (on a percentage basis)?",
+   "retrieved": [
+    [
+     "PFIZER_2021_10K.pdf",
+     42
+    ],
+    [
+     "PFIZER_2021_10K.pdf",
+     109
+    ],
+    [
+     "ACTIVISIONBLIZZARD_2019_10K.pdf",
+     44
+    ],
+    [
+     "COCACOLA_2017_10K.pdf",
+     51
+    ],
+    [
+     "PFIZER_2021_10K.pdf",
+     33
+    ]
+   ],
+   "scores": [
+    0.7099,
+    0.6814,
+    0.6674,
+    0.0164,
+    0.7089
+   ],
+   "kept": [
+    [
+     "PFIZER_2021_10K.pdf",
+     42
+    ],
+    [
+     "PFIZER_2021_10K.pdf",
+     109
+    ],
+    [
+     "ACTIVISIONBLIZZARD_2019_10K.pdf",
+     44
+    ],
+    [
+     "PFIZER_2021_10K.pdf",
+     33
+    ]
+   ],
+   "ms": 28.0,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00521",
+   "type": "multi_step",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What are major acquisitions that Ulta Beauty has done in FY2023 and FY2022?",
+   "retrieved": [
+    [
+     "ULTABEAUTY_2023_10K.pdf",
+     7
+    ],
+    [
+     "ULTABEAUTY_2023_10K.pdf",
+     10
+    ],
+    [
+     "ULTABEAUTY_2023Q4_EARNINGS.pdf",
+     4
+    ],
+    [
+     "ULTABEAUTY_2023_10K.pdf",
+     7
+    ],
+    [
+     "ULTABEAUTY_2023_10K.pdf",
+     59
+    ]
+   ],
+   "scores": [
+    0.6912,
+    0.6815,
+    0.6806,
+    0.677,
+    0.6893
+   ],
+   "kept": [
+    [
+     "ULTABEAUTY_2023_10K.pdf",
+     7
+    ],
+    [
+     "ULTABEAUTY_2023_10K.pdf",
+     10
+    ],
+    [
+     "ULTABEAUTY_2023Q4_EARNINGS.pdf",
+     4
+    ],
+    [
+     "ULTABEAUTY_2023_10K.pdf",
+     7
+    ],
+    [
+     "ULTABEAUTY_2023_10K.pdf",
+     59
+    ]
+   ],
+   "ms": 35.9,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.8,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00605",
+   "type": "single_fact",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What percent of Ulta Beauty's total spend on stock repurchases for FY 2023 occurred in Q4 of FY2023?",
+   "retrieved": [
+    [
+     "ULTABEAUTY_2023_10K.pdf",
+     33
+    ],
+    [
+     "ULTABEAUTY_2023Q4_EARNINGS.pdf",
+     4
+    ],
+    [
+     "ULTABEAUTY_2023_10K.pdf",
+     59
+    ],
+    [
+     "ULTABEAUTY_2023Q4_EARNINGS.pdf",
+     1
+    ],
+    [
+     "ULTABEAUTY_2023_10K.pdf",
+     101
+    ]
+   ],
+   "scores": [
+    0.7754,
+    0.7362,
+    0.7389,
+    0.8117,
+    0.0164
+   ],
+   "kept": [
+    [
+     "ULTABEAUTY_2023_10K.pdf",
+     33
+    ],
+    [
+     "ULTABEAUTY_2023Q4_EARNINGS.pdf",
+     4
+    ],
+    [
+     "ULTABEAUTY_2023_10K.pdf",
+     59
+    ],
+    [
+     "ULTABEAUTY_2023Q4_EARNINGS.pdf",
+     1
+    ]
+   ],
+   "ms": 35.9,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.5,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00859",
+   "type": "single_fact",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Among all of the derivative instruments that Verizon used to manage the exposure to fluctuations of foreign currencies exchange rates or interest rates, which one had the highest notional value in FY 2021?",
+   "retrieved": [
+    [
+     "VERIZON_2021_10K.pdf",
+     85
+    ],
+    [
+     "BESTBUY_2024Q2_10Q.pdf",
+     11
+    ],
+    [
+     "LOCKHEEDMARTIN_2021_10K.pdf",
+     61
+    ],
+    [
+     "NIKE_2021_10K.pdf",
+     53
+    ],
+    [
+     "PEPSICO_2021_10K.pdf",
+     38
+    ]
+   ],
+   "scores": [
+    0.805,
+    0.7219,
+    0.7484,
+    0.721,
+    0.7841
+   ],
+   "kept": [
+    [
+     "VERIZON_2021_10K.pdf",
+     85
+    ],
+    [
+     "BESTBUY_2024Q2_10Q.pdf",
+     11
+    ],
+    [
+     "LOCKHEEDMARTIN_2021_10K.pdf",
+     61
+    ],
+    [
+     "NIKE_2021_10K.pdf",
+     53
+    ],
+    [
+     "PEPSICO_2021_10K.pdf",
+     38
+    ]
+   ],
+   "ms": 49.0,
+   "hit": 1.0,
+   "doc_recall": 1.0,
+   "rr": 1.0,
+   "ndcg": 1.0,
+   "context_precision": 0.2,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_02024",
+   "type": "single_fact",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "As of FY 2021, how much did Verizon expect to pay for its retirees in 2024?",
+   "retrieved": [
+    [
+     "VERIZON_2021_10K.pdf",
+     44
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     67
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     24
+    ],
+    [
+     "LOCKHEEDMARTIN_2022_10K.pdf",
+     32
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     83
+    ]
+   ],
+   "scores": [
+    0.7589,
+    0.0164,
+    0.7503,
+    0.0161,
+    0.7503
+   ],
+   "kept": [
+    [
+     "VERIZON_2021_10K.pdf",
+     44
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     24
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     83
+    ]
+   ],
+   "ms": 30.9,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 1.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00216",
+   "type": "multi_step",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Does Verizon have a reasonably healthy liquidity profile based on its quick ratio for FY 2022? If the quick ratio is not relevant to measure liquidity, please state that and explain why.",
+   "retrieved": [
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     16
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     103
+    ],
+    [
+     "CORNING_2020_10K.pdf",
+     44
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     91
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     94
+    ]
+   ],
+   "scores": [
+    0.7046,
+    0.7357,
+    0.0164,
+    0.7321,
+    0.7258
+   ],
+   "kept": [
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     16
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     103
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     91
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     94
+    ]
+   ],
+   "ms": 34.9,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.5,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00215",
+   "type": "multi_step",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Is Verizon a capital intensive business based on FY 2022 data?",
+   "retrieved": [
+    [
+     "VERIZON_2021_10K.pdf",
+     36
+    ],
+    [
+     "LOCKHEEDMARTIN_2022_10K.pdf",
+     32
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     35
+    ],
+    [
+     "LOCKHEEDMARTIN_2021_10K.pdf",
+     34
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     33
+    ]
+   ],
+   "scores": [
+    0.7518,
+    0.0164,
+    0.734,
+    0.0161,
+    0.7274
+   ],
+   "kept": [
+    [
+     "VERIZON_2021_10K.pdf",
+     36
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     35
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     33
+    ]
+   ],
+   "ms": 32.2,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00566",
+   "type": "multi_step",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Has Verizon increased its debt on balance sheet between 2022 and the 2021 fiscal period?",
+   "retrieved": [
+    [
+     "VERIZON_2022_10K.pdf",
+     68
+    ],
+    [
+     "GENERALMILLS_2020_10K.pdf",
+     30
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     34
+    ],
+    [
+     "BESTBUY_2023_10K.pdf",
+     31
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     66
+    ]
+   ],
+   "scores": [
+    0.7709,
+    0.0164,
+    0.7678,
+    0.0161,
+    0.7676
+   ],
+   "kept": [
+    [
+     "VERIZON_2022_10K.pdf",
+     68
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     34
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     66
+    ]
+   ],
+   "ms": 33.5,
+   "hit": 0.0,
+   "doc_recall": 1.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.6666666666666666,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_04784",
+   "type": "numbers_tables",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Based on the information provided primarily in the statement of income, what is the FY2018 - FY2019 change in unadjusted operating income % margin for Walmart? Answer in units of percents and round to one decimal place.",
+   "retrieved": [
+    [
+     "WALMART_2018_10K.pdf",
+     35
+    ],
+    [
+     "WALMART_2018_10K.pdf",
+     224
+    ],
+    [
+     "3M_2023Q2_10Q.pdf",
+     57
+    ],
+    [
+     "WALMART_2020_10K.pdf",
+     37
+    ],
+    [
+     "MICROSOFT_2023_10K.pdf",
+     44
+    ]
+   ],
+   "scores": [
+    0.7543,
+    0.7792,
+    0.0164,
+    0.7716,
+    0.0161
+   ],
+   "kept": [
+    [
+     "WALMART_2018_10K.pdf",
+     35
+    ],
+    [
+     "WALMART_2018_10K.pdf",
+     224
+    ],
+    [
+     "WALMART_2020_10K.pdf",
+     37
+    ]
+   ],
+   "ms": 39.1,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_06741",
+   "type": "numbers_tables",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What is the FY2018 - FY2020 3 year average unadjusted EBITDA % margin for Walmart? Define unadjusted EBITDA as unadjusted operating income + depreciation and amortization from the cash flow statement. Answer in units of percents and round to one decimal place. Calculate what was asked by utilizing the line items clearly shown in the P&L statement and the cash flow statement.",
+   "retrieved": [
+    [
+     "VERIZON_2022_10K.pdf",
+     28
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     27
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     25
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     26
+    ],
+    [
+     "MGMRESORTS_2018_10K.pdf",
+     90
+    ]
+   ],
+   "scores": [
+    0.7436,
+    0.7424,
+    0.7403,
+    0.7367,
+    0.7477
+   ],
+   "kept": [
+    [
+     "VERIZON_2022_10K.pdf",
+     28
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     27
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     25
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     26
+    ],
+    [
+     "MGMRESORTS_2018_10K.pdf",
+     90
+    ]
+   ],
+   "ms": 64.2,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "multidoc-00",
+   "type": "multi_doc",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Answer both parts. (1) In agreement with the information outlined in the income statement, what is the FY2015 - FY2017 3 year average net profit margin (as a %) for Best Buy? Answer in units of percents and round to one decimal place. (2) What is Adobe's year-over-year change in unadjusted operating income from FY2015 to FY2016 (in units of percents and round to one decimal place)? Give a solution to the question by using the income statement.",
+   "retrieved": [
+    [
+     "ADOBE_2022_10K.pdf",
+     54
+    ],
+    [
+     "WALMART_2019_10K.pdf",
+     35
+    ],
+    [
+     "COCACOLA_2017_10K.pdf",
+     49
+    ],
+    [
+     "BESTBUY_2017_10K.pdf",
+     32
+    ],
+    [
+     "ADOBE_2017_10K.pdf",
+     58
+    ]
+   ],
+   "scores": [
+    0.7944,
+    0.0164,
+    0.7854,
+    0.0161,
+    0.7837
+   ],
+   "kept": [
+    [
+     "ADOBE_2022_10K.pdf",
+     54
+    ],
+    [
+     "COCACOLA_2017_10K.pdf",
+     49
+    ],
+    [
+     "ADOBE_2017_10K.pdf",
+     58
+    ]
+   ],
+   "ms": 79.4,
+   "hit": 1.0,
+   "doc_recall": 0.5,
+   "rr": 0.25,
+   "ndcg": 0.43067655807339306,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "multidoc-02",
+   "type": "multi_doc",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Answer both parts. (1) What is the FY2019 fixed asset turnover ratio for Activision Blizzard? Fixed asset turnover ratio is defined as: FY2019 revenue / (average PP&E between FY2018 and FY2019). Round your answer to two decimal places. Base your judgments on the information provided primarily in the statement of income and the statement of financial position. (2) What is Lockheed Martin's 2 year total revenue CAGR from FY2020 to FY2022 (in units of percents and round to one decimal place)? Provide a response to the question by primarily using the statement of income.",
+   "retrieved": [
+    [
+     "ACTIVISIONBLIZZARD_2019_10K.pdf",
+     174
+    ],
+    [
+     "ACTIVISIONBLIZZARD_2019_10K.pdf",
+     69
+    ],
+    [
+     "ACTIVISIONBLIZZARD_2019_10K.pdf",
+     92
+    ],
+    [
+     "ACTIVISIONBLIZZARD_2019_10K.pdf",
+     174
+    ],
+    [
+     "ACTIVISIONBLIZZARD_2019_10K.pdf",
+     73
+    ]
+   ],
+   "scores": [
+    0.7634,
+    0.803,
+    0.7926,
+    0.0161,
+    0.7831
+   ],
+   "kept": [
+    [
+     "ACTIVISIONBLIZZARD_2019_10K.pdf",
+     174
+    ],
+    [
+     "ACTIVISIONBLIZZARD_2019_10K.pdf",
+     69
+    ],
+    [
+     "ACTIVISIONBLIZZARD_2019_10K.pdf",
+     92
+    ],
+    [
+     "ACTIVISIONBLIZZARD_2019_10K.pdf",
+     73
+    ]
+   ],
+   "ms": 74.5,
+   "hit": 1.0,
+   "doc_recall": 0.5,
+   "rr": 1.0,
+   "ndcg": 1.0,
+   "context_precision": 1.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "multidoc-05",
+   "type": "multi_doc",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Answer both parts. (1) What is Netflix's year end FY2017 total current liabilities (in USD millions)? Base your judgments on the information provided primarily in the balance sheet. (2) What is the FY2018 - FY2020 3 year average of capex as a % of revenue for MGM Resorts? Answer in units of percents and round to one decimal place. Please utilize information provided primarily within the statement of cash flows and the statement of income.",
+   "retrieved": [
+    [
+     "MGMRESORTS_2023Q2_10Q.pdf",
+     36
+    ],
+    [
+     "MGMRESORTS_2022_10K.pdf",
+     46
+    ],
+    [
+     "MGMRESORTS_2020_10K.pdf",
+     64
+    ],
+    [
+     "MGMRESORTS_2020_10K.pdf",
+     67
+    ],
+    [
+     "PFIZER_2021_10K.pdf",
+     100
+    ]
+   ],
+   "scores": [
+    0.7927,
+    0.7522,
+    0.7687,
+    0.7684,
+    0.0159
+   ],
+   "kept": [
+    [
+     "MGMRESORTS_2023Q2_10Q.pdf",
+     36
+    ],
+    [
+     "MGMRESORTS_2022_10K.pdf",
+     46
+    ],
+    [
+     "MGMRESORTS_2020_10K.pdf",
+     64
+    ],
+    [
+     "MGMRESORTS_2020_10K.pdf",
+     67
+    ]
+   ],
+   "ms": 60.0,
+   "hit": 1.0,
+   "doc_recall": 0.5,
+   "rr": 0.3333333333333333,
+   "ndcg": 0.5706417189553201,
+   "context_precision": 0.5,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "multidoc-06",
+   "type": "multi_doc",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Answer both parts. (1) What is Lockheed Martin's 2 year total revenue CAGR from FY2020 to FY2022 (in units of percents and round to one decimal place)? Provide a response to the question by primarily using the statement of income. (2) What is the FY2018 fixed asset turnover ratio for CVS Health? Fixed asset turnover ratio is defined as: FY2018 revenue / (average PP&E between FY2017 and FY2018). Round your answer to two decimal places. Calculate what was asked by utilizing the line items clearly shown in the P&L statement and the balance sheet.",
+   "retrieved": [
+    [
+     "LOCKHEEDMARTIN_2022_10K.pdf",
+     65
+    ],
+    [
+     "JPMORGAN_2023Q2_10Q.pdf",
+     41
+    ],
+    [
+     "LOCKHEEDMARTIN_2020_10K.pdf",
+     69
+    ],
+    [
+     "JPMORGAN_2022_10K.pdf",
+     365
+    ],
+    [
+     "LOCKHEEDMARTIN_2021_10K.pdf",
+     68
+    ]
+   ],
+   "scores": [
+    0.8074,
+    0.0164,
+    0.8022,
+    0.0161,
+    0.802
+   ],
+   "kept": [
+    [
+     "LOCKHEEDMARTIN_2022_10K.pdf",
+     65
+    ],
+    [
+     "LOCKHEEDMARTIN_2020_10K.pdf",
+     69
+    ],
+    [
+     "LOCKHEEDMARTIN_2021_10K.pdf",
+     68
+    ]
+   ],
+   "ms": 68.5,
+   "hit": 1.0,
+   "doc_recall": 0.5,
+   "rr": 1.0,
+   "ndcg": 1.0,
+   "context_precision": 0.3333333333333333,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "multidoc-11",
+   "type": "multi_doc",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Answer both parts. (1) What is Coca Cola's FY2022 dividend payout ratio (using total cash dividends paid and net income attributable to shareholders)? Round answer to two decimal places. Answer the question asked by assuming you only have access to information clearly displayed in the cash flow statement and the income statement. (2) What is the FY2018 - FY2020 3 year average of capex as a % of revenue for MGM Resorts? Answer in units of percents and round to one decimal place. Please utilize information provided primarily within the statement of cash flows and the statement of income.",
+   "retrieved": [
+    [
+     "COCACOLA_2017_10K.pdf",
+     82
+    ],
+    [
+     "COCACOLA_2017_10K.pdf",
+     151
+    ],
+    [
+     "3M_2022_10K.pdf",
+     41
+    ],
+    [
+     "COCACOLA_2017_10K.pdf",
+     30
+    ],
+    [
+     "MGMRESORTS_2020_10K.pdf",
+     68
+    ]
+   ],
+   "scores": [
+    0.7803,
+    0.7999,
+    0.0164,
+    0.7866,
+    0.0161
+   ],
+   "kept": [
+    [
+     "COCACOLA_2017_10K.pdf",
+     82
+    ],
+    [
+     "COCACOLA_2017_10K.pdf",
+     151
+    ],
+    [
+     "COCACOLA_2017_10K.pdf",
+     30
+    ]
+   ],
+   "ms": 72.1,
+   "hit": 1.0,
+   "doc_recall": 0.5,
+   "rr": 0.2,
+   "ndcg": 0.38685280723454163,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "multidoc-19",
+   "type": "multi_doc",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Answer both parts. (1) Based on the information provided primarily in the statement of financial position and the statement of income, what is AES's FY2022 return on assets (ROA)? ROA is defined as: FY2022 net income / (average total assets between FY2021 and FY2022). Round your answer to two decimal places. (2) Basing your judgments off of the cash flow statement and the income statement, what is American Water Works's FY2021 unadjusted operating income + depreciation and amortization from the cash flow statement (unadjusted EBITDA) in USD millions?",
+   "retrieved": [
+    [
+     "WALMART_2020_10K.pdf",
+     34
+    ],
+    [
+     "WALMART_2018_10K.pdf",
+     40
+    ],
+    [
+     "AMERICANWATERWORKS_2022_10K.pdf",
+     85
+    ],
+    [
+     "AMERICANWATERWORKS_2021_10K.pdf",
+     88
+    ],
+    [
+     "WALMART_2019_10K.pdf",
+     33
+    ]
+   ],
+   "scores": [
+    0.7771,
+    0.7924,
+    0.8053,
+    0.8049,
+    0.7639
+   ],
+   "kept": [
+    [
+     "WALMART_2020_10K.pdf",
+     34
+    ],
+    [
+     "WALMART_2018_10K.pdf",
+     40
+    ],
+    [
+     "AMERICANWATERWORKS_2022_10K.pdf",
+     85
+    ],
+    [
+     "AMERICANWATERWORKS_2021_10K.pdf",
+     88
+    ],
+    [
+     "WALMART_2019_10K.pdf",
+     33
+    ]
+   ],
+   "ms": 71.8,
+   "hit": 1.0,
+   "doc_recall": 0.5,
+   "rr": 0.25,
+   "ndcg": 0.43067655807339306,
+   "context_precision": 0.2,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "turn-00",
+   "type": "multi_turn",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What is year end FY2017 total current liabilities (in USD millions)? Base your judgments on the information provided primarily in the balance sheet.",
+   "retrieved": [
+    [
+     "AMD_2015_10K.pdf",
+     69
+    ],
+    [
+     "GENERALMILLS_2020_10K.pdf",
+     88
+    ],
+    [
+     "COSTCO_2021_10K.pdf",
+     30
+    ],
+    [
+     "WALMART_2019_10K.pdf",
+     71
+    ],
+    [
+     "JOHNSON_JOHNSON_2022_10K.pdf",
+     73
+    ]
+   ],
+   "scores": [
+    0.7392,
+    0.7578,
+    0.0164,
+    0.7523,
+    0.0161
+   ],
+   "kept": [
+    [
+     "AMD_2015_10K.pdf",
+     69
+    ],
+    [
+     "GENERALMILLS_2020_10K.pdf",
+     88
+    ],
+    [
+     "WALMART_2019_10K.pdf",
+     71
+    ]
+   ],
+   "ms": 34.0,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "turn-02",
+   "type": "multi_turn",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "We want to calculate a financial metric. Please help us compute it by basing your answers off of the statement of income and the statement of cash flows. Here's the question: what is the FY2015 unadjusted EBITDA % margin? Calculate unadjusted EBITDA using unadjusted operating income and D&A (from cash flow statement).",
+   "retrieved": [
+    [
+     "VERIZON_2021_10K.pdf",
+     27
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     28
+    ],
+    [
+     "MGMRESORTS_2018_10K.pdf",
+     42
+    ],
+    [
+     "MGMRESORTS_2018_10K.pdf",
+     42
+    ],
+    [
+     "MGMRESORTS_2023Q2_10Q.pdf",
+     34
+    ]
+   ],
+   "scores": [
+    0.7732,
+    0.7583,
+    0.0164,
+    0.0161,
+    0.7498
+   ],
+   "kept": [
+    [
+     "VERIZON_2021_10K.pdf",
+     27
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     28
+    ],
+    [
+     "MGMRESORTS_2023Q2_10Q.pdf",
+     34
+    ]
+   ],
+   "ms": 46.0,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "turn-04",
+   "type": "multi_turn",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What is the FY2017 operating cash flow ratio? Operating cash flow ratio is defined as: cash from operations / total current liabilities. Round your answer to two decimal places. Please utilize information provided primarily within the balance sheet and the cash flow statement.",
+   "retrieved": [
+    [
+     "GENERALMILLS_2022_10K.pdf",
+     90
+    ],
+    [
+     "3M_2022_10K.pdf",
+     41
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     40
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     42
+    ],
+    [
+     "COSTCO_2021_10K.pdf",
+     29
+    ]
+   ],
+   "scores": [
+    0.7699,
+    0.7578,
+    0.7534,
+    0.754,
+    0.7935
+   ],
+   "kept": [
+    [
+     "GENERALMILLS_2022_10K.pdf",
+     90
+    ],
+    [
+     "3M_2022_10K.pdf",
+     41
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     40
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     42
+    ],
+    [
+     "COSTCO_2021_10K.pdf",
+     29
+    ]
+   ],
+   "ms": 36.9,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "turn-05",
+   "type": "multi_turn",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "We need to calculate a reasonable approximation (or exact number if possible) of a financial metric. Basing your judgment by information plainly provided in the statement of income, what is three year average of cost of goods sold as a % of revenue from FY2016 to FY2018? Answer in units of percents and round to one decimal place.",
+   "retrieved": [
+    [
+     "ADOBE_2015_10K.pdf",
+     66
+    ],
+    [
+     "BESTBUY_2017_10K.pdf",
+     37
+    ],
+    [
+     "JPMORGAN_2022_10K.pdf",
+     257
+    ],
+    [
+     "BOEING_2018_10K.pdf",
+     105
+    ],
+    [
+     "AMCOR_2023Q4_EARNINGS.pdf",
+     3
+    ]
+   ],
+   "scores": [
+    0.7635,
+    0.0164,
+    0.7309,
+    0.0161,
+    0.7286
+   ],
+   "kept": [
+    [
+     "ADOBE_2015_10K.pdf",
+     66
+    ],
+    [
+     "JPMORGAN_2022_10K.pdf",
+     257
+    ],
+    [
+     "AMCOR_2023Q4_EARNINGS.pdf",
+     3
+    ]
+   ],
+   "ms": 47.1,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "turn-06",
+   "type": "multi_turn",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What is the FY2018 - FY2020 3 year average unadjusted EBITDA % margin? Define unadjusted EBITDA as unadjusted operating income + depreciation and amortization from the cash flow statement. Answer in units of percents and round to one decimal place. Calculate what was asked by utilizing the line items clearly shown in the P&L statement and the cash flow statement.",
+   "retrieved": [
+    [
+     "VERIZON_2022_10K.pdf",
+     28
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     27
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     25
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     26
+    ],
+    [
+     "MGMRESORTS_2018_10K.pdf",
+     90
+    ]
+   ],
+   "scores": [
+    0.7525,
+    0.7502,
+    0.747,
+    0.7503,
+    0.7585
+   ],
+   "kept": [
+    [
+     "VERIZON_2022_10K.pdf",
+     28
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     27
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     25
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     26
+    ],
+    [
+     "MGMRESORTS_2018_10K.pdf",
+     90
+    ]
+   ],
+   "ms": 49.7,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "turn-08",
+   "type": "multi_turn",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What is the FY2018 fixed asset turnover ratio? Fixed asset turnover ratio is defined as: FY2018 revenue / (average PP&E between FY2017 and FY2018). Round your answer to two decimal places. Calculate what was asked by utilizing the line items clearly shown in the P&L statement and the balance sheet.",
+   "retrieved": [
+    [
+     "CVSHEALTH_2022_10K.pdf",
+     161
+    ],
+    [
+     "WALMART_2018_10K.pdf",
+     174
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     99
+    ],
+    [
+     "WALMART_2018_10K.pdf",
+     150
+    ],
+    [
+     "GENERALMILLS_2020_10K.pdf",
+     84
+    ]
+   ],
+   "scores": [
+    0.7389,
+    0.0164,
+    0.7357,
+    0.0161,
+    0.7355
+   ],
+   "kept": [
+    [
+     "CVSHEALTH_2022_10K.pdf",
+     161
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     99
+    ],
+    [
+     "GENERALMILLS_2020_10K.pdf",
+     84
+    ]
+   ],
+   "ms": 47.6,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "turn-11",
+   "type": "multi_turn",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "You are an investment banker and your only resource(s) to answer the following question is (are): the statement of financial position and the cash flow statement. Here's the question: what is the FY2015 operating cash flow ratio? Operating cash flow ratio is defined as: cash from operations / total current liabilities. Round your answer to two decimal places.",
+   "retrieved": [
+    [
+     "COSTCO_2021_10K.pdf",
+     29
+    ],
+    [
+     "AMCOR_2020_10K.pdf",
+     35
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     42
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     40
+    ],
+    [
+     "3M_2022_10K.pdf",
+     41
+    ]
+   ],
+   "scores": [
+    0.7851,
+    0.788,
+    0.7696,
+    0.7668,
+    0.7621
+   ],
+   "kept": [
+    [
+     "COSTCO_2021_10K.pdf",
+     29
+    ],
+    [
+     "AMCOR_2020_10K.pdf",
+     35
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     42
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     40
+    ],
+    [
+     "3M_2022_10K.pdf",
+     41
+    ]
+   ],
+   "ms": 50.0,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "turn-13",
+   "type": "multi_turn",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "Basing your judgments off of the cash flow statement and the income statement, what is FY2021 unadjusted operating income + depreciation and amortization from the cash flow statement (unadjusted EBITDA) in USD millions?",
+   "retrieved": [
+    [
+     "MICROSOFT_2016_10K.pdf",
+     55
+    ],
+    [
+     "GENERALMILLS_2022_10K.pdf",
+     89
+    ],
+    [
+     "3M_2022_10K.pdf",
+     52
+    ],
+    [
+     "AMAZON_2017_10K.pdf",
+     22
+    ],
+    [
+     "3M_2022_10K.pdf",
+     39
+    ]
+   ],
+   "scores": [
+    0.7759,
+    0.0164,
+    0.7755,
+    0.0161,
+    0.7682
+   ],
+   "kept": [
+    [
+     "MICROSOFT_2016_10K.pdf",
+     55
+    ],
+    [
+     "3M_2022_10K.pdf",
+     52
+    ],
+    [
+     "3M_2022_10K.pdf",
+     39
+    ]
+   ],
+   "ms": 48.8,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "turn-14",
+   "type": "multi_turn",
+   "split": "dev",
+   "answerable": true,
+   "search_query": "What is 2 year total revenue CAGR from FY2020 to FY2022 (in units of percents and round to one decimal place)? Provide a response to the question by primarily using the statement of income.",
+   "retrieved": [
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     47
+    ],
+    [
+     "JPMORGAN_2022_10K.pdf",
+     353
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     96
+    ],
+    [
+     "ACTIVISIONBLIZZARD_2019_10K.pdf",
+     5
+    ],
+    [
+     "JPMORGAN_2022Q2_10Q.pdf",
+     27
+    ]
+   ],
+   "scores": [
+    0.7382,
+    0.0164,
+    0.7301,
+    0.0161,
+    0.7277
+   ],
+   "kept": [
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     47
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K.pdf",
+     96
+    ],
+    [
+     "JPMORGAN_2022Q2_10Q.pdf",
+     27
+    ]
+   ],
+   "ms": 38.0,
+   "hit": 0.0,
+   "doc_recall": 0.0,
+   "rr": 0.0,
+   "ndcg": 0.0,
+   "context_precision": 0.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "unanswerable-00",
+   "type": "unanswerable",
+   "split": "dev",
+   "answerable": false,
+   "search_query": "What was Tesla's total revenue in FY2022?",
+   "retrieved": [
+    [
+     "LOCKHEEDMARTIN_2022_10K.pdf",
+     80
+    ],
+    [
+     "ADOBE_2022_10K.pdf",
+     42
+    ],
+    [
+     "LOCKHEEDMARTIN_2020_10K.pdf",
+     85
+    ],
+    [
+     "AES_2022_10K.pdf",
+     185
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     102
+    ]
+   ],
+   "scores": [
+    0.6885,
+    0.0164,
+    0.6773,
+    0.0161,
+    0.6745
+   ],
+   "kept": [
+    [
+     "LOCKHEEDMARTIN_2022_10K.pdf",
+     80
+    ],
+    [
+     "LOCKHEEDMARTIN_2020_10K.pdf",
+     85
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     102
+    ]
+   ],
+   "ms": 30.8,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "unanswerable-03",
+   "type": "unanswerable",
+   "split": "dev",
+   "answerable": false,
+   "search_query": "What was Ford's net income attributable to shareholders in FY2020?",
+   "retrieved": [
+    [
+     "AMERICANWATERWORKS_2022_10K.pdf",
+     135
+    ],
+    [
+     "Pfizer_2023Q2_10Q.pdf",
+     8
+    ],
+    [
+     "CORNING_2021_10K.pdf",
+     30
+    ],
+    [
+     "PFIZER_2021_10K.pdf",
+     99
+    ],
+    [
+     "BESTBUY_2019_10K.pdf",
+     26
+    ]
+   ],
+   "scores": [
+    0.7099,
+    0.7004,
+    0.7326,
+    0.0164,
+    0.7171
+   ],
+   "kept": [
+    [
+     "AMERICANWATERWORKS_2022_10K.pdf",
+     135
+    ],
+    [
+     "Pfizer_2023Q2_10Q.pdf",
+     8
+    ],
+    [
+     "CORNING_2021_10K.pdf",
+     30
+    ],
+    [
+     "BESTBUY_2019_10K.pdf",
+     26
+    ]
+   ],
+   "ms": 43.7,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "unanswerable-04",
+   "type": "unanswerable",
+   "split": "dev",
+   "answerable": false,
+   "search_query": "What were Disney's theme park revenues in FY2019?",
+   "retrieved": [
+    [
+     "MGMRESORTS_2020_10K.pdf",
+     46
+    ],
+    [
+     "MGMRESORTS_2020_10K.pdf",
+     65
+    ],
+    [
+     "MGMRESORTS_2018_10K.pdf",
+     165
+    ],
+    [
+     "MGMRESORTS_2018_10K.pdf",
+     153
+    ],
+    [
+     "MGMRESORTS_2018_10K.pdf",
+     58
+    ]
+   ],
+   "scores": [
+    0.6814,
+    0.7005,
+    0.0164,
+    0.0161,
+    0.67
+   ],
+   "kept": [
+    [
+     "MGMRESORTS_2020_10K.pdf",
+     46
+    ],
+    [
+     "MGMRESORTS_2020_10K.pdf",
+     65
+    ],
+    [
+     "MGMRESORTS_2018_10K.pdf",
+     58
+    ]
+   ],
+   "ms": 23.3,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "unanswerable-07",
+   "type": "unanswerable",
+   "split": "dev",
+   "answerable": false,
+   "search_query": "How many employees did IBM report at the end of FY2018?",
+   "retrieved": [
+    [
+     "MICROSOFT_2023_10K.pdf",
+     9
+    ],
+    [
+     "MICROSOFT_2016_10K.pdf",
+     8
+    ],
+    [
+     "MGMRESORTS_2020_10K.pdf",
+     12
+    ],
+    [
+     "MICROSOFT_2023_10K.pdf",
+     14
+    ],
+    [
+     "ACTIVISIONBLIZZARD_2019_10K.pdf",
+     9
+    ]
+   ],
+   "scores": [
+    0.6539,
+    0.0164,
+    0.6519,
+    0.0161,
+    0.6479
+   ],
+   "kept": [
+    [
+     "MICROSOFT_2023_10K.pdf",
+     9
+    ],
+    [
+     "MGMRESORTS_2020_10K.pdf",
+     12
+    ],
+    [
+     "ACTIVISIONBLIZZARD_2019_10K.pdf",
+     9
+    ]
+   ],
+   "ms": 26.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "unanswerable-08",
+   "type": "unanswerable",
+   "split": "dev",
+   "answerable": false,
+   "search_query": "What was Salesforce's subscription revenue in FY2023?",
+   "retrieved": [
+    [
+     "ADOBE_2022_10K.pdf",
+     40
+    ],
+    [
+     "ADOBE_2017_10K.pdf",
+     19
+    ],
+    [
+     "ADOBE_2022_10K.pdf",
+     30
+    ],
+    [
+     "ADOBE_2022_10K.pdf",
+     43
+    ],
+    [
+     "ADOBE_2016_10K.pdf",
+     43
+    ]
+   ],
+   "scores": [
+    0.6972,
+    0.6858,
+    0.6921,
+    0.6903,
+    0.686
+   ],
+   "kept": [
+    [
+     "ADOBE_2022_10K.pdf",
+     40
+    ],
+    [
+     "ADOBE_2017_10K.pdf",
+     19
+    ],
+    [
+     "ADOBE_2022_10K.pdf",
+     30
+    ],
+    [
+     "ADOBE_2022_10K.pdf",
+     43
+    ],
+    [
+     "ADOBE_2016_10K.pdf",
+     43
+    ]
+   ],
+   "ms": 27.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "unanswerable-09",
+   "type": "unanswerable",
+   "split": "dev",
+   "answerable": false,
+   "search_query": "What was McDonald's systemwide sales growth in FY2022?",
+   "retrieved": [
+    [
+     "GENERALMILLS_2020_10K.pdf",
+     18
+    ],
+    [
+     "NIKE_2023_10K.pdf",
+     12
+    ],
+    [
+     "3M_2022_10K.pdf",
+     33
+    ],
+    [
+     "COCACOLA_2021_10K.pdf",
+     35
+    ],
+    [
+     "COSTCO_2021_10K.pdf",
+     25
+    ]
+   ],
+   "scores": [
+    0.6484,
+    0.0164,
+    0.645,
+    0.0161,
+    0.6443
+   ],
+   "kept": [
+    [
+     "GENERALMILLS_2020_10K.pdf",
+     18
+    ],
+    [
+     "3M_2022_10K.pdf",
+     33
+    ],
+    [
+     "COSTCO_2021_10K.pdf",
+     25
+    ]
+   ],
+   "ms": 79.2,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "unanswerable-11",
+   "type": "unanswerable",
+   "split": "dev",
+   "answerable": false,
+   "search_query": "What was Amazon's net income in FY2008?",
+   "retrieved": [
+    [
+     "AMAZON_2019_10K.pdf",
+     39
+    ],
+    [
+     "AMAZON_2017_10K.pdf",
+     3
+    ],
+    [
+     "AMAZON_2019_10K.pdf",
+     38
+    ],
+    [
+     "AMAZON_2017_10K.pdf",
+     80
+    ],
+    [
+     "AMAZON_2017_10K.pdf",
+     38
+    ]
+   ],
+   "scores": [
+    0.6927,
+    0.6772,
+    0.7236,
+    0.0164,
+    0.7178
+   ],
+   "kept": [
+    [
+     "AMAZON_2019_10K.pdf",
+     39
+    ],
+    [
+     "AMAZON_2017_10K.pdf",
+     3
+    ],
+    [
+     "AMAZON_2019_10K.pdf",
+     38
+    ],
+    [
+     "AMAZON_2017_10K.pdf",
+     38
+    ]
+   ],
+   "ms": 40.6,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "unanswerable-12",
+   "type": "unanswerable",
+   "split": "dev",
+   "answerable": false,
+   "search_query": "What will PepsiCo's revenue be in FY2030?",
+   "retrieved": [
+    [
+     "PEPSICO_2022_10K.pdf",
+     62
+    ],
+    [
+     "PEPSICO_2022_10K.pdf",
+     180
+    ],
+    [
+     "PEPSICO_2021_10K.pdf",
+     61
+    ],
+    [
+     "PEPSICO_2021_10K.pdf",
+     126
+    ],
+    [
+     "PEPSICO_2022_10K.pdf",
+     64
+    ]
+   ],
+   "scores": [
+    0.7849,
+    0.0164,
+    0.7736,
+    0.0161,
+    0.7708
+   ],
+   "kept": [
+    [
+     "PEPSICO_2022_10K.pdf",
+     62
+    ],
+    [
+     "PEPSICO_2021_10K.pdf",
+     61
+    ],
+    [
+     "PEPSICO_2022_10K.pdf",
+     64
+    ]
+   ],
+   "ms": 35.2,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "unanswerable-14",
+   "type": "unanswerable",
+   "split": "dev",
+   "answerable": false,
+   "search_query": "What was 3M's revenue from its Antarctica operations in FY2018?",
+   "retrieved": [
+    [
+     "3M_2022_10K.pdf",
+     19
+    ],
+    [
+     "3M_2022_10K.pdf",
+     59
+    ],
+    [
+     "3M_2018_10K.pdf",
+     76
+    ],
+    [
+     "3M_2018_10K.pdf",
+     28
+    ],
+    [
+     "3M_2023Q2_10Q.pdf",
+     54
+    ]
+   ],
+   "scores": [
+    0.6883,
+    0.7014,
+    0.7348,
+    0.7103,
+    0.0161
+   ],
+   "kept": [
+    [
+     "3M_2022_10K.pdf",
+     19
+    ],
+    [
+     "3M_2022_10K.pdf",
+     59
+    ],
+    [
+     "3M_2018_10K.pdf",
+     76
+    ],
+    [
+     "3M_2018_10K.pdf",
+     28
+    ]
+   ],
+   "ms": 39.9,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "unanswerable-20",
+   "type": "unanswerable",
+   "split": "dev",
+   "answerable": false,
+   "search_query": "What was Coca-Cola's revenue from its Mars bottling plant in FY2021?",
+   "retrieved": [
+    [
+     "COCACOLA_2017_10K.pdf",
+     54
+    ],
+    [
+     "COCACOLA_2022_10K.pdf",
+     4
+    ],
+    [
+     "COCACOLA_2022_10K.pdf",
+     66
+    ],
+    [
+     "COCACOLA_2021_10K.pdf",
+     4
+    ],
+    [
+     "COCACOLA_2021_10K.pdf",
+     62
+    ]
+   ],
+   "scores": [
+    0.665,
+    0.0164,
+    0.6595,
+    0.0161,
+    0.6578
+   ],
+   "kept": [
+    [
+     "COCACOLA_2017_10K.pdf",
+     54
+    ],
+    [
+     "COCACOLA_2022_10K.pdf",
+     66
+    ],
+    [
+     "COCACOLA_2021_10K.pdf",
+     62
+    ]
+   ],
+   "ms": 27.2,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "unanswerable-21",
+   "type": "unanswerable",
+   "split": "dev",
+   "answerable": false,
+   "search_query": "What was Verizon's satellite TV subscriber count in Brazil in FY2022?",
+   "retrieved": [
+    [
+     "VERIZON_2022_10K.pdf",
+     4
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     4
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     31
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     72
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     4
+    ]
+   ],
+   "scores": [
+    0.5892,
+    0.5933,
+    0.6068,
+    0.6064,
+    0.0161
+   ],
+   "kept": [
+    [
+     "VERIZON_2022_10K.pdf",
+     4
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     4
+    ],
+    [
+     "VERIZON_2021_10K.pdf",
+     31
+    ],
+    [
+     "VERIZON_2022_10K.pdf",
+     72
+    ]
+   ],
+   "ms": 33.5,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "unanswerable-22",
+   "type": "unanswerable",
+   "split": "dev",
+   "answerable": false,
+   "search_query": "What was Pfizer's revenue from veterinary drones in FY2021?",
+   "retrieved": [
+    [
+     "PFIZER_2021_10K.pdf",
+     109
+    ],
+    [
+     "PFIZER_2021_10K.pdf",
+     57
+    ],
+    [
+     "PFIZER_2021_10K.pdf",
+     136
+    ],
+    [
+     "PFIZER_2021_10K.pdf",
+     94
+    ],
+    [
+     "BESTBUY_2023_10K.pdf",
+     4
+    ]
+   ],
+   "scores": [
+    0.6636,
+    0.6975,
+    0.0164,
+    0.6968,
+    0.0161
+   ],
+   "kept": [
+    [
+     "PFIZER_2021_10K.pdf",
+     109
+    ],
+    [
+     "PFIZER_2021_10K.pdf",
+     57
+    ],
+    [
+     "PFIZER_2021_10K.pdf",
+     94
+    ]
+   ],
+   "ms": 27.5,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "unanswerable-24",
+   "type": "unanswerable",
+   "split": "dev",
+   "answerable": false,
+   "search_query": "What was Lockheed Martin's revenue from selling passenger airliners in FY2021?",
+   "retrieved": [
+    [
+     "LOCKHEEDMARTIN_2021_10K.pdf",
+     69
+    ],
+    [
+     "LOCKHEEDMARTIN_2021_10K.pdf",
+     111
+    ],
+    [
+     "LOCKHEEDMARTIN_2021_10K.pdf",
+     66
+    ],
+    [
+     "LOCKHEEDMARTIN_2022_10K.pdf",
+     107
+    ],
+    [
+     "LOCKHEEDMARTIN_2020_10K.pdf",
+     67
+    ]
+   ],
+   "scores": [
+    0.7114,
+    0.0164,
+    0.7113,
+    0.0161,
+    0.711
+   ],
+   "kept": [
+    [
+     "LOCKHEEDMARTIN_2021_10K.pdf",
+     69
+    ],
+    [
+     "LOCKHEEDMARTIN_2021_10K.pdf",
+     66
+    ],
+    [
+     "LOCKHEEDMARTIN_2020_10K.pdf",
+     67
+    ]
+   ],
+   "ms": 24.6,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "unanswerable-26",
+   "type": "unanswerable",
+   "split": "dev",
+   "answerable": false,
+   "search_query": "What was General Mills' revenue from cryptocurrency mining in FY2020?",
+   "retrieved": [
+    [
+     "GENERALMILLS_2020_10K.pdf",
+     52
+    ],
+    [
+     "AMD_2022_10K.pdf",
+     20
+    ],
+    [
+     "GENERALMILLS_2020_10K.pdf",
+     50
+    ],
+    [
+     "AMD_2022_10K.pdf",
+     20
+    ],
+    [
+     "GENERALMILLS_2020_10K.pdf",
+     48
+    ]
+   ],
+   "scores": [
+    0.6932,
+    0.0164,
+    0.6922,
+    0.0161,
+    0.6921
+   ],
+   "kept": [
+    [
+     "GENERALMILLS_2020_10K.pdf",
+     52
+    ],
+    [
+     "GENERALMILLS_2020_10K.pdf",
+     50
+    ],
+    [
+     "GENERALMILLS_2020_10K.pdf",
+     48
+    ]
+   ],
+   "ms": 24.9,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "unanswerable-29",
+   "type": "unanswerable",
+   "split": "dev",
+   "answerable": false,
+   "search_query": "Which Kraft Heinz executive won the 2019 Boston Marathon?",
+   "retrieved": [
+    [
+     "KRAFTHEINZ_2019_10K.pdf",
+     136
+    ],
+    [
+     "KRAFTHEINZ_2019_10K.pdf",
+     9
+    ],
+    [
+     "KRAFTHEINZ_2019_10K.pdf",
+     136
+    ],
+    [
+     "KRAFTHEINZ_2019_10K.pdf",
+     10
+    ],
+    [
+     "KRAFTHEINZ_2019_10K.pdf",
+     6
+    ]
+   ],
+   "scores": [
+    0.6562,
+    0.6663,
+    0.6407,
+    0.6246,
+    0.6374
+   ],
+   "kept": [
+    [
+     "KRAFTHEINZ_2019_10K.pdf",
+     136
+    ],
+    [
+     "KRAFTHEINZ_2019_10K.pdf",
+     9
+    ],
+    [
+     "KRAFTHEINZ_2019_10K.pdf",
+     136
+    ],
+    [
+     "KRAFTHEINZ_2019_10K.pdf",
+     10
+    ],
+    [
+     "KRAFTHEINZ_2019_10K.pdf",
+     6
+    ]
+   ],
+   "ms": 21.7,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "ambiguous-01",
+   "type": "ambiguous",
+   "split": "dev",
+   "answerable": false,
+   "search_query": "What was Nike's revenue?",
+   "retrieved": [
+    [
+     "NIKE_2018_10K.pdf",
+     22
+    ],
+    [
+     "NIKE_2019_10K.pdf",
+     26
+    ],
+    [
+     "NIKE_2019_10K.pdf",
+     30
+    ],
+    [
+     "NIKE_2018_10K.pdf",
+     25
+    ],
+    [
+     "NIKE_2018_10K.pdf",
+     22
+    ]
+   ],
+   "scores": [
+    0.7909,
+    0.7803,
+    0.7829,
+    0.7845,
+    0.7834
+   ],
+   "kept": [
+    [
+     "NIKE_2018_10K.pdf",
+     22
+    ],
+    [
+     "NIKE_2019_10K.pdf",
+     26
+    ],
+    [
+     "NIKE_2019_10K.pdf",
+     30
+    ],
+    [
+     "NIKE_2018_10K.pdf",
+     25
+    ],
+    [
+     "NIKE_2018_10K.pdf",
+     22
+    ]
+   ],
+   "ms": 27.9,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "ambiguous-03",
+   "type": "ambiguous",
+   "split": "dev",
+   "answerable": false,
+   "search_query": "What is MGM Resorts' total debt?",
+   "retrieved": [
+    [
+     "MGMRESORTS_2018_10K.pdf",
+     188
+    ],
+    [
+     "MGMRESORTS_2022_10K.pdf",
+     47
+    ],
+    [
+     "MGMRESORTS_2023Q2_10Q.pdf",
+     56
+    ],
+    [
+     "MGMRESORTS_2020_10K.pdf",
+     65
+    ],
+    [
+     "MGMRESORTS_2022_10K.pdf",
+     205
+    ]
+   ],
+   "scores": [
+    0.7246,
+    0.7595,
+    0.0164,
+    0.7462,
+    0.0161
+   ],
+   "kept": [
+    [
+     "MGMRESORTS_2018_10K.pdf",
+     188
+    ],
+    [
+     "MGMRESORTS_2022_10K.pdf",
+     47
+    ],
+    [
+     "MGMRESORTS_2020_10K.pdf",
+     65
+    ]
+   ],
+   "ms": 20.1,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "ambiguous-04",
+   "type": "ambiguous",
+   "split": "dev",
+   "answerable": false,
+   "search_query": "What were Microsoft's research and development expenses?",
+   "retrieved": [
+    [
+     "ADOBE_2017_10K.pdf",
+     46
+    ],
+    [
+     "MICROSOFT_2016_10K.pdf",
+     38
+    ],
+    [
+     "MICROSOFT_2023_10K.pdf",
+     47
+    ],
+    [
+     "3M_2018_10K.pdf",
+     65
+    ],
+    [
+     "ADOBE_2015_10K.pdf",
+     47
+    ]
+   ],
+   "scores": [
+    0.7436,
+    0.7804,
+    0.7534,
+    0.792,
+    0.7375
+   ],
+   "kept": [
+    [
+     "ADOBE_2017_10K.pdf",
+     46
+    ],
+    [
+     "MICROSOFT_2016_10K.pdf",
+     38
+    ],
+    [
+     "MICROSOFT_2023_10K.pdf",
+     47
+    ],
+    [
+     "3M_2018_10K.pdf",
+     65
+    ],
+    [
+     "ADOBE_2015_10K.pdf",
+     47
+    ]
+   ],
+   "ms": 21.1,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "ambiguous-05",
+   "type": "ambiguous",
+   "split": "dev",
+   "answerable": false,
+   "search_query": "What was Lockheed Martin's backlog?",
+   "retrieved": [
+    [
+     "LOCKHEEDMARTIN_2021_10K.pdf",
+     36
+    ],
+    [
+     "LOCKHEEDMARTIN_2021_10K.pdf",
+     111
+    ],
+    [
+     "LOCKHEEDMARTIN_2020_10K.pdf",
+     37
+    ],
+    [
+     "LOCKHEEDMARTIN_2022_10K.pdf",
+     107
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     29
+    ]
+   ],
+   "scores": [
+    0.7511,
+    0.0164,
+    0.7459,
+    0.0161,
+    0.7383
+   ],
+   "kept": [
+    [
+     "LOCKHEEDMARTIN_2021_10K.pdf",
+     36
+    ],
+    [
+     "LOCKHEEDMARTIN_2020_10K.pdf",
+     37
+    ],
+    [
+     "BOEING_2022_10K.pdf",
+     29
+    ]
+   ],
+   "ms": 20.8,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "ambiguous-07",
+   "type": "ambiguous",
+   "split": "dev",
+   "answerable": false,
+   "search_query": "What was the capital expenditure in FY2022?",
+   "retrieved": [
+    [
+     "COSTCO_2021_10K.pdf",
+     29
+    ],
+    [
+     "ADOBE_2022_10K.pdf",
+     47
+    ],
+    [
+     "NIKE_2021_10K.pdf",
+     47
+    ],
+    [
+     "ADOBE_2022_10K.pdf",
+     47
+    ],
+    [
+     "LOCKHEEDMARTIN_2020_10K.pdf",
+     50
+    ]
+   ],
+   "scores": [
+    0.7444,
+    0.0164,
+    0.7354,
+    0.0161,
+    0.7336
+   ],
+   "kept": [
+    [
+     "COSTCO_2021_10K.pdf",
+     29
+    ],
+    [
+     "NIKE_2021_10K.pdf",
+     47
+    ],
+    [
+     "LOCKHEEDMARTIN_2020_10K.pdf",
+     50
+    ]
+   ],
+   "ms": 25.1,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "ambiguous-09",
+   "type": "ambiguous",
+   "split": "dev",
+   "answerable": false,
+   "search_query": "What did the 8-K filed in 2022 announce?",
+   "retrieved": [
+    [
+     "COCACOLA_2021_10K.pdf",
+     133
+    ],
+    [
+     "COCACOLA_2021_10K.pdf",
+     134
+    ],
+    [
+     "NIKE_2023_10K.pdf",
+     98
+    ],
+    [
+     "JPMORGAN_2023Q2_10Q.pdf",
+     60
+    ],
+    [
+     "NIKE_2023_10K.pdf",
+     98
+    ]
+   ],
+   "scores": [
+    0.7165,
+    0.7101,
+    0.6927,
+    0.7291,
+    0.0164
+   ],
+   "kept": [
+    [
+     "COCACOLA_2021_10K.pdf",
+     133
+    ],
+    [
+     "COCACOLA_2021_10K.pdf",
+     134
+    ],
+    [
+     "NIKE_2023_10K.pdf",
+     98
+    ],
+    [
+     "JPMORGAN_2023Q2_10Q.pdf",
+     60
+    ]
+   ],
+   "ms": 22.4,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "ambiguous-12",
+   "type": "ambiguous",
+   "split": "dev",
+   "answerable": false,
+   "search_query": "How many employees does the company have?",
+   "retrieved": [
+    [
+     "COSTCO_2021_10K.pdf",
+     6
+    ],
+    [
+     "NIKE_2019_10K.pdf",
+     8
+    ],
+    [
+     "COCACOLA_2021_10K.pdf",
+     17
+    ],
+    [
+     "NIKE_2018_10K.pdf",
+     7
+    ],
+    [
+     "COCACOLA_2022_10K.pdf",
+     18
+    ]
+   ],
+   "scores": [
+    0.7109,
+    0.75,
+    0.0164,
+    0.7271,
+    0.0161
+   ],
+   "kept": [
+    [
+     "COSTCO_2021_10K.pdf",
+     6
+    ],
+    [
+     "NIKE_2019_10K.pdf",
+     8
+    ],
+    [
+     "NIKE_2018_10K.pdf",
+     7
+    ]
+   ],
+   "ms": 21.1,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "ambiguous-15",
+   "type": "ambiguous",
+   "split": "dev",
+   "answerable": false,
+   "search_query": "What was free cash flow in 2022?",
+   "retrieved": [
+    [
+     "VERIZON_2022_10K.pdf",
+     42
+    ],
+    [
+     "PEPSICO_2022_10K.pdf",
+     54
+    ],
+    [
+     "PEPSICO_2021_10K.pdf",
+     53
+    ],
+    [
+     "LOCKHEEDMARTIN_2022_10K.pdf",
+     46
+    ],
+    [
+     "WALMART_2020_10K.pdf",
+     35
+    ]
+   ],
+   "scores": [
+    0.7301,
+    0.7318,
+    0.7221,
+    0.7415,
+    0.7246
+   ],
+   "kept": [
+    [
+     "VERIZON_2022_10K.pdf",
+     42
+    ],
+    [
+     "PEPSICO_2022_10K.pdf",
+     54
+    ],
+    [
+     "PEPSICO_2021_10K.pdf",
+     53
+    ],
+    [
+     "LOCKHEEDMARTIN_2022_10K.pdf",
+     46
+    ],
+    [
+     "WALMART_2020_10K.pdf",
+     35
+    ]
+   ],
+   "ms": 20.4,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "ambiguous-16",
+   "type": "ambiguous",
+   "split": "dev",
+   "answerable": false,
+   "search_query": "Who is the auditor?",
+   "retrieved": [
+    [
+     "BOEING_2022_10K.pdf",
+     123
+    ],
+    [
+     "NIKE_2018_10K.pdf",
+     43
+    ],
+    [
+     "PAYPAL_2022_10K.pdf",
+     109
+    ],
+    [
+     "BOEING_2018_10K.pdf",
+     133
+    ],
+    [
+     "NIKE_2018_10K.pdf",
+     45
+    ]
+   ],
+   "scores": [
+    0.6345,
+    0.6459,
+    0.0164,
+    0.6423,
+    0.0161
+   ],
+   "kept": [
+    [
+     "BOEING_2022_10K.pdf",
+     123
+    ],
+    [
+     "NIKE_2018_10K.pdf",
+     43
+    ],
+    [
+     "BOEING_2018_10K.pdf",
+     133
+    ]
+   ],
+   "ms": 16.1,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "ambiguous-17",
+   "type": "ambiguous",
+   "split": "dev",
+   "answerable": false,
+   "search_query": "What was the gross margin for the fiscal year?",
+   "retrieved": [
+    [
+     "NIKE_2018_10K.pdf",
+     26
+    ],
+    [
+     "NIKE_2019_10K.pdf",
+     31
+    ],
+    [
+     "CORNING_2020_10K.pdf",
+     28
+    ],
+    [
+     "NIKE_2018_10K.pdf",
+     34
+    ],
+    [
+     "NIKE_2023_10K.pdf",
+     38
+    ]
+   ],
+   "scores": [
+    0.7479,
+    0.7425,
+    0.7239,
+    0.7274,
+    0.7085
+   ],
+   "kept": [
+    [
+     "NIKE_2018_10K.pdf",
+     26
+    ],
+    [
+     "NIKE_2019_10K.pdf",
+     31
+    ],
+    [
+     "CORNING_2020_10K.pdf",
+     28
+    ],
+    [
+     "NIKE_2018_10K.pdf",
+     34
+    ],
+    [
+     "NIKE_2023_10K.pdf",
+     38
+    ]
+   ],
+   "ms": 22.0,
+   "abstained": false,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+   }
+  }
+ ],
+ "split": "dev"
+}

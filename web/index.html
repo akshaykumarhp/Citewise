@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Citewise</title>
+<meta name="description" content="Grounded RAG over 84 SEC filings: every claim cited to a page, honest refusals when the filings don't say.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23305cde'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='white' font-family='Georgia'>[1]</text></svg>">
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ffffff; --ink: #1b1d22; --muted: #5d6270; --line: #e3e3de;
+  --accent: #305cde; --accent-soft: #e8eefc; --good: #22774a; --warn: #a2560c;
+  --warn-soft: #fbf0e3; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111317; --surface: #1a1d23; --ink: #e8e9ec; --muted: #9aa0ad; --line: #2c3039;
+    --accent: #7d9bff; --accent-soft: #1f2a47; --good: #5cc48a; --warn: #f0a55a;
+    --warn-soft: #33261a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111317; --surface: #1a1d23; --ink: #e8e9ec; --muted: #9aa0ad; --line: #2c3039;
+  --accent: #7d9bff; --accent-soft: #1f2a47; --good: #5cc48a; --warn: #f0a55a;
+  --warn-soft: #33261a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 120px; }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+  flex-wrap: wrap; margin-bottom: 20px; }
+h1 { font: 600 30px/1.1 Georgia, "Times New Roman", serif; margin: 0 0 6px; letter-spacing: -.01em; }
+h1 span { color: var(--accent); }
+.lede { color: var(--muted); margin: 0; max-width: 560px; }
+.viewas { display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px;
+  background: var(--surface); }
+.viewas button { border: 0; background: none; color: var(--muted); padding: 6px 12px;
+  border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; }
+.viewas button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.status { font-size: 13px; color: var(--muted); margin: 6px 0 22px; }
+.status b { color: var(--ink); font-weight: 600; }
+form { display: flex; gap: 8px; position: sticky; top: 0; padding: 10px 0; background: var(--bg); z-index: 2; }
+input[type=text] { flex: 1; min-width: 0; padding: 12px 14px; font: inherit; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+input[type=text]:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+form button { padding: 0 18px; border: 0; border-radius: 10px; background: var(--accent);
+  color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+form button:disabled { opacity: .5; cursor: wait; }
+.examples { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 28px; }
+.examples button { border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer; text-align: left; }
+.examples button:hover { border-color: var(--accent); }
+.turn { margin-bottom: 30px; }
+.q { font-weight: 600; margin-bottom: 8px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.answer { white-space: pre-wrap; overflow-wrap: anywhere; }
+.answer.refused { color: var(--warn); }
+.cite { display: inline-block; min-width: 1.6em; padding: 0 4px; margin: 0 1px; border-radius: 5px;
+  background: var(--accent-soft); color: var(--accent); font: 600 12px/1.6 var(--mono);
+  text-align: center; cursor: pointer; border: 0; vertical-align: 1px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.pill { border-radius: 999px; padding: 1px 8px; background: var(--warn-soft); color: var(--warn); font-weight: 600; }
+.pill.good { background: var(--accent-soft); color: var(--accent); }
+details.sources { margin-top: 12px; }
+details.sources summary { cursor: pointer; font-size: 14px; color: var(--muted); }
+.src { border-top: 1px solid var(--line); padding: 10px 0; font-size: 14px; scroll-margin-top: 80px; }
+.src:first-of-type { border-top: 0; }
+.src.flash { animation: flash 1.2s ease-out; }
+@keyframes flash { from { background: var(--accent-soft); } to { background: transparent; } }
+.src h4 { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+.src h4 small { color: var(--muted); font-weight: 400; }
+.src p { margin: 0; color: var(--muted); font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cursor::after { content: "▍"; color: var(--accent); animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+footer { margin-top: 48px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+footer a { color: var(--accent); }
+@media (max-width: 560px) { h1 { font-size: 26px; } form button { padding: 0 14px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Cite<span>wise</span></h1>
+      <p class="lede">Questions over 84 real SEC filings (10-Ks, 10-Qs, earnings releases) from
+        32 companies. Every claim is cited to a page; when the filings don't say, it says so.</p>
+    </div>
+    <div class="viewas" role="group" aria-label="View as">
+      <button type="button" data-token="" aria-pressed="true">Public</button>
+      <button type="button" data-token="demo-analyst" aria-pressed="false">Analyst</button>
+    </div>
+  </header>
+  <p class="status" id="status">Connecting…</p>
+
+  <form id="ask">
+    <input id="question" type="text" autocomplete="off" required maxlength="2000"
+           placeholder="Ask about revenue, capex, margins, risks…" aria-label="Question">
+    <button id="go" type="submit">Ask</button>
+  </form>
+  <div class="examples" id="examples">
+    <button type="button">What was 3M's FY2018 capital expenditure?</button>
+    <button type="button">Which segment dragged down 3M's growth in 2022, excluding M&amp;A?</button>
+    <button type="button">How did Netflix's streaming revenue change from 2015 to 2017?</button>
+    <button type="button">What was JPMorgan's net income in 2022?</button>
+    <button type="button">What was Tesla's revenue in FY2022?</button>
+  </div>
+
+  <section id="log" aria-live="polite"></section>
+
+  <footer>
+    Hybrid retrieval (bge-small embeddings + BM25, fused with RRF) → LLM reranking → a
+    relevance gate that refuses before any generation → Gemini with [n] citations.
+    <b>Analyst</b> view unlocks financial-sector filings (document-level access control).
+    Evaluation, results and code: <a href="https://github.com/akshaykumarhp/Citewise">github.com/akshaykumarhp/Citewise</a>.
+    Corpus: FinanceBench (Patronus AI, CC-BY-NC-4.0).
+  </footer>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+let token = "";
+const history = [];
+
+function headers() {
+  const h = { "Content-Type": "application/json" };
+  if (token) h.Authorization = "Bearer " + token;
+  return h;
+}
+
+async function refreshStatus() {
+  try {
+    const [health, stats] = await Promise.all([
+      fetch("/healthz").then(r => r.json()),
+      fetch("/stats", { headers: headers() }).then(r => r.json()),
+    ]);
+    $("#status").innerHTML = `<b>${stats.sources.length}</b> filings visible to this view ·
+      ${stats.chunks.toLocaleString()} chunks · model <b>${health.chat_model}</b>` +
+      (health.status === "ok" ? "" : ` · <span class="pill">${health.detail}</span>`);
+  } catch {
+    $("#status").textContent = "API unreachable.";
+  }
+}
+
+document.querySelectorAll(".viewas button").forEach(b => b.addEventListener("click", () => {
+  token = b.dataset.token;
+  document.querySelectorAll(".viewas button").forEach(x =>
+    x.setAttribute("aria-pressed", String(x === b)));
+  history.length = 0;
+  refreshStatus();
+}));
+
+$("#examples").addEventListener("click", e => {
+  if (e.target.tagName === "BUTTON") { $("#question").value = e.target.textContent; $("#ask").requestSubmit(); }
+});
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function renderAnswer(el, text, turnId) {
+  el.innerHTML = escapeHtml(text).replace(/\[(\d+)\]/g,
+    (_, n) => `<button class="cite" data-target="${turnId}-src-${n}" title="Show source ${n}">${n}</button>`);
+}
+
+$("#log").addEventListener("click", e => {
+  if (!e.target.classList.contains("cite")) return;
+  const src = document.getElementById(e.target.dataset.target);
+  if (!src) return;
+  src.closest("details").open = true;
+  src.scrollIntoView({ behavior: "smooth", block: "center" });
+  src.classList.remove("flash"); void src.offsetWidth; src.classList.add("flash");
+});
+
+$("#ask").addEventListener("submit", async e => {
+  e.preventDefault();
+  const question = $("#question").value.trim();
+  if (!question) return;
+  $("#question").value = "";
+  $("#go").disabled = true;
+  const turnId = "t" + Date.now();
+  const turn = document.createElement("article");
+  turn.className = "turn";
+  turn.innerHTML = `<div class="q"></div><div class="card"><div class="answer cursor">Searching the filings…</div>
+    <div class="meta"></div><details class="sources" hidden><summary></summary><div class="list"></div></details></div>`;
+  $(".q", turn).textContent = question;
+  $("#log").prepend(turn);
+  const answerEl = $(".answer", turn);
+  const started = performance.now();
+  let answer = "", meta = {}, done = {};
+
+  try {
+    const res = await fetch("/ask/stream", {
+      method: "POST", headers: headers(),
+      body: JSON.stringify({ question, history: history.slice(-6) }),
+    });
+    if (res.status === 429) throw new Error("Too many questions this minute - the demo runs on a free-tier quota. Try again shortly.");
+    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).detail || res.statusText);
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    for (;;) {
+      const { value, done: end } = await reader.read();
+      if (end) break;
+      buffer += decoder.decode(value, { stream: true });
+      const events = buffer.split("\n\n");
+      buffer = events.pop();
+      for (const raw of events) {
+        if (!raw.startsWith("data: ")) continue;
+        const data = raw.slice(6);
+        if (data === "[DONE]") continue;
+        const ev = JSON.parse(data);
+        if (ev.event === "meta") {
+          meta = ev;
+          answer = "";
+          showSources(turn, turnId, ev);
+        } else if (ev.event === "token") {
+          answer += ev.text;
+          renderAnswer(answerEl, answer, turnId);
+        } else if (ev.event === "done") {
+          done = ev;
+        } else if (ev.event === "error") {
+          throw new Error(ev.message);
+        }
+      }
+    }
+    answerEl.classList.remove("cursor");
+    answerEl.classList.toggle("refused", meta.grounded === false);
+    renderAnswer(answerEl, done.answer || answer, turnId);
+    const secs = ((performance.now() - started) / 1000).toFixed(1);
+    const tokens = done.usage?.total_tokens;
+    $(".meta", turn).innerHTML = [
+      meta.grounded === false ? `<span class="pill">refused: nothing relevant passed the gate</span>` : "",
+      meta.cached ? `<span class="pill good">from answer cache</span>` : "",
+      meta.rewritten ? `searched for: <i>${escapeHtml(meta.search_query)}</i>` : "",
+      `${secs}s`, tokens ? `${tokens.toLocaleString()} tokens` : "",
+    ].filter(Boolean).join(" · ");
+    history.push({ role: "user", content: question }, { role: "assistant", content: done.answer || answer });
+  } catch (err) {
+    answerEl.classList.remove("cursor");
+    answerEl.classList.add("refused");
+    answerEl.textContent = "⚠ " + err.message;
+  } finally {
+    $("#go").disabled = false;
+  }
+});
+
+function showSources(turn, turnId, meta) {
+  const box = $("details.sources", turn);
+  if (!meta.sources?.length) return;
+  box.hidden = false;
+  $("summary", box).textContent = `${meta.sources.length} source${meta.sources.length > 1 ? "s" : ""}`;
+  $(".list", box).innerHTML = meta.sources.map(s => `
+    <div class="src" id="${turnId}-src-${s.n}">
+      <h4>[${s.n}] ${escapeHtml(s.source)} <small>· page ${s.page} · score ${s.score.toFixed(2)} · ${escapeHtml((s.found_by || []).join("+"))}</small></h4>
+      <p>${escapeHtml(s.excerpt)}${s.excerpt.length >= 400 ? "…" : ""}</p>
+    </div>`).join("");
+}
+
+refreshStatus();
+</script>
+</body>
+</html>

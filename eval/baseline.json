@@ -1,0 +1,20 @@
+{
+ "label": "gate",
+ "split": "dev",
+ "summary": {
+  "n": 115,
+  "page_hit": 0.3667,
+  "doc_recall": 0.6889,
+  "mrr": 0.2481,
+  "ndcg": 0.2733,
+  "context_precision": 0.43,
+  "correct": null,
+  "faithful": null,
+  "abstention": 0.0,
+  "false_refusals": 0.0,
+  "latency_ms_p50": 31.9,
+  "latency_ms_p95": 69.6,
+  "tokens_per_query": 0,
+  "usd_per_query": 0.0
+ }
+}

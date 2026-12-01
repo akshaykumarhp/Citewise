@@ -1,151 +1,158 @@
 # 📎 Citewise — Grounded RAG Knowledge Assistant
 
-*Answers with receipts.*
+*Answers with receipts.* Ask questions over **84 real SEC filings** (10-Ks, 10-Qs, 8-Ks,
+earnings releases from 32 companies) and get answers that are cited to the page, or an
+honest refusal when the filings don't say.
 
-Ask questions about your own documents and get answers that are **grounded in them,
-cited to the page, and honest when the answer isn't there.**
+**Live demo:** https://citewise-api.vercel.app — free-tier Gemini: about 150 questions a day; it says so when the quota is spent.
 
-Built with LangChain 1.x + LangGraph, Gemini, Chroma / pgvector, FastAPI and Streamlit.
+Built with LangGraph, Gemini, local bge-small embeddings, numpy/BM25 hybrid search,
+FastAPI and OpenTelemetry. Deployed as a single Vercel function.
 
-```
-$ python -m app.cli ask "how many vacation days do I accrue?"
+## Results
 
-╭─ Answer ─────────────────────────────────────────────────────────────╮
-│ Full-time employees accrue 20 paid vacation days per calendar year,  │
-│ accruing monthly [1]. Up to 5 unused days may be carried into the    │
-│ following year [1].                                                  │
-╰──────────────────────────────────────────────────────────────────────╯
-      Sources
-  # Document            Page   Score
-  1 employee_handbook.pdf   14   0.812
-```
+Measured on [FinanceBench](https://github.com/patronus-ai/financebench) — 150
+human-written analyst questions over long, table-heavy filings, several years per
+company (near-duplicates by construction) — plus 90 harder cases written for this
+project: cross-document comparisons, multi-turn follow-ups, unanswerable and
+ambiguous questions. 240 questions, split 50/50 into **dev** (tuned on) and **test**
+(reported once). Numeric answers are checked by parsing numbers, not by an LLM.
 
-## Why this exists
+<!-- results:start -->
+### Held-out test set
 
-An LLM asked about your internal documents will answer confidently from its
-pretraining. RAG fixes that by retrieving the actual passages first — but only if
-you get chunking, embedding task types, retrieval scoring, and the grounding
-prompt right. This project is built to make each of those visible and tunable
-rather than hidden behind a framework abstraction.
+*Pending: the free Gemini tier allows 500 calls a day and the full test run needs ~300. `scripts/run_pending.sh` finishes it after the quota resets and regenerates this section.*
 
-## Quickstart
+### What each change bought (dev split, reranking off unless stated)
 
-Requires **Python 3.11+**.
+| Experiment (dev split) | page hit@5 | doc recall@5 | MRR | n |
+|---|---:|---:|---:|---:|
+| BM25 alone | 14% | 45% | 0.11 | 115 |
+| Hybrid (dense + BM25, RRF), recursive 1,200-char chunks | 33% | 63% | 0.21 | 115 |
+| Dense alone (bge-small) | 39% | 76% | 0.25 | 115 |
+| Hybrid + contextual headers (title, 10-K section, page) embedded | 37% | 69% | 0.25 | 115 |
+| Dense + contextual headers | 46% | 80% | 0.27 | 115 |
+| Hybrid + contextual + small-to-big (embed 800, read 2,400) | *pending* | | | |
+| Hybrid + LLM reranker, 20 candidates per retriever → 5 ¹ | 61% | 86% | 0.51 | 115 |
+| Dense + LLM reranker ¹ | *pending* | | | |
 
-```bash
-make setup                                  # venv + deps + .env
-# add GOOGLE_API_KEY to .env (free: https://aistudio.google.com/apikey)
-make check                                  # confirm key + model names
-cp ~/your-docs/*.pdf data/raw/
-make ingest
-```
+Rows without ¹ make no LLM calls (reranking and query rewriting off), so the 9 multi-turn questions score ~0 in them. ¹ Recursive index, query rewriting on.
 
-Then pick a surface:
+BM25 was the surprise: alone it finds the evidence page 14% of the time, and fused with equal weight it pulls hybrid *below* dense alone. Filtering stopwords and the questions' instruction boilerplate ("assume you are a public equities analyst... rely on the balance sheet") lifted hybrid from 36% to 39% and BM25 from 12% to 14% (matched runs, rewriting on), but dense still wins - filings share most of their vocabulary across companies and years. Hybrid stays in production because it hands the reranker the union of both candidate lists.
 
-```bash
-make ask Q="what is our data retention policy?"   # one-shot
-make chat                                          # CLI, remembers the conversation
-make serve                                         # API on :8000 (docs at /docs)
-make ui                                            # Streamlit chat on :8501
-```
+### Targeted experiments (dev split, retrieval only)
 
-No documents handy? `make demo` indexes the bundled demo corpus (`corpus/`, a fictional
-robotics company) — the same one the evaluation set and the live demo use.
+| Experiment (dev split) | page hit@5 | doc recall@5 | MRR | n |
+|---|---:|---:|---:|---:|
+| Multi-turn follow-ups, query rewriting **off** | *pending* | | | |
+| Multi-turn follow-ups, query rewriting **on** | *pending* | | | |
+| Multi-doc + multi-step, single retrieval pass | *pending* | | | |
+| Multi-doc + multi-step, LangGraph critique → search-again agent | *pending* | | | |
 
-Kick the tyres with no API key at all:
+### Refusal trade-off: choosing the relevance threshold
 
-```bash
-make smoke        # 107 offline end-to-end checks, no network, no tokens
-make test         # 40 unit tests
-```
+![Correct vs false refusals by threshold](docs/refusal_tradeoff.svg)
 
-## Run it as a service
+| threshold | unanswerable refused | answerable refused |
+|---:|---:|---:|
+| 0.00 | 0% | 0% |
+| 0.10 | 100% | 20% |
+| 0.20 | 100% | 21% |
+| 0.30 | 100% | 21% |
+| 0.40 | 100% | 21% |
+| 0.50 | 100% | 27% |
+| 0.60 | 100% | 27% |
+| 0.70 | 100% | 27% |
+| 0.80 | 100% | 41% |
 
-```bash
-make up           # docker compose: postgres+pgvector, API on :8000, UI on :8501
-docker compose exec api python -m app.cli ingest
-```
+<!-- results:end -->
 
-Deploy for free on [Streamlit Community Cloud](https://share.streamlit.io): new app →
-this repo, branch `main`, main file `ui/streamlit_app.py`, Python 3.12, and these secrets:
-
-```toml
-GOOGLE_API_KEY = "..."
-DATA_DIR = "corpus"
-EMBED_API = "1"     # the UI starts the API itself - one process on that host
-```
-
-Or deploy the all-in-one image to a Hugging Face Space (Docker Spaces need HF PRO) (the API key goes in as a Space
-secret, never into the repo):
-
-```bash
-HF_TOKEN=hf_... make deploy SPACE=<you>/citewise
-```
-
-## Measure it
-
-```bash
-make eval-cheap   # retrieval metrics + abstention, no generation (cheap)
-make eval         # + generation and an LLM judge; fails below the success criteria
-make eval-matrix  # hybrid/dense/lexical × llm/none reranking, side by side
-```
-
-Reports land in `eval/reports/` as JSON, so two runs can be diffed.
+**How far to trust the judge.** Text answers, refusals and ambiguity are graded by an
+LLM judge. `eval/judge_labels.csv` holds 30 judged answers for a human to label;
+`python -m app.cli judge-agreement` reports agreement and Cohen's kappa once they are
+filled in. Until then, treat judge-graded rows as indicative.
 
 ## What it does
 
-- **Ingests** PDF, DOCX, Markdown and TXT, carrying page numbers into metadata
-- **Chunks** recursively on natural boundaries, with configurable size and overlap
-- **Embeds** with Gemini using asymmetric task types, unit-normalised, batched, retrying
-- **Indexes** into Chroma with deterministic ids, so re-ingest upserts instead of duplicating
-- **Skips unchanged files** via a content-hash manifest — no wasted embedding calls
-- **Retrieves** top-k by cosine, then **grades** against a relevance floor
-- **Refuses** — if nothing clears the floor, it says so and never calls the LLM
-- **Cites** every claim with `[n]` markers backed by structured source records
-- **Handles follow-ups** — "can I carry them over?" is rewritten into a standalone
-  query against the conversation *before* retrieval, because retrieval is stateless
-- **Searches two ways at once** — semantic (dense) and keyword (BM25), fused by rank.
-  Dense alone can't find `ISO-27001`; keyword alone can't match "vacation" to
-  "annual leave"
-- **Reranks** the top 20 candidates down to the 5 that actually answer the question,
-  scoring each (question, passage) pair directly
-- **Serves** over FastAPI with SSE streaming, and ships a Streamlit chat UI that
-  shows sources before the answer starts writing
-- **Measures itself** — a 40-question golden set (10 deliberately unanswerable) scored
-  for hit-rate, MRR, nDCG, abstention, and judge-rated faithfulness; a CI gate
-- **Hardened for the public** — rate limits, request ids and JSON logs, token and cost
-  accounting, an admin-only `/ingest`, prompt-injection guardrails on retrieved text,
-  and a semantic answer cache
-- **Optional extras, off until the eval says they help** — parent-document retrieval,
-  HyDE, and an agentic re-query loop before refusing
+```
+question ─► rewrite follow-up ─► dense (bge-small) ┐
+                                 BM25             ─┴► RRF fusion ─► LLM rerank ─► relevance gate
+          ┌──────────────── critique: is anything missing? ◄─────────────────────────┘
+          └► search again for the missing company / year (bounded) ──► Gemini, [n] citations
+```
+
+- **Hybrid retrieval.** Dense embeddings miss exact figures and identifiers; BM25
+  misses paraphrase. Both run; their rankings are fused with reciprocal rank fusion.
+- **LLM reranking.** Twenty candidates scored against the question in one call.
+- **Honest refusals.** If nothing clears the relevance gate, the model is never
+  called. The threshold was chosen from the trade-off curve above, not guessed.
+- **Contextual retrieval.** Each chunk is embedded with its filing, 10-K section
+  and page, so "net sales rose 4%" knows whose and which year.
+- **Agentic search for multi-document questions.** A LangGraph critique step checks
+  that the context covers every company and year asked about, and searches for
+  what's missing.
+- **Query rewriting.** Follow-ups ("and the year before?") are rewritten into
+  standalone queries before retrieval.
+- **Document-level access control.** Every chunk carries its document's `acl`
+  group; the server maps the caller's token to groups and filters both retrievers,
+  `/stats` and the answer cache. In the demo, **Analyst** view unlocks the
+  financial-sector filings (JPMorgan, AmEx, PayPal, Block).
+- **Production plumbing.** p50/p95 latency and $/query at `/metrics`, OpenTelemetry
+  spans per pipeline step (any OTLP backend, including Langfuse), JSON logs with
+  request ids, per-IP rate limits, semantic answer cache, incremental ingestion that
+  re-embeds only changed files and unindexes deleted ones, and prompt-injection
+  guardrails on retrieved text.
+
+## Run it
+
+Requires Python 3.11+. A free Gemini key is enough: embeddings run locally.
+
+```bash
+make setup              # venv + dependencies + .env  (add GOOGLE_API_KEY to .env)
+make fetch              # download the 84 FinanceBench filings (~200 MB)
+make index              # parse, chunk, embed, index (~40 min on a laptop CPU)
+make serve              # API + web demo on http://localhost:8000
+```
+
+```bash
+make ask Q="What was 3M's FY2018 capital expenditure?"
+make debug Q="..."      # every retrieval stage: dense, BM25, fusion, rerank
+make smoke              # offline end-to-end checks, no key, no network
+make test               # unit tests
+```
+
+## Evaluate
+
+```bash
+make eval               # dev split: retrieval, answers, judge (paced for the free tier)
+make eval-test          # held-out test split - the reported numbers
+make eval-gate          # CI gate: retrieval on dev with no LLM calls, vs eval/baseline.json
+make results            # regenerate the tables above from eval/reports/
+python -m app.cli eval --set agentic_retries=1 --name agent-on --types multi_doc
+python -m app.cli sweep eval/reports/rerank-llm.json      # refusal trade-off
+```
+
+Runs checkpoint after every question (`--resume` continues after a quota error).
+CI rebuilds the index and fails a pull request if any retrieval metric drops more
+than 0.02 below the committed baseline.
+
+## Deploy
+
+The public demo is one Vercel Python function: FastAPI plus the web page, with the
+index (`data/index`, `data/lexical.npz`) and the int8 ONNX embedding model shipped
+read-only in the bundle. No database, no GPU, no paid tier.
+
+```bash
+make deploy             # builds the index with index.env settings, then vercel deploy --prod
+```
+
+`docker compose up` runs the production-shaped alternative: PostgreSQL + pgvector,
+the API, and the Streamlit UI.
 
 ## Documentation
 
-- [`plan.md`](./plan.md) — objectives, architecture, and the Phase 1–6 roadmap
-- [`PROJECT_NOTES.md`](./PROJECT_NOTES.md) — current state, file map, decision log,
-  configuration reference, troubleshooting
+- [`PROJECT_NOTES.md`](./PROJECT_NOTES.md) — file map, decision log, configuration,
+  limitations, changelog
+- [`plan.md`](./plan.md) — objectives and roadmap
 
-## Debugging retrieval
-
-When an answer is wrong, it is usually retrieval, not generation. `make debug` shows
-every stage — both candidate lists side by side, the fused ranking, and what
-reranking promoted or dropped:
-
-```bash
-make debug Q="what is our data retention policy?"
-```
-
-You can also A/B retrieval settings on the same question without restarting anything:
-
-```bash
-python -m app.cli ask "ISO-27001 status?" --mode dense    # semantic only
-python -m app.cli ask "ISO-27001 status?" --mode lexical  # keyword only
-python -m app.cli ask "ISO-27001 status?" --rerank none   # no reranking
-```
-
-## Status
-
-Phases 1–5 are complete: the core RAG loop, the serving layer, hybrid retrieval with
-reranking, the evaluation harness, and production hardening. From Phase 6, agentic
-re-querying and HyDE are in; PDF table extraction and per-user corpora are not.
-See `plan.md`.
+Corpus and questions: FinanceBench © Patronus AI, CC-BY-NC-4.0.

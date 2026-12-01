@@ -103,6 +103,7 @@ class IngestRequest(BaseModel):
 
 class IngestResponse(BaseModel):
     added: list[str]
+    removed: list[str] = Field(default_factory=list, description="Deleted from disk, unindexed")
     updated: list[str]
     skipped: list[str]
     failed: list[dict]

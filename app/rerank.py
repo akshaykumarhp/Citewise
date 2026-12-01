@@ -26,7 +26,9 @@ Two backends:
 - `none` — passthrough, keeping fusion order. Useful as a baseline to measure
   whether reranking is actually helping on your corpus.
 
-Every backend fails safe: if reranking errors out, the original order is returned.
+Every backend fails safe: on error it returns None and retrieval keeps fusion order
+with the retrievers' own scores (reranked scores of 0 would fail the relevance gate
+and turn an outage into a wall of false refusals).
 A broken reranker degrades the system to Phase 2 behaviour, it does not break it.
 """
 
@@ -122,12 +124,14 @@ class LLMReranker:
             )
             scores = _parse_scores(text_of(response), len(documents))
         except Exception as exc:  # noqa: BLE001 - never let reranking break a query
+            if get_settings().strict_llm:
+                raise
             logger.warning("LLM rerank failed (%s); keeping fusion order", exc)
-            return [(d, 0.0) for d in documents[:top_n]]
+            return None
 
         if not scores:
             logger.warning("LLM rerank returned no usable scores; keeping fusion order")
-            return [(d, 0.0) for d in documents[:top_n]]
+            return None
 
         # Normalise 0-10 to 0-1 so downstream thresholds have one scale to reason about.
         ranked = sorted(
@@ -199,7 +203,7 @@ class CrossEncoderReranker:
             raw = model.predict(pairs)
         except Exception as exc:  # noqa: BLE001
             logger.warning("cross-encoder rerank failed (%s); keeping order", exc)
-            return [(d, 0.0) for d in documents[:top_n]]
+            return None
 
         # Cross-encoder logits are unbounded; squash to 0-1 so the relevance
         # threshold means the same thing whichever backend is in use.

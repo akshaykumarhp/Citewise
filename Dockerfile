@@ -1,23 +1,20 @@
-# One image, three roles: the all-in-one demo (default), or `api` / `ui` in compose.
+# The production-shaped stack (docker compose: postgres+pgvector, API, Streamlit UI).
+# The public demo runs on Vercel instead; see vercel.json.
 FROM python:3.12-slim
 
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
-    DATA_DIR=/app/corpus PORT=7860
-
-# Hugging Face Spaces run containers as uid 1000; the index must be writable by it.
-RUN useradd -m -u 1000 user
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
 WORKDIR /app
 
-COPY requirements.txt .
-RUN pip install -r requirements.txt
+COPY requirements.txt requirements-dev.txt ./
+RUN pip install -r requirements-dev.txt
 
-COPY --chown=user app ./app
-COPY --chown=user ui ./ui
-COPY --chown=user corpus ./corpus
-COPY --chown=user eval/golden.jsonl ./eval/golden.jsonl
-COPY --chown=user start.sh .
-RUN mkdir -p data && chown user data
+COPY app ./app
+COPY api ./api
+COPY ui ./ui
+COPY web ./web
+COPY scripts ./scripts
+COPY eval/questions.jsonl ./eval/questions.jsonl
+COPY Makefile index.env ./
 
-USER user
-EXPOSE 7860
-CMD ["./start.sh"]
+EXPOSE 8000
+CMD ["uvicorn", "app.api:app", "--host", "0.0.0.0", "--port", "8000"]

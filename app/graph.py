@@ -39,8 +39,10 @@ still clear the same grader, so it can recover recall without weakening honesty:
 
 from __future__ import annotations
 
+import json
 import logging
-from typing import Any, Iterator, Literal, TypedDict
+import time
+from typing import Any, Iterator, TypedDict
 
 from langchain_core.callbacks import UsageMetadataCallbackHandler
 from langchain_google_genai import ChatGoogleGenerativeAI
@@ -50,13 +52,14 @@ from app import cache as answer_cache
 from app.config import get_settings
 from app.prompts import (
     ANSWER_PROMPT,
+    CRITIQUE_PROMPT,
     HYDE_PROMPT,
     NO_CONTEXT_MESSAGE,
-    REQUERY_PROMPT,
     text_of,
 )
 from app.retrieval import ScoredChunk, format_context, grade, retrieve
 from app.rewrite import rewrite_question
+from app.tracing import traced
 
 logger = logging.getLogger(__name__)
 
@@ -75,17 +78,60 @@ class RAGState(TypedDict, total=False):
     kept: list[ScoredChunk]
     answer: str
     grounded: bool
-    attempts: int            # agentic re-queries made so far
+    attempts: int            # agent critique rounds so far
     tried: list[str]         # search queries already attempted
+    queries: list[str]       # sub-queries the agent wants searched next
+
+
+_rate_limiter = None
+_waited = [0.0]  # seconds spent blocked on the rate limiter, process-wide
+
+
+def friendly_error(exc: Exception) -> str:
+    """Provider quota errors are a wall of JSON; say what happened instead."""
+    if "RESOURCE_EXHAUSTED" in str(exc):
+        return ("The demo's free Gemini quota is used up for today (it resets at "
+                "midnight Pacific). Please try again later.")
+    return str(exc)
+
+
+def rate_limit_wait() -> float:
+    """Total time spent waiting on client-side pacing. The eval subtracts it, so
+    latency numbers measure the system, not the free tier."""
+    return _waited[0]
 
 
 def get_llm(**overrides: Any) -> ChatGoogleGenerativeAI:
+    global _rate_limiter
     settings = get_settings()
     params: dict[str, Any] = {
         "model": settings.chat_model,
         "temperature": settings.temperature,
         "api_key": settings.require_api_key(),
+        # The client's default is 6 retries with backoff: on a spent daily quota a
+        # request then hangs past a serverless timeout instead of failing clearly.
+        "max_retries": settings.llm_max_retries,
+        "timeout": settings.llm_timeout_seconds,
     }
+    if settings.llm_requests_per_minute > 0:
+        # Client-side pacing under the provider quota: waiting is cheaper than a 429
+        # followed by exponential backoff, which is what a burst of eval calls hits.
+        if _rate_limiter is None:
+            from langchain_core.rate_limiters import InMemoryRateLimiter
+
+            class TimedLimiter(InMemoryRateLimiter):
+                def acquire(self, *, blocking: bool = True) -> bool:
+                    started = time.perf_counter()
+                    try:
+                        return super().acquire(blocking=blocking)
+                    finally:
+                        _waited[0] += time.perf_counter() - started
+
+            _rate_limiter = TimedLimiter(
+                requests_per_second=settings.llm_requests_per_minute / 60,
+                check_every_n_seconds=0.1, max_bucket_size=1,
+            )
+        params["rate_limiter"] = _rate_limiter
     params.update(overrides)
     return ChatGoogleGenerativeAI(**params)
 
@@ -93,6 +139,7 @@ def get_llm(**overrides: Any) -> ChatGoogleGenerativeAI:
 # --- nodes -----------------------------------------------------------------
 
 
+@traced("rewrite")
 def rewrite_node(state: RAGState) -> RAGState:
     """Resolve a follow-up against the conversation into a standalone query.
 
@@ -100,7 +147,7 @@ def rewrite_node(state: RAGState) -> RAGState:
     """
     question = state["question"]
     history = state.get("history") or []
-    if not history:
+    if not history or not get_settings().query_rewrite:
         return {"search_query": question}
     return {"search_query": rewrite_question(question, history, get_llm())}
 
@@ -116,16 +163,24 @@ def hyde_query(query: str) -> str | None:
     try:
         return _text((HYDE_PROMPT | get_llm()).invoke({"question": query})) or None
     except Exception as exc:  # noqa: BLE001 - HyDE is an optimisation, never a failure
+        if get_settings().strict_llm:
+            raise
         logger.warning("HyDE failed (%s); embedding the question itself", exc)
         return None
 
 
+@traced("retrieve")
 def retrieve_node(state: RAGState) -> RAGState:
-    """Candidates -> fusion -> rerank. See retrieval.py for why each stage exists."""
-    query = state.get("search_query") or state["question"]
-    return {
-        "tried": [*state.get("tried", []), query],
-        "retrieved": retrieve(
+    """Candidates -> fusion -> rerank, once per pending query.
+
+    The first pass searches the standalone question. Agent passes search the
+    sub-queries `critique` proposed; their results are graded and merged with what
+    is already kept rather than replacing it.
+    """
+    queries = state.get("queries") or [state.get("search_query") or state["question"]]
+    retrieved: list[ScoredChunk] = []
+    for query in queries:
+        retrieved += retrieve(
             query,
             k=state.get("k"),
             mode=state.get("mode"),
@@ -133,39 +188,61 @@ def retrieve_node(state: RAGState) -> RAGState:
             rerank_backend=state.get("rerank_backend"),
             where=state.get("where"),
             dense_query=hyde_query(query),
-        ),
-    }
-
-
-def requery_node(state: RAGState) -> RAGState:
-    """Nothing survived grading: propose a differently-worded search and retry."""
-    tried = state.get("tried", [])
-    try:
-        query = _text(
-            (REQUERY_PROMPT | get_llm()).invoke(
-                {"question": state["question"], "tried": " | ".join(tried)}
-            )
         )
-    except Exception as exc:  # noqa: BLE001
-        logger.warning("requery failed (%s)", exc)
-        query = ""
-    # A failed or repeated proposal still consumes the attempt, so the loop ends.
-    return {
-        "search_query": query if query and query not in tried else tried[-1],
-        "attempts": state.get("attempts", 0) + 1,
-    }
+    return {"tried": [*state.get("tried", []), *queries], "retrieved": retrieved,
+            "queries": []}
 
 
+@traced("grade")
 def grade_node(state: RAGState) -> RAGState:
-    return {
-        "kept": grade(
-            state.get("retrieved", []),
-            threshold=state.get("threshold"),
-            rerank_backend=state.get("rerank_backend"),
-        )
-    }
+    new = grade(
+        state.get("retrieved", []),
+        threshold=state.get("threshold"),
+        rerank_backend=state.get("rerank_backend"),
+    )
+    kept = list(state.get("kept") or [])
+    seen = {c.document.metadata.get("chunk_id") for c in kept}
+    for chunk in new:
+        if chunk.document.metadata.get("chunk_id") not in seen:
+            kept.append(chunk)
+            seen.add(chunk.document.metadata.get("chunk_id"))
+    return {"kept": kept}
 
 
+@traced("critique")
+def critique_node(state: RAGState) -> RAGState:
+    """Self-critique: does the kept context cover the whole question?
+
+    The model sees the question and which documents/pages were found (not their
+    full text - that would cost a full generation). If something is missing, e.g.
+    the second company in a comparison, it proposes targeted searches.
+    """
+    kept = state.get("kept") or []
+    found = "\n".join(
+        f"- {c.document.metadata.get('title') or c.source} p.{c.page}: "
+        f"{c.document.page_content.strip()[:160]!r}"
+        for c in kept
+    ) or "(nothing relevant found)"
+    attempts = state.get("attempts", 0) + 1
+    try:
+        raw = _text((CRITIQUE_PROMPT | get_llm()).invoke(
+            {"question": state.get("search_query") or state["question"], "found": found,
+             "tried": " | ".join(state.get("tried", []))}
+        ))
+        plan = json.loads(raw[raw.find("{"): raw.rfind("}") + 1])
+    except Exception as exc:  # noqa: BLE001 - a failed critique just ends the loop
+        if get_settings().strict_llm:
+            raise
+        logger.warning("critique failed (%s)", exc)
+        return {"attempts": attempts, "queries": []}
+    tried = set(state.get("tried", []))
+    queries = [] if plan.get("complete") else [
+        q for q in (plan.get("queries") or [])[:3] if isinstance(q, str) and q not in tried
+    ]
+    return {"attempts": attempts, "queries": queries}
+
+
+@traced("generate")
 def generate_node(state: RAGState) -> RAGState:
     chain = ANSWER_PROMPT | get_llm()
     response = chain.invoke(
@@ -181,58 +258,60 @@ def no_context_node(state: RAGState) -> RAGState:
     return {"answer": NO_CONTEXT_MESSAGE, "grounded": False}
 
 
-def _can_requery(state: RAGState) -> bool:
-    return state.get("attempts", 0) < get_settings().agentic_retries
+def _finish(state: RAGState) -> str:
+    return "generate" if state.get("kept") else "no_context"
 
 
-def route_after_grade(state: RAGState) -> Literal["generate", "requery", "no_context"]:
-    if state.get("kept"):
-        return "generate"
-    return "requery" if _can_requery(state) else "no_context"
+def route_after_grade(state: RAGState) -> str:
+    if state.get("attempts", 0) < get_settings().agentic_retries:
+        return "critique"
+    return _finish(state)
 
 
-def route_after_grade_retrieval_only(state: RAGState) -> Literal["requery", "__end__"]:
-    return "requery" if not state.get("kept") and _can_requery(state) else END
+def route_after_critique(state: RAGState) -> str:
+    return "retrieve" if state.get("queries") else _finish(state)
 
 
 # --- assembly --------------------------------------------------------------
 
 
-def _add_retrieval_nodes(builder: StateGraph) -> StateGraph:
-    """rewrite -> retrieve -> grade (+ the requery loop). Shared by both graphs."""
+def _build(generate: bool):
+    """rewrite -> retrieve -> grade [-> critique -> retrieve ...] -> generate.
+
+    With `generate=False` the generation step is replaced by END: the streaming
+    path runs this, emits sources, then streams generation itself.
+    """
+    builder = StateGraph(RAGState)
     builder.add_node("rewrite", rewrite_node)
     builder.add_node("retrieve", retrieve_node)
     builder.add_node("grade", grade_node)
-    builder.add_node("requery", requery_node)
+    builder.add_node("critique", critique_node)
     builder.add_edge(START, "rewrite")
     builder.add_edge("rewrite", "retrieve")
     builder.add_edge("retrieve", "grade")
-    builder.add_edge("requery", "retrieve")
-    return builder
+    if generate:
+        builder.add_node("generate", generate_node)
+        builder.add_node("no_context", no_context_node)
+        builder.add_edge("generate", END)
+        builder.add_edge("no_context", END)
+        ends = {"generate": "generate", "no_context": "no_context"}
+    else:
+        ends = {"generate": END, "no_context": END}
+    builder.add_conditional_edges("grade", route_after_grade, {"critique": "critique", **ends})
+    builder.add_conditional_edges(
+        "critique", route_after_critique, {"retrieve": "retrieve", **ends}
+    )
+    return builder.compile()
 
 
 def build_graph():
     """Full pipeline, including generation."""
-    builder = _add_retrieval_nodes(StateGraph(RAGState))
-    builder.add_node("generate", generate_node)
-    builder.add_node("no_context", no_context_node)
-    builder.add_conditional_edges(
-        "grade",
-        route_after_grade,
-        {"generate": "generate", "requery": "requery", "no_context": "no_context"},
-    )
-    builder.add_edge("generate", END)
-    builder.add_edge("no_context", END)
-    return builder.compile()
+    return _build(generate=True)
 
 
 def build_retrieval_graph():
     """Everything up to and including grading. Used by the streaming path."""
-    builder = _add_retrieval_nodes(StateGraph(RAGState))
-    builder.add_conditional_edges(
-        "grade", route_after_grade_retrieval_only, {"requery": "requery", END: END}
-    )
-    return builder.compile()
+    return _build(generate=False)
 
 
 _graph = None
@@ -445,4 +524,4 @@ def ask_stream(
                                                "usage": summary})
 
     except Exception as exc:  # noqa: BLE001 - the stream must close cleanly
-        yield {"event": "error", "message": str(exc)}
+        yield {"event": "error", "message": friendly_error(exc)}

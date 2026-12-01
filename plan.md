@@ -4,7 +4,7 @@
 
 **Owner:** Akshay Kumar
 **Started:** 2026-08-23
-**Status:** Phases 1–5 implemented, Phase 6 partially (see below). Deployed as a Hugging Face Space.
+**Status:** Phases 1–7 implemented. Deployed on Vercel. Results in README.
 
 ---
 
@@ -240,6 +240,23 @@ recall problem and reranking is a precision problem.
 - [ ] Per-user corpora + auth — not done; a v1 non-goal. `where` filtering is the hook
 
 ---
+
+### ✅ Phase 7 — Real data, real evaluation (2026-11-30)
+*Goal: numbers that mean something, and a demo built on them.*
+
+- [x] Harder corpus: FinanceBench — 84 SEC filings, 12k pages, tables, several years
+      per company (near-duplicates), multi-section answers
+- [x] 240-question eval, dev/test split, per-type scores: numbers/tables, single-fact,
+      multi-step, multi-doc, multi-turn, unanswerable, ambiguous
+- [x] Judge check: `judge-sample` / `judge-agreement` (human labels pending)
+- [x] CI gate: rebuild index, retrieval eval vs committed baseline
+- [x] Measured, one row each: chunking strategies, contextual headers, retrieval modes,
+      reranking, query rewriting, critique agent, threshold sweep
+- [x] p50/p95 latency and $/query, OpenTelemetry tracing, incremental ingestion with
+      deletes, document-level access control, answer cache
+- [x] Public demo on Vercel; results table at the top of the README
+- [ ] LLM-written contextual chunk summaries (needs a paid tier: ~30k calls)
+- [ ] Layout-aware table extraction
 
 ## 5. Known risks and how they're handled
 

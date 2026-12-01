@@ -21,6 +21,11 @@ Phase 4 adds two knobs, both measured by `cli eval` rather than guessed at:
 - `PARENT_CHUNK_SIZE` turns on parent-document retrieval: small chunks are embedded
   (precise matching) but each carries its larger parent in metadata, and the parent
   is what the model reads (enough context to answer).
+- `CONTEXTUAL_HEADERS` prepends "<document title> | <section> | p.<n>" to every chunk
+  before it is embedded and indexed. A chunk that says "Net sales increased 4%"
+  says nothing about *whose* net sales or *which year*; across 84 filings from 32
+  companies that ambiguity is most of what goes wrong. This is contextual retrieval
+  without the LLM call per chunk (the header comes from metadata, not a model).
 """
 
 from __future__ import annotations
@@ -72,6 +77,10 @@ def chunk_documents(
     else:
         chunks = splitter.split_documents(docs)
 
+    if get_settings().contextual_headers:
+        for chunk in chunks:
+            chunk.page_content = context_header(chunk.metadata) + chunk.page_content
+
     for chunk in chunks:
         meta = chunk.metadata
         meta["chunk_id"] = (
@@ -80,6 +89,12 @@ def chunk_documents(
             f"::{meta.get('start_index', 0)}"
         )
     return chunks
+
+
+def context_header(meta: dict) -> str:
+    parts = [meta.get("title") or meta.get("source", ""), meta.get("section", ""),
+             f"p.{meta.get('page', 1)}"]
+    return "[" + " | ".join(p for p in parts if p) + "]\n"
 
 
 def chunk_ids(chunks: list[Document]) -> list[str]:

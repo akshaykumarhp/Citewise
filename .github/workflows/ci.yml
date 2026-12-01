@@ -14,36 +14,49 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: requirements.txt
-      - run: pip install -r requirements.txt
-      - run: ruff check app ui scripts tests
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check app ui scripts tests api
       - run: pytest -q tests
       - run: python scripts/smoke_test.py
 
-  # Regression gate on the golden set. Needs a GOOGLE_API_KEY repo secret; skipped
-  # (not failed) without one, so forks still get a green build.
-  eval:
+  # Regression gate: rebuild the production index from the FinanceBench corpus and
+  # score retrieval on the dev questions with reranking off. That path makes no LLM
+  # calls, so it needs no API key and costs nothing, yet it catches any change to
+  # loading, chunking, embedding, BM25, fusion or filtering that loses evidence.
+  # Fails if a metric drops more than 0.02 below eval/baseline.json.
+  eval-gate:
     needs: check
     runs-on: ubuntu-latest
-    env:
-      GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
-      DATA_DIR: corpus
     steps:
       - uses: actions/checkout@v4
-        if: env.GOOGLE_API_KEY != ''
       - uses: actions/setup-python@v5
-        if: env.GOOGLE_API_KEY != ''
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: requirements.txt
-      - if: env.GOOGLE_API_KEY != ''
-        run: |
-          pip install -r requirements.txt
-          python -m app.cli ingest
-          python -m app.cli eval --retrieval-only --gate
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - uses: actions/cache@v4
+        with:
+          path: |
+            corpus/financebench/*.pdf
+            data/parsed
+            models/bge-small-en-v1.5
+          key: corpus-${{ hashFiles('scripts/fetch_financebench.py') }}-v1
+      - run: python scripts/fetch_financebench.py
+      # Embedding 44k chunks on a runner takes ~1h, so the built index is cached and
+      # rebuilt only when something that shapes it changes.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            data/index
+            data/lexical.npz
+            data/manifest.json
+          key: index-${{ hashFiles('index.env', 'app/loaders.py', 'app/chunking.py', 'app/local_embeddings.py', 'app/lexical.py', 'app/vectorstore.py', 'corpus/financebench/documents.json') }}
+      - run: make index
+      - run: make eval-gate
       - uses: actions/upload-artifact@v4
-        if: env.GOOGLE_API_KEY != '' && always()
+        if: always()
         with:
           name: eval-report
           path: eval/reports/

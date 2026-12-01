@@ -25,6 +25,11 @@ class Settings(BaseSettings):
     # --- credentials -------------------------------------------------------
     google_api_key: str = Field(default="", description="Gemini Developer API key")
 
+    # --- embeddings ----------------------------------------------------------
+    # "local" = bge-small-en-v1.5 on onnxruntime (free, no quota, 384 dims) |
+    # "gemini" = gemini-embedding-001 (free tier: 100 texts/minute)
+    embedding_backend: str = "local"
+
     # --- models ------------------------------------------------------------
     # Gemini model IDs move fast. Run `python -m app.cli check` to list the
     # models your key can actually reach today.
@@ -34,6 +39,13 @@ class Settings(BaseSettings):
     # and keeps the on-disk index small.
     embedding_dimensions: int = 768
     temperature: float = 0.0
+    # The eval judge. A different, larger model reduces self-preference - but on the
+    # free tier every other model allows ~20 requests/day, so it defaults to
+    # CHAT_MODEL. Set it on a paid key. Empty = CHAT_MODEL.
+    judge_model: str = ""
+    # Raise on LLM failures instead of degrading (rerank -> fusion order, etc.).
+    # The eval turns this on; serving keeps the graceful fallbacks.
+    strict_llm: bool = False
 
     # --- chunking ----------------------------------------------------------
     # gemini-embedding-001 caps input at 2048 tokens. 1200 characters is
@@ -62,7 +74,7 @@ class Settings(BaseSettings):
     cross_encoder_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
     # Reranked scores are 0-1 but mean something different from cosine relevance,
     # so they get their own floor. 0.3 == a score of 3/10 from the LLM reranker.
-    rerank_threshold: float = 0.3
+    rerank_threshold: float = 0.4  # chosen from the dev refusal sweep: eval/threshold.json
 
     # --- chunking strategy (Phase 4 experiments) ----------------------------
     # "recursive" (natural boundaries) | "fixed" (blind fixed-size slices)
@@ -70,17 +82,25 @@ class Settings(BaseSettings):
     # Parent-document retrieval: >0 embeds small chunks but hands the model the
     # surrounding parent chunk of this many characters. 0 = off.
     parent_chunk_size: int = 0
+    # Prepend "<title> | <section> | p.<n>" to each chunk before embedding.
+    contextual_headers: bool = True  # chosen: see README results
 
     # --- Phase 6 retrieval extras (off until the eval says they help) -------
     # HyDE: embed a hypothetical answer instead of the question for dense search.
     hyde: bool = False
-    # Agentic retrieval: when grading keeps nothing, let the LLM propose a new
-    # search query and retry up to this many times before refusing.
+    # Agentic retrieval: after grading, an LLM critique checks the context covers the
+    # whole question and proposes searches for missing parts, up to this many rounds.
     agentic_retries: int = 0
+    # Resolve follow-ups against the conversation before retrieval.
+    query_rewrite: bool = True
+    # Client-side pacing of LLM calls (free tier: 15/min for flash-lite). 0 = off.
+    llm_requests_per_minute: float = 0
+    llm_max_retries: int = 2
+    llm_timeout_seconds: float = 25.0
 
     # --- vector store backend (Phase 5) -------------------------------------
-    # "chroma" (local directory) | "pgvector" (needs DATABASE_URL)
-    vector_backend: str = "chroma"
+    # "numpy" (two files, brute force) | "chroma" (local HNSW) | "pgvector" (DATABASE_URL)
+    vector_backend: str = "numpy"
     database_url: str = ""
 
     # --- serving / hardening (Phase 5) --------------------------------------
@@ -90,23 +110,38 @@ class Settings(BaseSettings):
     rate_limit_per_minute: int = 30
     # When set, /ingest requires `Authorization: Bearer <token>`.
     admin_token: str = ""
+    # Document-level access control: JSON {"<token>": ["group", ...]}. Callers with
+    # no token see `acl: public` documents only.
+    user_tokens: str = ""
     # Semantic answer cache: reuse an answer when a new standalone question embeds
     # this close to a cached one. 0 disables.
     answer_cache_similarity: float = 0.97
     # USD per million tokens, for the cost estimate in responses. 0 = tokens only.
-    input_cost_per_mtok: float = 0.0
-    output_cost_per_mtok: float = 0.0
+    # gemini-3.1-flash-lite paid-tier list prices (aistudio.google.com/docs/pricing,
+    # Nov 2026 - verify). The free tier costs $0; this prices the same traffic on paid.
+    input_cost_per_mtok: float = 0.25
+    output_cost_per_mtok: float = 1.50
 
     # --- paths -------------------------------------------------------------
-    data_dir: Path = PROJECT_ROOT / "data" / "raw"
+    data_dir: Path = PROJECT_ROOT / "corpus" / "financebench"
     chroma_dir: Path = PROJECT_ROOT / "data" / "chroma"
+    index_dir: Path = PROJECT_ROOT / "data" / "index"
+    parsed_cache_dir: Path = PROJECT_ROOT / "data" / "parsed"
     manifest_path: Path = PROJECT_ROOT / "data" / "manifest.json"
-    lexical_index_path: Path = PROJECT_ROOT / "data" / "lexical_index.json"
+    lexical_index_path: Path = PROJECT_ROOT / "data" / "lexical.npz"
     collection_name: str = "knowledge_base"
 
     # --- ingestion ---------------------------------------------------------
     embed_batch_size: int = 50
     max_retries: int = 5
+
+    @property
+    def vector_dimensions(self) -> int:
+        if self.embedding_backend == "local":
+            from app.local_embeddings import DIMENSIONS
+
+            return DIMENSIONS
+        return self.embedding_dimensions
 
     def require_api_key(self) -> str:
         if not self.google_api_key:

@@ -1,10 +1,19 @@
+# The function needs: app/, api/, web/, requirements.txt, data/index, data/lexical.npz,
+# and models/bge-small-en-v1.5. Everything else stays local.
 .venv
 .git
-.env
+.env*
+corpus
 data/raw
+data/parsed
+data/variants
+data/chroma
 data/manifest.json
-eval/reports
+models/*
+!models/bge-small-en-v1.5
+eval
 ui
 tests
 scripts
+docs
 **/__pycache__

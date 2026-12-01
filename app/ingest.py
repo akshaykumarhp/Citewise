@@ -32,12 +32,13 @@ class IngestReport:
     updated: list[str] = field(default_factory=list)
     skipped: list[str] = field(default_factory=list)
     failed: list[tuple[str, str]] = field(default_factory=list)
+    removed: list[str] = field(default_factory=list)
     chunks_written: int = 0
     lexical_documents: int = 0
 
     @property
     def touched(self) -> int:
-        return len(self.added) + len(self.updated)
+        return len(self.added) + len(self.updated) + len(self.removed)
 
 
 def _load_manifest(path: Path) -> dict[str, str]:
@@ -82,8 +83,22 @@ def ingest(
     files = discover_files(data_dir)
     report = IngestReport()
 
+    # Files that were indexed but are gone from disk: drop their chunks, or deleted
+    # documents keep answering questions forever.
+    present = {str(p.relative_to(data_dir)) if p.is_relative_to(data_dir) else str(p)
+               for p in files}
+    for key in sorted(set(manifest) - present):
+        removed = delete_by_source(Path(key).name)
+        say(f"{key}: deleted from disk - removed {removed} chunks")
+        del manifest[key]
+        report.removed.append(key)
+    _save_manifest(settings.manifest_path, manifest)
+
     if not files:
         say(f"No supported documents found under {data_dir}")
+        if report.removed:
+            lexical.reset_cache()
+            report.lexical_documents = lexical.rebuild_index()
         return report
 
     store = get_vectorstore()

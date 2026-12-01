@@ -1,6 +1,6 @@
 # Production-shaped stack: postgres + pgvector, the API, and the UI as a client.
 #   docker compose up --build
-#   docker compose exec api python -m app.cli ingest   # first run: index ./corpus
+#   docker compose exec api sh -c "python scripts/fetch_financebench.py && make index"
 # UI on http://localhost:8501, API docs on http://localhost:8000/docs
 services:
   db:
@@ -22,8 +22,10 @@ services:
     environment:
       VECTOR_BACKEND: pgvector
       DATABASE_URL: postgresql+psycopg://citewise:citewise@db:5432/citewise
-      DATA_DIR: /app/corpus
-    volumes: [apidata:/app/data]   # BM25 index + ingest manifest
+    volumes:
+      - apidata:/app/data      # BM25 index, manifest, parsed-PDF cache
+      - corpus:/app/corpus     # downloaded filings
+      - models:/app/models     # embedding model
     ports: ["8000:8000"]
     depends_on:
       db: {condition: service_healthy}
@@ -39,3 +41,5 @@ services:
 volumes:
   pgdata:
   apidata:
+  corpus:
+  models:
