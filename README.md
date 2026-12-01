@@ -32,7 +32,7 @@ ambiguous questions. 240 questions, split 50/50 into **dev** (tuned on) and **te
 | Dense alone (bge-small) | 39% | 76% | 0.25 | 115 |
 | Hybrid + contextual headers (title, 10-K section, page) embedded | 37% | 69% | 0.25 | 115 |
 | Dense + contextual headers | 46% | 80% | 0.27 | 115 |
-| Hybrid + contextual + small-to-big (embed 800, read 2,400) | *pending* | | | |
+| Hybrid + contextual + small-to-big (embed 800, read 2,400) | 29% | 68% | 0.19 | 115 |
 | Hybrid + LLM reranker, 20 candidates per retriever → 5 ¹ | 61% | 86% | 0.51 | 115 |
 | Dense + LLM reranker ¹ | *pending* | | | |
 
