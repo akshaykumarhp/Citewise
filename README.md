@@ -21,7 +21,20 @@ ambiguous questions. 240 questions, split 50/50 into **dev** (tuned on) and **te
 <!-- results:start -->
 ### Held-out test set
 
-*Pending: the free Gemini tier allows 500 calls a day and the full test run needs ~300. `scripts/run_pending.sh` finishes it after the quota resets and regenerates this section.*
+125 questions, never used for tuning. Configuration: `{"mode": "hybrid", "rerank": "llm", "k": 5, "llm_requests_per_minute": 14}` on the `recursive` index.
+
+| Question type | n | page hit@5 | correct | faithful | refused when it should | refused when it shouldn't |
+|---|---:|---:|---:|---:|---:|---:|
+| numbers tables | 25 | 64% | 64% | 100% | – | 36% |
+| single fact | 25 | 68% | 76% | 100% | – | 32% |
+| multi step | 25 | 48% | 64% | 100% | – | 32% |
+| multi doc | 14 | 86% | 14% | 100% | – | 86% |
+| multi turn | 11 | 73% | 64% | 100% | – | 36% |
+| unanswerable | 15 | – | 100% | – | 100% | – |
+| ambiguous | 10 | – | 90% | 100% | – | – |
+| **all** | **125** | **65%** | **67%** | **100%** | **100%** | **41%** |
+
+Latency p50 **2.7s**, p95 **40.0s** per question (end to end, excluding free-tier rate-limit waits) · **11,398 tokens** and **$0.0035** per question at paid-tier list prices ($0 on the free tier) · model `gemini-3.1-flash-lite`.
 
 ### What each change bought (dev split, reranking off unless stated)
 
@@ -44,9 +57,9 @@ BM25 was the surprise: alone it finds the evidence page 14% of the time, and fus
 
 | Experiment (dev split) | page hit@5 | doc recall@5 | MRR | n |
 |---|---:|---:|---:|---:|
-| Multi-turn follow-ups, query rewriting **off** | *pending* | | | |
-| Multi-turn follow-ups, query rewriting **on** | *pending* | | | |
-| Multi-doc + multi-step, single retrieval pass | *pending* | | | |
+| Multi-turn follow-ups, query rewriting **off** | 0% | 11% | 0.00 | 9 |
+| Multi-turn follow-ups, query rewriting **on** | 89% | 89% | 0.72 | 9 |
+| Multi-doc + multi-step, single retrieval pass | 61% | 84% | 0.47 | 31 |
 | Multi-doc + multi-step, LangGraph critique → search-again agent | *pending* | | | |
 
 ### Refusal trade-off: choosing the relevance threshold
