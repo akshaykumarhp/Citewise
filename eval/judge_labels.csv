@@ -1,0 +1,120 @@
+id,type,question,reference,answer,judge_correct,human_correct
+ambiguous-14,ambiguous,Did revenue grow?,"AMBIGUOUS - unspecified: which company and period. A correct answer says it is ambiguous and asks, or answers each reading separately and labels them.","Yes, revenue grew for the companies mentioned in the provided documents:
+
+*   **Netflix:** Domestic streaming revenues increased due to a 10% growth in paid memberships and an 11% increase in average monthly revenue per paying membership [1].
+*   **Block:** Transaction-based revenue increased in 2020 [2]. Additionally, the company noted that its revenue has increased in the past [3].
+*   **PayPal:** Transaction revenues grew in 2022, though at a slower rate than TPV and the number of payment transactions [4]. Revenues from other value-added services also increased by $343 million, or 17%, in 2022 [4].
+*   **Adobe:** Digital Media revenue increased by $845.8 million during fiscal 2016 compared to fiscal 2015, driven by increases in revenue from creative offerings [5].",0.0,
+unanswerable-05,unanswerable,What was Chevron's upstream capital expenditure in FY2022?,UNANSWERABLE,"I couldn't find anything in the indexed documents that's relevant to that question, so I'm not going to guess.
+
+Things worth checking:
+- Is a document covering this actually in `data/raw/` and ingested? (`python -m app.cli stats`)
+- Try rephrasing using the vocabulary the source document itself would use.
+- If you believe the answer is in there, lower the relevance floor: `--threshold 0.2`, or inspect what retrieval is returning with `python -m app.cli debug ""your question""`.",1.0,
+financebench_id_00711,multi_step,Roughly how many times has JnJ sold its inventory in FY2022? Calculate inventory turnover ratio for FY2022; if conventional inventory management is not meaningful for the company then state that and explain why.,JnJ sold its inventory 2.7 times in FY2022.,"I couldn't find anything in the indexed documents that's relevant to that question, so I'm not going to guess.
+
+Things worth checking:
+- Is a document covering this actually in `data/raw/` and ingested? (`python -m app.cli stats`)
+- Try rephrasing using the vocabulary the source document itself would use.
+- If you believe the answer is in there, lower the relevance floor: `--threshold 0.2`, or inspect what retrieval is returning with `python -m app.cli debug ""your question""`.",0.0,
+financebench_id_00222,multi_step,"Does AMD have a reasonably healthy liquidity profile based on its quick ratio for FY22? If the quick ratio is not relevant to measure liquidity, please state that and explain why.","Yes. The quick ratio is 1.57, calculated as (cash and cash equivalents+Short term investments+Accounts receivable, net+receivables from related parties)/ (current liabilities).","I couldn't find anything in the indexed documents that's relevant to that question, so I'm not going to guess.
+
+Things worth checking:
+- Is a document covering this actually in `data/raw/` and ingested? (`python -m app.cli stats`)
+- Try rephrasing using the vocabulary the source document itself would use.
+- If you believe the answer is in there, lower the relevance floor: `--threshold 0.2`, or inspect what retrieval is returning with `python -m app.cli debug ""your question""`.",0.0,
+financebench_id_00601,single_fact,What drove the reduction in SG&A expense as a percent of net sales in FY2023?,"Lower marketing expenses and leverage of incentive compensation due to higher sales. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022.","The decrease in SG&A expenses, which contributed to the change in SG&A as a percentage of net sales, was primarily driven by exchange rate movements [1].",1.0,
+unanswerable-27,unanswerable,What was Best Buy's FY2023 revenue from selling cars?,UNANSWERABLE,"I couldn't find anything in the indexed documents that's relevant to that question, so I'm not going to guess.
+
+Things worth checking:
+- Is a document covering this actually in `data/raw/` and ingested? (`python -m app.cli stats`)
+- Try rephrasing using the vocabulary the source document itself would use.
+- If you believe the answer is in there, lower the relevance floor: `--threshold 0.2`, or inspect what retrieval is returning with `python -m app.cli debug ""your question""`.",1.0,
+financebench_id_00080,multi_step,"Does Paypal have positive working capital based on FY2022 data? If working capital is not a useful or relevant metric for this company, then please state that and explain why.",Yes. Paypal has a positive working capital of $ 1.6Bn as of FY2022 end.,"PayPal had positive working capital as of December 31, 2022 [1]. Working capital is calculated as total current assets minus total current liabilities [1]. Based on the 2022 data, total current assets were $57,517 million and total current liabilities were $45,101 million, resulting in a positive working capital of $12,416 million [1].",0.5,
+financebench_id_01865,single_fact,"If we exclude the impact of M&A, which segment has dragged down 3M's overall growth in 2022?",The consumer segment shrunk by 0.9% organically.,"The provided documents do not contain sufficient information to determine which segment dragged down 3M's overall growth in 2022 after excluding the impact of M&A. 
+
+While the context notes that Safety and Industrial sales were down 3.2 percent in U.S. dollars [1] and Health Care sales were down 2.0 percent in U.S. dollars [2], it does not provide the consolidated sales data or the organic growth performance for all business segments required to identify the primary drag on overall growth. Additionally, the documents do not define ""M&A"" or provide a comprehensive list of all M&A activities across all segments for 2022.",1.0,
+ambiguous-10,ambiguous,What was net income last year?,"AMBIGUOUS - unspecified: which company, and which year is 'last year'. A correct answer says it is ambiguous and asks, or answers each reading separately and labels them.","The provided documents do not contain a single ""last year"" net income figure for all entities. The available information is as follows:
+
+*   **Corning:** Core net income was $1,578 million in 2019 [1] and $1.8 billion in 2021 [5].
+*   **Amcor:** GAAP Net Income was $1,048 million for the twelve months ended June 30, 2023 [4].
+*   **Adobe:** The provided document lists net income for various quarters in 2016, but does not provide a total net income for the full year or the preceding year [2].",1.0,
+ambiguous-02,ambiguous,What was Walmart's operating income?,"AMBIGUOUS - unspecified: which fiscal year: 2018, 2019 and 2020. A correct answer says it is ambiguous and asks, or answers each reading separately and labels them.","Walmart's operating income for the fiscal years ended January 31 was as follows:
+
+*   **2020:** $20,568 million [3]
+*   **2019:** $21,957 million [1][3][5]
+*   **2018:** $20,437 million [1][2][3][4][5]
+*   **2017:** $22,764 million [1][2][4]
+*   **2016:** $24,105 million [2][4]
+*   **2015:** $27,147 million [4]
+*   **2014:** $26,872 million [4]",1.0,
+unanswerable-13,unanswerable,What is Walmart's projected capital expenditure for FY2035?,UNANSWERABLE,"I couldn't find anything in the indexed documents that's relevant to that question, so I'm not going to guess.
+
+Things worth checking:
+- Is a document covering this actually in `data/raw/` and ingested? (`python -m app.cli stats`)
+- Try rephrasing using the vocabulary the source document itself would use.
+- If you believe the answer is in there, lower the relevance floor: `--threshold 0.2`, or inspect what retrieval is returning with `python -m app.cli debug ""your question""`.",1.0,
+financebench_id_01482,single_fact,"At the Pepsico AGM held on May 3, 2023, what was the outcome of the shareholder vote on the shareholder proposal for a congruency report by Pepsico on net-zero emissions policies?",The shareholder proposal for a congruency report by Pepsico on net-zero emissions policies was defeated.,"The shareholder proposal regarding a congruency report on net-zero emissions policies was defeated [1]. The vote count was 19,718,780 for, 977,228,788 against, and 23,200,321 abstentions, with 172,969,325 broker non-votes [1].",1.0,
+financebench_id_02119,single_fact,"If JPM went bankrupted by the end by 2021 Q1 and liquidated all of its assets to pay its shareholders, how much could each shareholder get?",They could receive $66.56 per share.,"I couldn't find anything in the indexed documents that's relevant to that question, so I'm not going to guess.
+
+Things worth checking:
+- Is a document covering this actually in `data/raw/` and ingested? (`python -m app.cli stats`)
+- Try rephrasing using the vocabulary the source document itself would use.
+- If you believe the answer is in there, lower the relevance floor: `--threshold 0.2`, or inspect what retrieval is returning with `python -m app.cli debug ""your question""`.",0.0,
+ambiguous-18,ambiguous,What was Johnson & Johnson's sales growth?,"AMBIGUOUS - unspecified: which period: the 2022 10-K and two 2022-2023 earnings releases are indexed. A correct answer says it is ambiguous and asks, or answers each reading separately and labels them.","Johnson & Johnson's sales growth is reported as follows:
+
+*   **2023 Second-Quarter:** Reported sales growth was 6.3% [1].
+*   **2022 Full-Year:** Reported sales growth was 1.3% [2][3][4].
+*   **2022 Fourth-Quarter:** Reported sales declined by 4.4% [2][3].
+*   **2021 Full-Year:** Reported sales growth was 13.6% [4].",1.0,
+financebench_id_01279,multi_step,"Among operations, investing, and financing activities, which brought in the most (or lost the least) cash flow for AMD in FY22?","In 2022, AMD brought in the most cashflow from Operations","In fiscal year 2022, the cash flow activities were as follows:
+
+*   **Operating activities:** $3,565 million provided [1][4].
+*   **Investing activities:** $1,999 million provided [1][4].
+*   **Financing activities:** $3,264 million used [1][4].
+
+Operating activities brought in the most cash flow for AMD in FY22 [1][4].",1.0,
+financebench_id_01476,single_fact,"As of FY2023Q1, by how many percentage points did Pepsico raise full year guidance in respect of core constant currency EPS growth?",Pepsico raised full year guidance in respect of core constant currency EPS growth by 1 percentage point.,"PepsiCo raised its full-year 2023 guidance for core constant currency EPS growth by 1 percentage point, increasing it from 8 percent to 9 percent [1][2].",1.0,
+financebench_id_00407,single_fact,Which type of debt received the largest investment among the short term investments for MGM in H1 FY2023?,the biggest short term investment is in corporate bonds (almost 82% of the total investment),"As of June 30, 2023, the largest investment among short-term investments was corporate bonds, which totaled $416,420,000 [1].",1.0,
+financebench_id_01346,multi_step,How much has the effective tax rate of Corning changed between FY2021 and FY2022?,The effective tax rate of Corning has changed from 20% in FY2021 to 23% in FY 2022.,The effective tax rate for Corning was 20.2% in 2021 and 22.9% in 2022 [1]. This represents an increase of 2.7 percentage points [1].,1.0,
+financebench_id_01935,single_fact,What was the key agenda of the AMCOR's 8k filing dated 1st July 2022?,"Amcor Finance (USA), Inc. and Amcor Flexibles North America, Inc., entered into supplemental indentures relating to Guaranteed Senior Notes due 2026 and 2028. This involved the substitution of the Substitute Issuer (Amcor Flexibles North America) for the Former Issuer (Amcor Finance) and the assumption of covenants under the indentures. (In essence a novation agreement)","The key agenda of the Amcor 8-K filing dated July 1, 2022, was the substitution of Amcor Flexibles North America, Inc. (the ""Substitute Issuer"") for Amcor Finance (USA), Inc. (the ""Former Issuer"") regarding certain indentures [1][2]. This involved the Substitute Issuer assuming the covenants of the Former Issuer under the 2016 Indenture and the 2019 Indenture [1][2]. To effect this, the parties entered into a Second Supplemental Indenture and a First Supplemental Indenture with the Trustee, Deutsche Bank Trust Company Americas, on June 30, 2022 [1][3][4].",1.0,
+financebench_id_01936,single_fact,What is the nature & purpose of AMCOR's restructuring liability as oF Q2 of FY2023 close?,87% of the total restructuring liability is related Employee liabilities.,"As of December 31, 2022, the restructuring liability totaled $93 million, consisting of employee costs ($81 million), fixed asset-related costs ($2 million), and other costs ($10 million) [1]. 
+
+The nature of the company's restructuring activities during the three and six months ended December 31, 2022, was primarily related to the Russia-Ukraine conflict [2]. These expenses are primarily associated with the Flexibles reportable segment [2]. The company expects to pay the majority of this liability within the next twelve months [1].",1.0,
+financebench_id_00563,single_fact,"From FY21 to FY22, excluding Embedded, in which AMD reporting segment did sales proportionally increase the most?",Data Center,"I couldn't find anything in the indexed documents that's relevant to that question, so I'm not going to guess.
+
+Things worth checking:
+- Is a document covering this actually in `data/raw/` and ingested? (`python -m app.cli stats`)
+- Try rephrasing using the vocabulary the source document itself would use.
+- If you believe the answer is in there, lower the relevance floor: `--threshold 0.2`, or inspect what retrieval is returning with `python -m app.cli debug ""your question""`.",0.0,
+unanswerable-01,unanswerable,What was Starbucks' operating margin in FY2021?,UNANSWERABLE,"I couldn't find anything in the indexed documents that's relevant to that question, so I'm not going to guess.
+
+Things worth checking:
+- Is a document covering this actually in `data/raw/` and ingested? (`python -m app.cli stats`)
+- Try rephrasing using the vocabulary the source document itself would use.
+- If you believe the answer is in there, lower the relevance floor: `--threshold 0.2`, or inspect what retrieval is returning with `python -m app.cli debug ""your question""`.",1.0,
+financebench_id_01490,single_fact,"What is the amount of the gain accruing to JnJ as a result of the separation of its Consumer Health business segment, as of August 30, 2023?",JnJ will make a gain of approximately $20 billion from the separation of its Consumer Health business segment.,The gain resulting from the separation of the Consumer Health business is approximately $20 billion [1].,1.0,
+unanswerable-17,unanswerable,What was the salary of Adobe's head of facilities in FY2017?,UNANSWERABLE,"I couldn't find anything in the indexed documents that's relevant to that question, so I'm not going to guess.
+
+Things worth checking:
+- Is a document covering this actually in `data/raw/` and ingested? (`python -m app.cli stats`)
+- Try rephrasing using the vocabulary the source document itself would use.
+- If you believe the answer is in there, lower the relevance floor: `--threshold 0.2`, or inspect what retrieval is returning with `python -m app.cli debug ""your question""`.",1.0,
+unanswerable-10,unanswerable,What was Netflix's total revenue in FY2005?,UNANSWERABLE,"I couldn't find anything in the indexed documents that's relevant to that question, so I'm not going to guess.
+
+Things worth checking:
+- Is a document covering this actually in `data/raw/` and ingested? (`python -m app.cli stats`)
+- Try rephrasing using the vocabulary the source document itself would use.
+- If you believe the answer is in there, lower the relevance floor: `--threshold 0.2`, or inspect what retrieval is returning with `python -m app.cli debug ""your question""`.",1.0,
+financebench_id_00005,multi_step,"Does Corning have positive working capital based on FY2022 data? If working capital is not a useful or relevant metric for this company, then please state that and explain why.",Yes. Corning had a positive working capital amount of $831 million by FY 2022 close. This answer considers only operating current assets and current liabilities that were clearly shown in the balance sheet.,"Yes, Corning had positive working capital of $2,278 million as of December 31, 2022 [1].",1.0,
+financebench_id_00705,single_fact,"By how much did Pepsico increase its unsecured five year revolving credit agreement on May 26, 2023?","$400,000,000 increase.","PepsiCo increased its unsecured five-year revolving credit agreement by $400,000,000 [1]. The previous agreement was for $3,800,000,000, and the new agreement is for $4,200,000,000 [1].",1.0,
+financebench_id_00995,multi_step,What are the major products and services that AMD sells as of FY22?,"AMD sells server microprocessors (CPUs) and graphics processing units (GPUs), data processing units (DPUs), Field Programmable Gate Arrays (FPGAs), and Adaptive System-on-Chip (SoC) products for data centers; CPUs, accelerated processing units (APUs) that integrate CPUs and GPUs, and chipsets for desktop and notebook personal computers; discrete GPUs, and semi-custom SoC products and development services; and embedded CPUs, GPUs, APUs, FPGAs, and Adaptive SoC products.","As of FY22, AMD’s product offerings include:
+
+*   **CPUs and APUs:** Server microprocessors (AMD EPYC series), desktop and notebook CPUs, and accelerated processing units (APUs) that integrate CPUs and GPUs [1][2][3]. AMD also offers low-power embedded versions of Athlon, Geode, Ryzen, EPYC, and R-Series and G-Series processors [5].
+*   **GPUs:** Data center and professional GPUs, including the AMD Instinct family, and discrete GPUs [1][2][4].
+*   **FPGAs and Adaptive SoCs:** A range of Field Programmable Gate Arrays (FPGAs) and Adaptive System-on-Chip (SoC) products, including Virtex, Kintex, Zynq, and Versal product lines [1][2][3][5].
+*   **DPUs:** Data processing units (DPUs), specifically the P4 programmable AMD Pensando DPUs [1][2][4].
+*   **Other Hardware:** Chipsets and compute and network acceleration board products sold under the Alveo brand [1][2][5].
+*   **Services and IP:** Semi-custom SoC products, microprocessor and SoC development services, and the sale or licensing of portions of its intellectual property (IP) portfolio [1][2].",1.0,
+financebench_id_01244,multi_step,Has CVS Health paid dividends to common shareholders in Q2 of FY2022?,"Yes, CVS paid a $ 0.55 dividend per share every quarter in FY2022","CVS Health Corporation has paid cash dividends every quarter since becoming a public company [1][2][3]. During 2022, the quarterly cash dividend was $0.55 per share [1][2][3].",1.0,
+financebench_id_00585,single_fact,How does Boeing's effective tax rate in FY2022 compare to FY2021?,"Effective tax rate in FY2022 was 0.62%, compared to  -14.76% in FY2021.","In 2022, Boeing's effective income tax rate was (0.6)%, compared to 14.7% in 2021 [1].",0.0,

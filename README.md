@@ -60,7 +60,7 @@ BM25 was the surprise: alone it finds the evidence page 14% of the time, and fus
 | Multi-turn follow-ups, query rewriting **off** | 0% | 11% | 0.00 | 9 |
 | Multi-turn follow-ups, query rewriting **on** | 89% | 89% | 0.72 | 9 |
 | Multi-doc + multi-step, single retrieval pass | 61% | 84% | 0.47 | 31 |
-| Multi-doc + multi-step, LangGraph critique → search-again agent | *pending* | | | |
+| Multi-doc + multi-step, LangGraph critique → search-again agent | 81% | 100% | 0.69 | 31 |
 
 ### Refusal trade-off: choosing the relevance threshold
 
